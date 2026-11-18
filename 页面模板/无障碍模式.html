@@ -1,0 +1,51 @@
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">02 / AD REVENUE SHARING</div>
+      <h1>无障碍模式<br>只分<span>广告收益</span></h1>
+      <p class="hero-copy">你的回报来自广告收益中的约定份额。合作模式围绕广告收入、分成比例和结算安排展开。</p>
+      <div class="hero-tags"><span class="tag">第二板块</span><span class="tag green">仅广告收益分成</span><span class="tag">比例待约定</span></div>
+    </div>
+    <aside class="hero-aside">
+      <div class="mini-label">你的收益方式</div>
+      <div class="big">广告分成</div>
+      <p>以双方确认的当期可分成广告收入为基数，按约定比例结算。</p>
+      <div class="hero-range"><div><span class="mini-label">收入来源</span><strong>广告收益</strong></div><div><span class="mini-label">分成比例</span><strong>双方约定</strong></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="section-head"><div><div class="section-index">01 / COOPERATION MODEL</div><h2>按广告收益，获得约定份额</h2></div><p class="section-desc">仅参与广告收益分成，其他收入与费用分摊不纳入本模式。</p></div>
+  <div class="research-grid">
+    <article class="panel"><span class="mini-label">01 / 收益来源</span><h3>广告收益</h3><p class="sub">以结算周期内、双方确认的可分成广告收入作为计算基数。</p></article>
+    <article class="panel"><span class="mini-label">02 / 你的份额</span><h3>约定比例</h3><p class="sub">从广告收益中分取一部分，具体比例由双方协商确定。</p></article>
+    <article class="panel"><span class="mini-label">03 / 收益结算</span><h3>按期确认与结算</h3><p class="sub">每期确认广告收入、分成比例与应付金额，按约定安排结算。</p></article>
+  </div>
+</section>
+
+<section class="section" id="simulator">
+  <div class="section-head"><div><div class="section-index">02 / YOUR AD REVENUE SHARE</div><h2>你的广告分成，直接算清楚</h2></div><p class="section-desc">填写本次结算的广告收入与比例。</p></div>
+  <div class="control-panel">
+    <div class="lab-top">
+      <div class="control"><label for="adRevenue">当期可分成广告收入</label><div class="input-wrap"><input id="adRevenue" type="number" min="0" max="1000000000000" step="0.01" placeholder="填写广告收入" autocomplete="off"><small>元</small></div><small>使用双方确认的同一结算周期金额</small></div>
+      <div class="control"><label for="sharePercent">你的广告分成比例</label><div class="input-wrap"><input id="sharePercent" type="number" min="0" max="100" step="0.01" placeholder="填写约定比例" autocomplete="off"><small>%</small></div><small>具体比例由双方约定</small></div>
+      <div class="control"><label for="settlementPeriod">结算周期（选填）</label><input id="settlementPeriod" type="text" maxlength="100" placeholder="填写本次结算周期" autocomplete="off"><small>用于标记本次试算与导出结果</small></div>
+    </div>
+    <div class="live-stats" aria-live="polite"><div><span class="stat-label">你的广告分成金额</span><strong class="stat-value" id="shareResult">待填写</strong></div><div><span class="stat-label">计算方式</span><p id="shareFormula">广告收入 × 你的分成比例</p></div></div>
+    <div class="status-note" id="shareStatus" role="status"></div>
+    <div class="controls-bottom"><p>金额与比例由本次填写；刷新页面后重新填写。</p><button class="btn" id="resetShare">清空本次填写</button></div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="section-head"><div><div class="section-index">03 / SETTLEMENT TERMS</div><h2>确认三个结算要素</h2></div><p class="section-desc">广告收入基数、分成比例和结算时间，由双方确认后执行。</p></div>
+  <div class="definitions">
+    <div class="definition"><b>收入基数</b>确认哪些广告收入属于当期可分成金额，以及采用的对账记录。</div>
+    <div class="definition"><b>分成比例</b>确认你在可分成广告收入中所占的比例。</div>
+    <div class="definition"><b>结算安排</b>确认统计周期、对账时间与付款时间。</div>
+  </div>
+  <details><summary>模式说明 <span>仅广告收益分成</span></summary><pre class="original" id="originalMode"></pre></details>
+  <div class="sources-row"><p>模式更新：2026-11-18 · 人民币 CNY</p><button class="btn solid" id="downloadSnapshot">下载本次分成试算 JSON</button></div>
+  <p class="print-note">打印保留当前填写内容与分成结果。</p>
+</section>

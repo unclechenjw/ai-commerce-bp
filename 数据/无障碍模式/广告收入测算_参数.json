@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-18",
+  "currency": "CNY",
+  "audience": "中国大陆",
+  "user_basis": "DAU",
+  "days_per_month": 30,
+  "producing_share": 1,
+  "ad_eligible_share": 1,
+  "settlement_factor": 1,
+  "scenarios": [
+    {
+      "name": "保守",
+      "videos": 2,
+      "imports": 0.5,
+      "ai": 0.2,
+      "exports": 1,
+      "trigger": 0.6,
+      "fill": 0.75,
+      "show": 0.85,
+      "cap": 6,
+      "ecpm": [
+        10,
+        20,
+        25
+      ]
+    },
+    {
+      "name": "基准",
+      "videos": 5,
+      "imports": 0.7,
+      "ai": 0.4,
+      "exports": 1,
+      "trigger": 0.75,
+      "fill": 0.85,
+      "show": 0.9,
+      "cap": 10,
+      "ecpm": [
+        20,
+        40,
+        50
+      ]
+    },
+    {
+      "name": "乐观",
+      "videos": 10,
+      "imports": 1,
+      "ai": 0.6,
+      "exports": 1,
+      "trigger": 0.85,
+      "fill": 0.95,
+      "show": 0.95,
+      "cap": 12,
+      "ecpm": [
+        30,
+        60,
+        80
+      ]
+    }
+  ],
+  "results": [
+    {
+      "requests": 2.04,
+      "cap_factor": 1,
+      "impressions": [
+        0.38249999999999995,
+        0.153,
+        0.7649999999999999
+      ],
+      "shown": 1.3005,
+      "revenues": [
+        0.0038249999999999994,
+        0.0030600000000000002,
+        0.019124999999999996
+      ],
+      "arpdau": 0.026009999999999995,
+      "per_video": 0.013004999999999997,
+      "weighted_ecpm": 20.0
+    },
+    {
+      "requests": 7.875,
+      "cap_factor": 1,
+      "impressions": [
+        2.0081249999999997,
+        1.1475,
+        2.86875
+      ],
+      "shown": 6.024374999999999,
+      "revenues": [
+        0.0401625,
+        0.045899999999999996,
+        0.1434375
+      ],
+      "arpdau": 0.22949999999999998,
+      "per_video": 0.045899999999999996,
+      "weighted_ecpm": 38.095238095238095
+    },
+    {
+      "requests": 12,
+      "cap_factor": 0.5429864253393666,
+      "impressions": [
+        4.165384615384616,
+        2.4992307692307696,
+        4.165384615384616
+      ],
+      "shown": 10.830000000000002,
+      "revenues": [
+        0.12496153846153847,
+        0.14995384615384616,
+        0.3332307692307693
+      ],
+      "arpdau": 0.6081461538461539,
+      "per_video": 0.06081461538461539,
+      "weighted_ecpm": 56.15384615384615
+    }
+  ],
+  "tiers": [
+    1000,
+    5000,
+    10000,
+    50000,
+    100000,
+    200000,
+    500000,
+    1000000
+  ],
+  "sources": [
+    {
+      "name": "穿山甲：数据指标含义",
+      "url": "https://www.csjplatform.com/supportcenter/5430",
+      "supports": "eCPM 公式、请求 / 填充 / 展示漏斗、预估收益口径"
+    },
+    {
+      "name": "穿山甲：基础变现",
+      "url": "https://www.csjplatform.com/basic-monetization",
+      "supports": "激励视频由用户主动选择并取得奖励"
+    },
+    {
+      "name": "穿山甲：用户条款的广告样式说明",
+      "url": "https://www.csjplatform.com/en/terms",
+      "supports": "全屏广告自然停顿场景及激励广告的自愿观看"
+    },
+    {
+      "name": "穿山甲开发者：常见问题",
+      "url": "https://www.csjdeveloper.com/en/supportcenter/28693",
+      "supports": "特定 APP 的 eCPM 需接入后测试，无法提前保证"
+    },
+    {
+      "name": "Taku：其他数据问题排查及优化",
+      "url": "https://help.takuad.com/docs/SxzgbM",
+      "supports": "产品间单价、填充差异；预加载、聚合多广告源与用户展示的口径"
+    }
+  ],
+  "qualification": "经营假设；不是市场报价、平台保证收益或统计置信区间。尚未扣成本及税费。",
+  "frequency_method": "按平均用户计算，触达请求上限时三个入口同比压缩；实际应按逐用户分布复算。"
+}

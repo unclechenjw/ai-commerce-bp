@@ -1,0 +1,100 @@
+{
+  "reviewed_at": "2026-11-18",
+  "period": "最近一个月，具体起止日期未提供",
+  "currency": "CNY",
+  "inputs": {
+    "months": 1,
+    "videos": 458674,
+    "token": 77846,
+    "aiCount": 90,
+    "aiPrice": 15000,
+    "aiMonths": 36,
+    "storagePB": 2,
+    "TBPerPB": 1000,
+    "rawFactor": 1,
+    "ssdShare": 0.2,
+    "ssdPrice": 1500,
+    "hddPrice": 250,
+    "diskMonths": 60,
+    "rackCount": 4,
+    "rackMonthlyPrice": 4500,
+    "bandwidthG": 5,
+    "bandwidthMonthly": 5000,
+    "cloudFixedAnnual": null,
+    "dataWorksAnnual": null,
+    "otherCloudMonthly": null,
+    "applicationCapex": null,
+    "storageHeadCapex": null,
+    "applicationMonths": 36,
+    "storageHeadMonths": 60,
+    "aiResidualPct": 50,
+    "diskResidualPct": 0
+  },
+  "budget2027": {
+    "bailian": 916600
+  },
+  "sources": {
+    "production": "用户最新提供：最近一个月458674条视频、Token费用77846元；替换此前三个月样本",
+    "oss": "用户最新要求：本次测算移除OSS费用；不再使用此前三个月9万元暂估",
+    "hardware": "生产服务器90台×15000元；硬盘SSD1500元/TB、机械盘250元/TB为内部粗估，非已核验采购价",
+    "rent": "用户提供：4柜×4500元/月已含电费；最新口径为固定5G机房带宽合计5000元/月，替换此前带宽参数",
+    "missing": "用户确认应用服务器、存储机头数量或采购总额暂无，列为待补",
+    "budget": "用户转述2027预算，未读取附件独立核对；预算不替代历史实际费用",
+    "depreciation": "用户确认采用：使用3年、期末残值50%；作为管理损耗测算假设，不代表已核实二手估价。服务器购入成本扣除期末残值后按36个月计算损耗"
+  },
+  "assumptions": [
+    "本次模型不计OSS费用；带宽统一按5G、5000元/月，归固定月费",
+    "所有列示资源暂100%归集视频生产，尚无业务分配比例",
+    "2PB指原始硬盘容量，1PB=1000TB，不含机头、冗余备盘及副本放大",
+    "生产服务器按用户确认的36个月测算期、期末残值50%核算；残值为管理测算假设，未经二手估价核实；仅分摊扣除残值后的价值损耗",
+    "硬盘独立按60个月、期末残值0%暂估；不沿用生产服务器残值假设，可单独调整；应用服务器与机头残值暂按0%",
+    "使用估计原值与完整寿命重建管理成本，不代表实际账面剩余折旧",
+    "年化按月均费用乘12；不是2027完整付款预算",
+    "未计入人工、维修及未列服务；平均归集成本不等于新增视频的边际成本",
+    "当前模式历史0.25元假设与本期成本数据未对齐，不自动替换或叠加"
+  ],
+  "cloudResources": [
+    {
+      "category": "相对固定",
+      "account": "星迹",
+      "resource": "9台ECS、14块云盘",
+      "detail": "50核/172GiB；云盘1230GiB。保持配置与容量时按固定费用摊月。"
+    },
+    {
+      "category": "相对固定",
+      "account": "星迹",
+      "resource": "RDS、Redis、Elasticsearch、MSE各1套",
+      "detail": "基础实例、订阅或包年费用固定，额外IO及弹性容量单列。"
+    },
+    {
+      "category": "相对固定",
+      "account": "万域",
+      "resource": "2台ECS、2块云盘、PolarDB-X 1套",
+      "detail": "ECS共6核/20GiB；云盘180GiB；PolarDB-X为4核8GiB、300GB。"
+    },
+    {
+      "category": "按量",
+      "account": "星迹",
+      "resource": "百炼 / AI Token",
+      "detail": "最近一个月Token支出77846元，按同期458674条视频计算单条成本。"
+    },
+    {
+      "category": "拆分固定与用量",
+      "account": "双账号",
+      "resource": "ACK/ACS、负载均衡、EIP、NAT、日志",
+      "detail": "基础实例、固定带宽归固定；弹性计算、LCU及流量归按量。ACK底层ECS避免重复计费。"
+    },
+    {
+      "category": "待补及拆分",
+      "account": "未注明",
+      "resource": "DataWorks、其他中间件及第三方服务",
+      "detail": "DataWorks有一项续费缺价。订阅归固定，调用及任务用量归按量。"
+    },
+    {
+      "category": "本次不计入",
+      "account": "星迹",
+      "resource": "4个OSS桶",
+      "detail": "原资源清单约92.04TiB，依用户最新要求移除OSS费用，不计入本模块小计。"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "monthlyVideos": 458674,
+  "monthlyToken": 77846,
+  "monthlyFixedCash": 23000,
+  "monthlyFixed": 58416.66666666667,
+  "monthlyKnownCash": 100846,
+  "monthlyDep": 35416.66666666667,
+  "serverMonthlyLoss": 18750,
+  "serverResidualPct": 50,
+  "serverResidualValue": 675000,
+  "monthlyCost": 136262.66666666666,
+  "perVideo": 0.2970795525071547,
+  "periodCost": 136262.66666666666,
+  "annualCost": 1635152
+}

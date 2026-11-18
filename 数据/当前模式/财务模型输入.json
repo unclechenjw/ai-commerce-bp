@@ -1,0 +1,50 @@
+{
+  "model_name": "AI电商视频售卖三方财务模型",
+  "reviewed_at": "2026-11-18",
+  "source_url": "https://www.doubao.com/thread/xyMscTcppzeoW2kTQ",
+  "source_page_date": "2026-10-07",
+  "source_scope": "分享对话中转述的90天累计数据；未独立核验后台原始截图、订单、结算及计费账单；90天起止日期未提供",
+  "inputs": {
+    "period_days": 90,
+    "paid_GMV_CNY": 21582545.16,
+    "paid_orders": 63965,
+    "generation_attempts": 981453,
+    "generated_successfully": 811286,
+    "received_videos": 470533,
+    "returned_videos": 432777,
+    "selling_videos_deduplicated": 44814,
+    "receiving_accounts": 4531,
+    "returning_accounts": 3957,
+    "selling_accounts": 2983,
+    "AI_authorized_accounts": 2165,
+    "AI_deauthorized_accounts": 305,
+    "GMV_confirmation_rate": 0.21,
+    "commission_rate": 0.08,
+    "editor_commission_share": 0.7,
+    "channel_commission_share": 0.3,
+    "production_cost_per_success_CNY": 0.25
+  },
+  "assumptions": [
+    "领取视频数暂代实际付费售出数；需以实际付费且未退款的视频数替换",
+    "支付GMV、视频及账号来自相同统计期且归因范围一致",
+    "21%按支付金额加权的最终确收率处理，不是视频动销率，也不是订单数量确收率",
+    "8%为有效佣金率，佣金仅按确收GMV计算，剪辑手和渠道商分成之和为100%",
+    "主场景按全部成功生成视频乘0.25元计成本；失败生成是否收费待核实",
+    "三方人工、获客、账号、存储、支付手续费、税费及固定费用未提供，未计入",
+    "历史汇总均值仅用于静态测算，不保证每位剪辑手及每个账号盈利"
+  ],
+  "primary_formulas": {
+    "confirmed_GMV": "paid_GMV * GMV_confirmation_rate",
+    "total_commission": "confirmed_GMV * commission_rate",
+    "editor_commission_total": "total_commission * editor_commission_share",
+    "channel_commission_total": "total_commission * channel_commission_share",
+    "platform_generation_cost": "generated_successfully * production_cost_per_success",
+    "editor_revenue_per_paid_video": "editor_commission_total / paid_videos",
+    "platform_cost_per_paid_video": "platform_generation_cost / paid_videos",
+    "platform_contribution": "paid_videos * price - platform_generation_cost",
+    "editor_contribution": "editor_commission_total - paid_videos * price",
+    "joint_profit_pool": "editor_commission_total - platform_generation_cost",
+    "price_lower_bound_with_costs": "(platform_generation_cost + platform_other_costs + platform_target_profit) / paid_videos",
+    "price_upper_bound_with_costs": "(editor_commission_total - editor_other_costs - editor_target_profit) / paid_videos"
+  }
+}

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1440" viewBox="0 0 1560 1440" role="img" aria-label="电商直播剪辑 APP 八档日活的月广告收入测算">
+<rect width="1560" height="1440" fill="white"/>
+<g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1C2938">
+<text x="64" y="66" font-size="36" fill="#1C2938" text-anchor="start" font-weight="600">电商直播剪辑 APP：广告收入测算</text>
+<text x="64" y="108" font-size="22" fill="#5C6878" text-anchor="start" font-weight="400">8 档日活 × 保守 / 基准 / 乐观经营假设 · 人民币 · 每月按 30 天</text>
+<text x="64" y="154" font-size="23" fill="#2463B6" text-anchor="start" font-weight="500">基准：每个日活每天 0.2295 元；每条制作视频平均 0.0459 元广告收入。</text>
+<rect x="1080" y="139" width="18" height="18" fill="#8794A2"/>
+<text x="1106" y="156" font-size="20" fill="#1C2938" text-anchor="start" font-weight="400">保守</text>
+<rect x="1215" y="139" width="18" height="18" fill="#2463B6"/>
+<text x="1241" y="156" font-size="20" fill="#1C2938" text-anchor="start" font-weight="400">基准</text>
+<rect x="1350" y="139" width="18" height="18" fill="#277A5B"/>
+<text x="1376" y="156" font-size="20" fill="#1C2938" text-anchor="start" font-weight="400">乐观</text>
+<text x="64" y="218" font-size="24" fill="#1C2938" text-anchor="start" font-weight="500">小规模：1,000～1 万日活</text>
+<text x="64" y="250" font-size="17" fill="#5C6878" text-anchor="start" font-weight="400">月广告收入（万元）</text>
+<line x1="136" y1="544.0" x2="722" y2="544.0" stroke="#E4E8EE"/>
+<text x="123" y="550.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">0</text>
+<line x1="136" y1="477.0" x2="722" y2="477.0" stroke="#E4E8EE"/>
+<text x="123" y="483.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">5</text>
+<line x1="136" y1="410.0" x2="722" y2="410.0" stroke="#E4E8EE"/>
+<text x="123" y="416.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">10</text>
+<line x1="136" y1="343.0" x2="722" y2="343.0" stroke="#E4E8EE"/>
+<text x="123" y="349.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">15</text>
+<line x1="136" y1="276.0" x2="722" y2="276.0" stroke="#E4E8EE"/>
+<text x="123" y="282.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">20</text>
+<rect x="192.41666666666669" y="542.954398" width="25" height="1.045602" fill="#8794A2"/>
+<rect x="221.16666666666669" y="534.7741" width="25" height="9.2259" fill="#2463B6"/>
+<rect x="249.91666666666669" y="519.5525246153846" width="25" height="24.447475384615387" fill="#277A5B"/>
+<text x="233.66666666666669" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">1,000</text>
+<rect x="387.75" y="538.77199" width="25" height="5.228009999999999" fill="#8794A2"/>
+<rect x="416.5" y="497.8705" width="25" height="46.1295" fill="#2463B6"/>
+<rect x="445.25" y="421.76262307692303" width="25" height="122.23737692307695" fill="#277A5B"/>
+<text x="429.0" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">5,000</text>
+<rect x="583.0833333333334" y="533.54398" width="25" height="10.456019999999999" fill="#8794A2"/>
+<rect x="611.8333333333334" y="451.741" width="25" height="92.259" fill="#2463B6"/>
+<rect x="640.5833333333334" y="299.52524615384607" width="25" height="244.4747538461539" fill="#277A5B"/>
+<text x="624.3333333333334" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">1万</text>
+<text x="429.0" y="604" font-size="17" fill="#5C6878" text-anchor="middle" font-weight="400">日活用户（人；分类等距）</text>
+<text x="804" y="218" font-size="24" fill="#1C2938" text-anchor="start" font-weight="500">规模化：5 万～100 万日活</text>
+<text x="804" y="250" font-size="17" fill="#5C6878" text-anchor="start" font-weight="400">月广告收入（万元）</text>
+<line x1="876" y1="544.0" x2="1472" y2="544.0" stroke="#E4E8EE"/>
+<text x="863" y="550.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">0</text>
+<line x1="876" y1="477.0" x2="1472" y2="477.0" stroke="#E4E8EE"/>
+<text x="863" y="483.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">500</text>
+<line x1="876" y1="410.0" x2="1472" y2="410.0" stroke="#E4E8EE"/>
+<text x="863" y="416.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">1,000</text>
+<line x1="876" y1="343.0" x2="1472" y2="343.0" stroke="#E4E8EE"/>
+<text x="863" y="349.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">1,500</text>
+<line x1="876" y1="276.0" x2="1472" y2="276.0" stroke="#E4E8EE"/>
+<text x="863" y="282.0" font-size="16" fill="#647182" text-anchor="end" font-weight="400">2,000</text>
+<rect x="898.2308" y="543.477199" width="22.648" height="0.5228009999999998" fill="#8794A2"/>
+<rect x="924.2760000000001" y="539.38705" width="22.648" height="4.61295" fill="#2463B6"/>
+<rect x="950.3212000000001" y="531.7762623076923" width="22.648" height="12.223737692307694" fill="#277A5B"/>
+<text x="935.6" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">5万</text>
+<rect x="1017.4308" y="542.954398" width="22.648" height="1.0456019999999997" fill="#8794A2"/>
+<rect x="1043.4759999999999" y="534.7741" width="22.648" height="9.2259" fill="#2463B6"/>
+<rect x="1069.5212" y="519.5525246153846" width="22.648" height="24.447475384615387" fill="#277A5B"/>
+<text x="1054.8" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">10万</text>
+<rect x="1136.6308" y="541.908796" width="22.648" height="2.0912039999999994" fill="#8794A2"/>
+<rect x="1162.676" y="525.5482" width="22.648" height="18.4518" fill="#2463B6"/>
+<rect x="1188.7212" y="495.1050492307692" width="22.648" height="48.894950769230775" fill="#277A5B"/>
+<text x="1174.0" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">20万</text>
+<rect x="1255.8308" y="538.77199" width="22.648" height="5.228009999999999" fill="#8794A2"/>
+<rect x="1281.876" y="497.8705" width="22.648" height="46.12949999999999" fill="#2463B6"/>
+<rect x="1307.9212" y="421.7626230769231" width="22.648" height="122.23737692307692" fill="#277A5B"/>
+<text x="1293.2" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">50万</text>
+<rect x="1375.0308" y="533.54398" width="22.648" height="10.456019999999999" fill="#8794A2"/>
+<rect x="1401.076" y="451.741" width="22.648" height="92.25899999999999" fill="#2463B6"/>
+<rect x="1427.1212" y="299.5252461538462" width="22.648" height="244.47475384615385" fill="#277A5B"/>
+<text x="1412.4" y="573" font-size="18" fill="#1C2938" text-anchor="middle" font-weight="400">100万</text>
+<text x="1174.0" y="604" font-size="17" fill="#5C6878" text-anchor="middle" font-weight="400">日活用户（人；分类等距）</text>
+<text x="64" y="657" font-size="24" fill="#1C2938" text-anchor="start" font-weight="500">月收入明细（元 / 30 天）</text>
+<rect x="64" y="690" width="1430" height="48" fill="#F1F4F7"/>
+<text x="84" y="721" font-size="21" fill="#1C2938" text-anchor="start" font-weight="500">日活用户（人）</text>
+<text x="720" y="721" font-size="21" fill="#1C2938" text-anchor="end" font-weight="500">保守</text>
+<text x="1080" y="721" font-size="21" fill="#1C2938" text-anchor="end" font-weight="500">基准</text>
+<text x="1440" y="721" font-size="21" fill="#1C2938" text-anchor="end" font-weight="500">乐观</text>
+<text x="84" y="770" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">1,000</text>
+<text x="720" y="770" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">780</text>
+<text x="1080" y="770" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">6,885</text>
+<text x="1440" y="770" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">18,244</text>
+<line x1="64" x2="1494" y1="787" y2="787" stroke="#E8EBF0"/>
+<rect x="64" y="787" width="1430" height="49" fill="#F8F9FB"/>
+<text x="84" y="819" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">5,000</text>
+<text x="720" y="819" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">3,901</text>
+<text x="1080" y="819" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">34,425</text>
+<text x="1440" y="819" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">91,222</text>
+<line x1="64" x2="1494" y1="836" y2="836" stroke="#E8EBF0"/>
+<text x="84" y="868" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">10,000</text>
+<text x="720" y="868" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">7,803</text>
+<text x="1080" y="868" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">68,850</text>
+<text x="1440" y="868" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">182,444</text>
+<line x1="64" x2="1494" y1="885" y2="885" stroke="#E8EBF0"/>
+<rect x="64" y="885" width="1430" height="49" fill="#F8F9FB"/>
+<text x="84" y="917" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">50,000</text>
+<text x="720" y="917" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">39,015</text>
+<text x="1080" y="917" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">344,250</text>
+<text x="1440" y="917" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">912,219</text>
+<line x1="64" x2="1494" y1="934" y2="934" stroke="#E8EBF0"/>
+<text x="84" y="966" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">100,000</text>
+<text x="720" y="966" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">78,030</text>
+<text x="1080" y="966" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">688,500</text>
+<text x="1440" y="966" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">1,824,438</text>
+<line x1="64" x2="1494" y1="983" y2="983" stroke="#E8EBF0"/>
+<rect x="64" y="983" width="1430" height="49" fill="#F8F9FB"/>
+<text x="84" y="1015" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">200,000</text>
+<text x="720" y="1015" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">156,060</text>
+<text x="1080" y="1015" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">1,377,000</text>
+<text x="1440" y="1015" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">3,648,877</text>
+<line x1="64" x2="1494" y1="1032" y2="1032" stroke="#E8EBF0"/>
+<text x="84" y="1064" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">500,000</text>
+<text x="720" y="1064" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">390,150</text>
+<text x="1080" y="1064" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">3,442,500</text>
+<text x="1440" y="1064" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">9,122,192</text>
+<line x1="64" x2="1494" y1="1081" y2="1081" stroke="#E8EBF0"/>
+<rect x="64" y="1081" width="1430" height="49" fill="#F8F9FB"/>
+<text x="84" y="1113" font-size="21" fill="#1C2938" text-anchor="start" font-weight="400">1,000,000</text>
+<text x="720" y="1113" font-size="22" fill="#8794A2" text-anchor="end" font-weight="400">780,300</text>
+<text x="1080" y="1113" font-size="22" fill="#2463B6" text-anchor="end" font-weight="500">6,885,000</text>
+<text x="1440" y="1113" font-size="22" fill="#277A5B" text-anchor="end" font-weight="400">18,244,385</text>
+<line x1="64" x2="1494" y1="1130" y2="1130" stroke="#E8EBF0"/>
+<text x="64" y="1181" font-size="20" fill="#5C6878" text-anchor="start" font-weight="400">三档对应每日制作 2 / 5 / 10 条，实际展示约 1.30 / 6.02 / 10.83 次；单价与转化均为模型假设。</text>
+<text x="64" y="1218" font-size="20" fill="#5C6878" text-anchor="start" font-weight="400">默认所有日活当天制作且可看广告；每日请求上限为 6 / 10 / 12 次。每批素材、每次导出均先计一次机会。</text>
+<text x="64" y="1255" font-size="20" fill="#5C6878" text-anchor="start" font-weight="400">仅含导入、AI 抠像、导出三个入口；等待 1 分钟不等于可计多条广告，新增入口未计入。</text>
+<text x="64" y="1292" font-size="20" fill="#5C6878" text-anchor="start" font-weight="400">广告收入尚未扣 AI、带宽、存储、人工、获客及税费。三档不是置信区间，实际收入可能低于保守档。</text>
+<text x="64" y="1338" font-size="18" fill="#728092" text-anchor="start" font-weight="400">来源：用户业务输入 + 可调整经营模型；计费定义参考穿山甲 / Taku 官方资料。测算日期：2026-11-18。</text>
+<text x="64" y="1372" font-size="18" fill="#728092" text-anchor="start" font-weight="400">图表按稳定日活、稳定单价外推；规模增长后应重新检验填充率、广告密度与实际结算单价。</text>
+</g></svg>

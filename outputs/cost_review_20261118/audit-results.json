@@ -1,0 +1,731 @@
+{
+  "reviewDate": "2026-11-18",
+  "independent": {
+    "token": 77846,
+    "rack": 18000,
+    "bandwidth": 5000,
+    "server": 18750,
+    "ssd": 10000,
+    "hdd": 6666.666666666667,
+    "total": 136262.66666666666
+  },
+  "webBaseline": {
+    "valid": true,
+    "inputs": {
+      "months": 1,
+      "videos": 458674,
+      "token": 77846,
+      "aiCount": 90,
+      "aiPrice": 15000,
+      "aiMonths": 36,
+      "storagePB": 2,
+      "TBPerPB": 1000,
+      "rawFactor": 1,
+      "ssdShare": 0.2,
+      "ssdPrice": 1500,
+      "hddPrice": 250,
+      "diskMonths": 60,
+      "rackCount": 4,
+      "rackMonthlyPrice": 4500,
+      "bandwidthG": 5,
+      "bandwidthMonthly": 5000,
+      "cloudFixedAnnual": null,
+      "dataWorksAnnual": null,
+      "otherCloudMonthly": null,
+      "applicationCapex": null,
+      "storageHeadCapex": null,
+      "applicationMonths": 36,
+      "storageHeadMonths": 60,
+      "aiResidualPct": 50,
+      "diskResidualPct": 0
+    },
+    "details": [
+      {
+        "name": "AI Token",
+        "type": "按量费用",
+        "monthly": 77846
+      },
+      {
+        "name": "机柜及电费",
+        "type": "固定月费",
+        "monthly": 18000
+      },
+      {
+        "name": "5G机房网络带宽",
+        "type": "固定月费",
+        "monthly": 5000
+      },
+      {
+        "name": "90台生产服务器",
+        "type": "折旧损耗",
+        "monthly": 18750
+      },
+      {
+        "name": "SSD硬盘",
+        "type": "折旧损耗",
+        "monthly": 10000
+      },
+      {
+        "name": "机械硬盘",
+        "type": "折旧损耗",
+        "monthly": 6666.666666666667
+      },
+      {
+        "name": "云固定费用（不含DataWorks）",
+        "type": "固定月费",
+        "monthly": null
+      },
+      {
+        "name": "DataWorks",
+        "type": "固定月费",
+        "monthly": null
+      },
+      {
+        "name": "其他云按量费用",
+        "type": "按量费用",
+        "monthly": null
+      },
+      {
+        "name": "应用服务器",
+        "type": "折旧损耗",
+        "monthly": null
+      },
+      {
+        "name": "存储机头（不含硬盘）",
+        "type": "折旧损耗",
+        "monthly": null
+      }
+    ],
+    "monthlyVideos": 458674,
+    "variable": 77846,
+    "fixedCash": 23000,
+    "depreciation": 35416.666666666664,
+    "cash": 100846,
+    "total": 136262.66666666666,
+    "token": 77846,
+    "otherVariable": 0,
+    "fixed": 58416.666666666664,
+    "combined": 136262.66666666666,
+    "views": {
+      "token": {
+        "monthly": 77846,
+        "period": 77846,
+        "annual": 934152,
+        "unit": 0.1697196701796919
+      },
+      "fixedCash": {
+        "monthly": 23000,
+        "period": 23000,
+        "annual": 276000,
+        "unit": 0.05014454710753171
+      },
+      "depreciation": {
+        "monthly": 35416.666666666664,
+        "period": 35416.666666666664,
+        "annual": 425000,
+        "unit": 0.07721533521993107
+      },
+      "fixed": {
+        "monthly": 58416.666666666664,
+        "period": 58416.666666666664,
+        "annual": 701000,
+        "unit": 0.1273598823274628
+      },
+      "combined": {
+        "monthly": 136262.66666666666,
+        "period": 136262.66666666666,
+        "annual": 1635152,
+        "unit": 0.2970795525071547
+      },
+      "otherVariable": {
+        "monthly": 0,
+        "period": 0,
+        "annual": 0,
+        "unit": 0
+      },
+      "total": {
+        "monthly": 136262.66666666666,
+        "period": 136262.66666666666,
+        "annual": 1635152,
+        "unit": 0.2970795525071547
+      }
+    },
+    "unit": 0.2970795525071547,
+    "annual": 1635152,
+    "periodCost": 136262.66666666666,
+    "missing": [
+      "cloudFixedAnnual",
+      "dataWorksAnnual",
+      "otherCloudMonthly",
+      "applicationCapex",
+      "storageHeadCapex"
+    ],
+    "equipment": {
+      "aiCapex": 1350000,
+      "aiResidual": 675000,
+      "aiDepreciable": 675000,
+      "aiDep": 18750,
+      "ssdTB": 400,
+      "hddTB": 1600,
+      "ssdCapex": 600000,
+      "hddCapex": 400000,
+      "total": 2350000
+    }
+  },
+  "sourceAndHtmlAligned": true,
+  "metricsAligned": true,
+  "xlsx": {
+    "baseline": {
+      "B9": {
+        "value": 77846,
+        "formula": "=B7"
+      },
+      "B13": {
+        "value": 23000,
+        "formula": "=SUM(B11:B12)"
+      },
+      "B18": {
+        "value": 35416.666666666664,
+        "formula": "=SUM(B15:B17)"
+      },
+      "B20": {
+        "value": 100846,
+        "formula": "=SUM(B9,B13)"
+      },
+      "B21": {
+        "value": 58416.666666666664,
+        "formula": "=SUM(B13,B18)"
+      },
+      "B22": {
+        "value": 136262.66666666666,
+        "formula": "=SUM(B9,B21)"
+      },
+      "B24": {
+        "value": 0,
+        "formula": "='参数与计算'!B53"
+      },
+      "B25": {
+        "value": 0,
+        "formula": "='参数与计算'!B54"
+      },
+      "B26": {
+        "value": 136262.66666666666,
+        "formula": "=SUM(B22,B24:B25)"
+      },
+      "E22": {
+        "value": 0.2970795525071547,
+        "formula": "=C22/$C$5"
+      },
+      "E26": {
+        "value": 0.2970795525071547,
+        "formula": "=C26/$C$5"
+      },
+      "E28": {
+        "value": "待补",
+        "formula": "=IF(COUNTBLANK('参数与计算'!B28:B32)>0,\"待补\",E26)"
+      },
+      "B30": {
+        "value": 2350000,
+        "formula": "='参数与计算'!B48"
+      }
+    },
+    "supplemented": {
+      "B9": {
+        "value": 77846,
+        "formula": "=B7"
+      },
+      "B13": {
+        "value": 23000,
+        "formula": "=SUM(B11:B12)"
+      },
+      "B18": {
+        "value": 35416.666666666664,
+        "formula": "=SUM(B15:B17)"
+      },
+      "B20": {
+        "value": 100846,
+        "formula": "=SUM(B9,B13)"
+      },
+      "B21": {
+        "value": 58416.666666666664,
+        "formula": "=SUM(B13,B18)"
+      },
+      "B22": {
+        "value": 136262.66666666666,
+        "formula": "=SUM(B9,B21)"
+      },
+      "B24": {
+        "value": 10000,
+        "formula": "='参数与计算'!B53"
+      },
+      "B25": {
+        "value": 10000,
+        "formula": "='参数与计算'!B54"
+      },
+      "B26": {
+        "value": 156262.66666666666,
+        "formula": "=SUM(B22,B24:B25)"
+      },
+      "E22": {
+        "value": 0.2970795525071547,
+        "formula": "=C22/$C$5"
+      },
+      "E26": {
+        "value": 0.340683506513704,
+        "formula": "=C26/$C$5"
+      },
+      "E28": {
+        "value": "待补",
+        "formula": "=IF(COUNTBLANK('参数与计算'!B28:B32)>0,\"待补\",E26)"
+      },
+      "B30": {
+        "value": 2350000,
+        "formula": "='参数与计算'!B48"
+      }
+    },
+    "otherCloud": {
+      "B9": {
+        "value": 77846,
+        "formula": "=B7"
+      },
+      "B13": {
+        "value": 23000,
+        "formula": "=SUM(B11:B12)"
+      },
+      "B18": {
+        "value": 35416.666666666664,
+        "formula": "=SUM(B15:B17)"
+      },
+      "B20": {
+        "value": 100846,
+        "formula": "=SUM(B9,B13)"
+      },
+      "B21": {
+        "value": 58416.666666666664,
+        "formula": "=SUM(B13,B18)"
+      },
+      "B22": {
+        "value": 136262.66666666666,
+        "formula": "=SUM(B9,B21)"
+      },
+      "B24": {
+        "value": 10000,
+        "formula": "='参数与计算'!B53"
+      },
+      "B25": {
+        "value": 0,
+        "formula": "='参数与计算'!B54"
+      },
+      "B26": {
+        "value": 146262.66666666666,
+        "formula": "=SUM(B22,B24:B25)"
+      },
+      "E22": {
+        "value": 0.2970795525071547,
+        "formula": "=C22/$C$5"
+      },
+      "E26": {
+        "value": 0.3188815295104293,
+        "formula": "=C26/$C$5"
+      },
+      "E28": {
+        "value": "待补",
+        "formula": "=IF(COUNTBLANK('参数与计算'!B28:B32)>0,\"待补\",E26)"
+      },
+      "B30": {
+        "value": 2350000,
+        "formula": "='参数与计算'!B48"
+      }
+    },
+    "completeZero": {
+      "B9": {
+        "value": 77846,
+        "formula": "=B7"
+      },
+      "B13": {
+        "value": 23000,
+        "formula": "=SUM(B11:B12)"
+      },
+      "B18": {
+        "value": 35416.666666666664,
+        "formula": "=SUM(B15:B17)"
+      },
+      "B20": {
+        "value": 100846,
+        "formula": "=SUM(B9,B13)"
+      },
+      "B21": {
+        "value": 58416.666666666664,
+        "formula": "=SUM(B13,B18)"
+      },
+      "B22": {
+        "value": 136262.66666666666,
+        "formula": "=SUM(B9,B21)"
+      },
+      "B24": {
+        "value": 0,
+        "formula": "='参数与计算'!B53"
+      },
+      "B25": {
+        "value": 0,
+        "formula": "='参数与计算'!B54"
+      },
+      "B26": {
+        "value": 136262.66666666666,
+        "formula": "=SUM(B22,B24:B25)"
+      },
+      "E22": {
+        "value": 0.2970795525071547,
+        "formula": "=C22/$C$5"
+      },
+      "E26": {
+        "value": 0.2970795525071547,
+        "formula": "=C26/$C$5"
+      },
+      "E28": {
+        "value": 0.2970795525071547,
+        "formula": "=IF(COUNTBLANK('参数与计算'!B28:B32)>0,\"待补\",E26)"
+      },
+      "B30": {
+        "value": 2350000,
+        "formula": "='参数与计算'!B48"
+      }
+    },
+    "invalidMonths": {
+      "B9": {
+        "value": 77846,
+        "formula": "=B7"
+      },
+      "B13": {
+        "value": 23000,
+        "formula": "=SUM(B11:B12)"
+      },
+      "B18": {
+        "value": 35416.666666666664,
+        "formula": "=SUM(B15:B17)"
+      },
+      "B20": {
+        "value": 100846,
+        "formula": "=SUM(B9,B13)"
+      },
+      "B21": {
+        "value": 58416.666666666664,
+        "formula": "=SUM(B13,B18)"
+      },
+      "B22": {
+        "value": 136262.66666666666,
+        "formula": "=SUM(B9,B21)"
+      },
+      "B24": {
+        "value": 0,
+        "formula": "='参数与计算'!B53"
+      },
+      "B25": {
+        "value": "#DIV/0!",
+        "formula": "='参数与计算'!B54"
+      },
+      "B26": {
+        "value": "#DIV/0!",
+        "formula": "=SUM(B22,B24:B25)"
+      },
+      "E22": {
+        "value": 0.2970795525071547,
+        "formula": "=C22/$C$5"
+      },
+      "E26": {
+        "value": "#DIV/0!",
+        "formula": "=C26/$C$5"
+      },
+      "E28": {
+        "value": "#DIV/0!",
+        "formula": "=IF(COUNTBLANK('参数与计算'!B28:B32)>0,\"待补\",E26)"
+      },
+      "B30": {
+        "value": 2350000,
+        "formula": "='参数与计算'!B48"
+      }
+    },
+    "formulaErrors": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+  },
+  "webCases": {
+    "allZero": {
+      "override": {
+        "cloudFixedAnnual": 0,
+        "dataWorksAnnual": 0,
+        "otherCloudMonthly": 0,
+        "applicationCapex": 0,
+        "storageHeadCapex": 0
+      },
+      "valid": true,
+      "missing": [],
+      "token": 77846,
+      "fixed": 58416.666666666664,
+      "combined": 136262.66666666666,
+      "total": "136262.66666666666",
+      "unit": "0.2970795525071547",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 675000,
+        "aiDepreciable": 675000,
+        "aiDep": 18750,
+        "ssdTB": 400,
+        "hddTB": 1600,
+        "ssdCapex": 600000,
+        "hddCapex": 400000,
+        "total": 2350000
+      }
+    },
+    "supplementFixed": {
+      "override": {
+        "cloudFixedAnnual": 120000,
+        "applicationCapex": 360000
+      },
+      "valid": true,
+      "missing": [
+        "dataWorksAnnual",
+        "otherCloudMonthly",
+        "storageHeadCapex"
+      ],
+      "token": 77846,
+      "fixed": 78416.66666666666,
+      "combined": 156262.66666666666,
+      "total": "156262.66666666666",
+      "unit": "0.340683506513704",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 675000,
+        "aiDepreciable": 675000,
+        "aiDep": 18750,
+        "ssdTB": 400,
+        "hddTB": 1600,
+        "ssdCapex": 600000,
+        "hddCapex": 400000,
+        "total": 2710000
+      }
+    },
+    "otherCloud": {
+      "override": {
+        "otherCloudMonthly": 10000
+      },
+      "valid": true,
+      "missing": [
+        "cloudFixedAnnual",
+        "dataWorksAnnual",
+        "applicationCapex",
+        "storageHeadCapex"
+      ],
+      "token": 77846,
+      "fixed": 58416.666666666664,
+      "combined": 136262.66666666666,
+      "total": "146262.66666666666",
+      "unit": "0.3188815295104293",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 675000,
+        "aiDepreciable": 675000,
+        "aiDep": 18750,
+        "ssdTB": 400,
+        "hddTB": 1600,
+        "ssdCapex": 600000,
+        "hddCapex": 400000,
+        "total": 2350000
+      }
+    },
+    "residualZero": {
+      "override": {
+        "aiResidualPct": 0
+      },
+      "valid": true,
+      "missing": [
+        "cloudFixedAnnual",
+        "dataWorksAnnual",
+        "otherCloudMonthly",
+        "applicationCapex",
+        "storageHeadCapex"
+      ],
+      "token": 77846,
+      "fixed": 77166.66666666666,
+      "combined": 155012.66666666666,
+      "total": "155012.66666666666",
+      "unit": "0.33795825938829466",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 0,
+        "aiDepreciable": 1350000,
+        "aiDep": 37500,
+        "ssdTB": 400,
+        "hddTB": 1600,
+        "ssdCapex": 600000,
+        "hddCapex": 400000,
+        "total": 2350000
+      }
+    },
+    "capacity125": {
+      "override": {
+        "rawFactor": 1.25
+      },
+      "valid": true,
+      "missing": [
+        "cloudFixedAnnual",
+        "dataWorksAnnual",
+        "otherCloudMonthly",
+        "applicationCapex",
+        "storageHeadCapex"
+      ],
+      "token": 77846,
+      "fixed": 62583.333333333336,
+      "combined": 140429.33333333334,
+      "total": "140429.33333333334",
+      "unit": "0.30616370959185246",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 675000,
+        "aiDepreciable": 675000,
+        "aiDep": 18750,
+        "ssdTB": 500,
+        "hddTB": 2000,
+        "ssdCapex": 750000,
+        "hddCapex": 500000,
+        "total": 2600000
+      }
+    },
+    "invalidVideos": {
+      "override": {
+        "videos": 0
+      },
+      "valid": false,
+      "errors": [
+        "最近一个月视频产量"
+      ],
+      "total": "undefined",
+      "unit": "undefined"
+    },
+    "invalidResidual": {
+      "override": {
+        "aiResidualPct": 101
+      },
+      "valid": false,
+      "errors": [
+        "生产服务器期末残值率"
+      ],
+      "total": "undefined",
+      "unit": "undefined"
+    },
+    "invalidHiddenMonths": {
+      "override": {
+        "applicationCapex": 360000,
+        "applicationMonths": 0
+      },
+      "valid": true,
+      "missing": [
+        "cloudFixedAnnual",
+        "dataWorksAnnual",
+        "otherCloudMonthly",
+        "storageHeadCapex"
+      ],
+      "token": 77846,
+      "fixed": null,
+      "combined": null,
+      "total": "Infinity",
+      "unit": "Infinity",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 675000,
+        "aiDepreciable": 675000,
+        "aiDep": 18750,
+        "ssdTB": 400,
+        "hddTB": 1600,
+        "ssdCapex": 600000,
+        "hddCapex": 400000,
+        "total": 2710000
+      }
+    },
+    "invalidHiddenShare": {
+      "override": {
+        "ssdShare": 1.2
+      },
+      "valid": true,
+      "missing": [
+        "cloudFixedAnnual",
+        "dataWorksAnnual",
+        "otherCloudMonthly",
+        "applicationCapex",
+        "storageHeadCapex"
+      ],
+      "token": 77846,
+      "fixed": 100083.33333333333,
+      "combined": 177929.3333333333,
+      "total": "177929.3333333333",
+      "unit": "0.38792112335413237",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 675000,
+        "aiDepreciable": 675000,
+        "aiDep": 18750,
+        "ssdTB": 2400,
+        "hddTB": -399.9999999999999,
+        "ssdCapex": 3600000,
+        "hddCapex": -99999.99999999997,
+        "total": 4850000
+      }
+    },
+    "invalidPeriod": {
+      "override": {
+        "months": 0
+      },
+      "valid": true,
+      "missing": [
+        "cloudFixedAnnual",
+        "dataWorksAnnual",
+        "otherCloudMonthly",
+        "applicationCapex",
+        "storageHeadCapex"
+      ],
+      "token": null,
+      "fixed": 58416.666666666664,
+      "combined": null,
+      "total": "Infinity",
+      "unit": "NaN",
+      "equipment": {
+        "aiCapex": 1350000,
+        "aiResidual": 675000,
+        "aiDepreciable": 675000,
+        "aiDep": 18750,
+        "ssdTB": 400,
+        "hddTB": 1600,
+        "ssdCapex": 600000,
+        "hddCapex": 400000,
+        "total": 2350000
+      }
+    }
+  },
+  "sensitivity": {
+    "per10000Monthly": 0.02180197700327466,
+    "per100000Annual": 0.018168314169395548,
+    "serverResidualZero": 0.33795825938829466,
+    "capacity125": 0.30616370959185246,
+    "paidSensitivity": [
+      {
+        "assumedPaidShare": 1,
+        "knownCostPerPaid": 0.2970795525071547,
+        "tokenPerPaid": 0.1697196701796919
+      },
+      {
+        "assumedPaidShare": 0.8,
+        "knownCostPerPaid": 0.3713494406339433,
+        "tokenPerPaid": 0.21214958772461484
+      },
+      {
+        "assumedPaidShare": 0.58,
+        "knownCostPerPaid": 0.5122061250123356,
+        "tokenPerPaid": 0.29262012099946877
+      },
+      {
+        "assumedPaidShare": 0.5,
+        "knownCostPerPaid": 0.5941591050143094,
+        "tokenPerPaid": 0.3394393403593838
+      }
+    ],
+    "budgetShortfall": 17552
+  }
+}

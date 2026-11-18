@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="沿用现有 AI 电商视频售卖业务，查看独立财务数据、三方收益与定价模型。">
+<title>当前模式 · AI 电商商业研究</title>
+<style>
+:root{--bg:#f7fafb;--paper:#fff;--ink:#293849;--muted:#71808e;--line:#e7edf1;--teal:#248573;--teal-light:#eaf7f2;--navy:#4d79c7;--sage:#bac8d2;--amber:#ad7628;--red:#bf5e71;--red-light:#fceff2;--chart-mint:#40aa94;--chart-blue:#608ed8;--chart-lavender:#9780cf;--chart-amber:#e1b364;--chart-coral:#dc8b9b;--chart-track:#f0f4f7;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.65}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:4px}button:disabled{cursor:default}::selection{background:#cfe3d8}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:inherit;font-variant-numeric:tabular-nums}.num,.kpi strong,.stat-value,output,td{font-variant-numeric:tabular-nums}.topbar{position:sticky;top:0;z-index:20;background:rgba(244,245,242,.97);border-bottom:1px solid var(--line)}.topinner{max-width:1440px;margin:auto;display:flex;align-items:center;gap:26px;padding:17px 40px}.brand{font-size:13px;font-weight:650;letter-spacing:.04em;display:flex;align-items:center;gap:11px;white-space:nowrap}.brand-mark{width:27px;height:27px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:11px;letter-spacing:-1px}.nav{display:flex;gap:24px;margin-left:auto}.nav a{color:var(--muted);font-size:12px;white-space:nowrap}.nav a.active{color:var(--teal);font-weight:650}.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;font-size:12px;white-space:nowrap}.btn:hover{background:var(--teal-light);border-color:var(--sage)}.btn.solid{background:var(--ink);color:white;border-color:var(--ink)}.progress{height:2px;background:var(--teal);width:0}.shell{max-width:1360px;margin:0 auto;padding:0 40px}.hero{padding:66px 0 30px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--teal);font-weight:650;text-transform:uppercase}.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}.hero h1{font-size:52px;letter-spacing:-.055em;font-weight:620;line-height:1.22;margin:19px 0 18px}.hero h1 span{color:var(--teal)}.hero-copy{max-width:460px;color:var(--muted);font-size:14px}.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tag{font-size:10px;line-height:1.5;padding:5px 9px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}.tag.green{background:var(--teal-light);color:var(--teal);border-color:transparent}.hero-aside{border-left:1px solid var(--line);padding-left:32px}.mini-label{font-size:11px;color:var(--muted);letter-spacing:.04em}.hero-aside .big{font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.04em;margin:10px 0 8px}.hero-aside .big small{font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0}.hero-aside p{font-size:12px;color:var(--muted);margin:6px 0 20px}.hero-range{display:flex;gap:30px;margin-top:20px}.hero-range strong{font-size:20px;display:block;font-weight:550}.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:6px}.kpi{padding:24px 26px;position:relative}.kpi+.kpi{border-left:1px solid var(--line)}.kpi-label{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}.kpi strong{font-size:29px;font-weight:580;line-height:1.4;letter-spacing:-.04em;display:block;margin-top:8px}.kpi strong small{font-size:12px;font-weight:400;margin-left:5px;letter-spacing:0}.kpi p{font-size:10px;margin:5px 0 0;color:var(--muted)}.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block}.section{padding-top:58px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:22px}.section-index{font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:7px;letter-spacing:.12em}.section h2{font-size:27px;font-weight:570;letter-spacing:-.03em;line-height:1.35;margin:0}.section-desc{color:var(--muted);max-width:410px;font-size:12px;margin:0;text-align:right}.lanes{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}.lane{display:grid;grid-template-columns:160px 1fr 1fr 1fr 155px;align-items:center;gap:15px}.lane+.lane{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}.lane-title{font-weight:600;font-size:13px}.lane-title small{font-size:10px;color:var(--muted);display:block;font-weight:400}.flow-step{position:relative;padding-right:22px;font-size:12px}.flow-step b{display:block;font-weight:550}.flow-step small{color:var(--muted);font-size:10px}.flow-step:after{content:'→';position:absolute;right:0;top:9px;color:var(--sage);font-size:18px}.lane-result{text-align:right;font-size:12px;color:var(--teal);font-weight:550}.note{font-size:11px;color:var(--muted);padding:11px 0;margin:0}.note b{font-weight:550;color:var(--ink)}.grid{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px 24px 17px;min-width:0}.panel.wide{grid-column:1/-1}.panel-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:5px}.panel h3{font-size:15px;font-weight:580;letter-spacing:-.02em;margin:0;line-height:1.5}.chart-no{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.65;white-space:nowrap}.sub{font-size:11px;color:var(--muted);margin:4px 0 16px}.chart{min-height:170px}.caption{font-size:10px;color:var(--muted);line-height:1.6;margin:10px 0 0;border-top:1px solid #edf0ec;padding-top:9px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:8px 0 10px}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:10px;height:5px;display:inline-block;border-radius:1px}.insight-strip{margin:20px 0 0;padding:16px 20px;border-left:3px solid var(--teal);background:var(--teal-light);display:flex;gap:22px;align-items:center}.insight-strip strong{font-size:16px;font-weight:580;white-space:nowrap}.insight-strip p{margin:0;font-size:12px;color:#526a62}.split-60{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.control-panel{background:#edf1eb;border:1px solid var(--line);border-radius:6px;padding:24px;margin-bottom:18px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.control label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:12px}.control output{color:var(--teal);font-weight:650}.control input[type=range]{width:100%;accent-color:var(--teal);height:4px;display:block;margin:20px 0 14px;cursor:pointer}.range-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.control small{display:block;color:var(--muted);font-size:10px}.input-wrap{display:flex;align-items:center;gap:8px}.control input[type=number],.control select{width:100%;background:white;border:1px solid #cfd9d1;border-radius:4px;padding:8px 10px;color:var(--ink);outline-offset:2px}.control input[type=number]{font-family:var(--mono);font-size:14px}.controls-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:19px;gap:15px}.controls-bottom p{font-size:10px;color:var(--muted);margin:0}.live-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d3ded3;padding-top:18px;margin-top:24px;gap:20px}.live-stats.five{grid-template-columns:repeat(5,minmax(0,1fr))}.stat-label{font-size:10px;color:var(--muted)}.stat-value{display:block;font-size:25px;line-height:1.4;font-weight:560;letter-spacing:-.03em;margin-top:4px}.stat-value small{font-size:11px;font-weight:400;letter-spacing:0;margin-left:3px}.positive{color:var(--teal)}.negative{color:var(--red)}.status-note{padding:10px 14px;border-radius:3px;background:var(--teal-light);font-size:11px;color:var(--teal);margin:13px 0 0}.status-note.bad{color:var(--red);background:var(--red-light)}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.data-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.data-table th{font-size:10px;text-align:right;color:var(--muted);font-weight:500;background:#f5f7f3}.data-table td,.data-table th{padding:11px 13px;border-bottom:1px solid #e7ece6;text-align:right}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table td.base{font-weight:600;color:var(--teal);background:#f1f7f1}.data-table tr:last-child td{border-bottom:0}.heatmap{display:grid;gap:4px;font-size:10px;min-width:400px;align-items:stretch}.heat-label{color:var(--muted);display:flex;align-items:center;justify-content:center;min-height:28px;font-size:9px;white-space:nowrap}.heat-cell{display:flex;justify-content:center;align-items:center;min-height:32px;border-radius:2px;font-variant-numeric:tabular-nums;position:relative}.heat-cell.feasible:after{content:'';position:absolute;inset:0;border:1.5px solid var(--teal);border-radius:2px}.heat-axis{display:flex;justify-content:space-between;gap:14px;font-size:10px;color:var(--muted);margin-bottom:8px}.heat-key{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted);margin-top:10px}.heat-key i{width:12px;height:12px;background:var(--teal-light);border:1.5px solid var(--teal);display:inline-block}.scenario-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px;background:white}.scenario-card{padding:23px 26px}.scenario-card+.scenario-card{border-left:1px solid var(--line)}.scenario-card.selected{background:var(--teal-light)}.scenario-card h3{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:580;margin:0 0 12px}.scenario-card .metric{font-size:30px;line-height:1.25;font-weight:550;letter-spacing:-.04em}.scenario-card .metric small{font-size:11px;font-weight:400;letter-spacing:0}.scenario-card p{font-size:11px;color:var(--muted);margin:10px 0 0}.scenario-mini{display:flex;justify-content:space-between;padding-top:13px;margin-top:15px;border-top:1px solid var(--line);gap:8px;font-size:10px;color:var(--muted)}.scenario-mini b{color:var(--ink);font-size:12px;font-weight:550;display:block;margin-top:3px}.tabs{display:inline-flex;gap:2px;background:#e9eee7;padding:3px;border-radius:4px}.tabs button{border:0;background:transparent;padding:6px 13px;font-size:10px;color:var(--muted);border-radius:3px}.tabs button.active{background:white;color:var(--teal);font-weight:600}.table-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.table-head h3{margin:0}.lab-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}.lab-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;border-top:1px solid #d3ded3;padding-top:22px;margin-top:24px}.lab-scenario{margin-top:10px}.opportunities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:25px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.opportunity .label{font-family:var(--mono);font-size:10px;color:var(--teal)}.opportunity h3{font-weight:570;font-size:14px;margin:7px 0}.opportunity p{font-size:11px;color:var(--muted);margin:5px 0}.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border:1px solid var(--line);border-radius:5px;background:var(--paper)}.roadmap>div{padding:22px}.roadmap>div+div{border-left:1px solid var(--line)}.roadmap .step{font-family:var(--mono);font-size:11px;color:var(--teal)}.roadmap h3{font-size:13px;font-weight:580;margin:12px 0 7px}.roadmap p{font-size:11px;color:var(--muted);margin:0}.audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:22px 0}.audit-item{border-top:1px solid var(--line);padding-top:15px}.audit-item h3{font-size:12px;margin:0 0 8px;font-weight:580}.audit-item p{font-size:11px;color:var(--muted);margin:0}.definitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0}.definition{font-size:11px;color:var(--muted)}.definition b{display:block;font-size:12px;font-weight:580;color:var(--ink);margin-bottom:5px}details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-size:12px;color:var(--ink);list-style-position:inside}summary span{color:var(--muted);font-size:10px;margin-left:14px}.original{font-family:inherit;font-size:11px;line-height:1.9;white-space:pre-wrap;word-break:break-word;padding:18px 22px;background:white;border:1px solid var(--line);max-height:600px;overflow:auto;color:var(--muted)}.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.formula{background:white;padding:20px;border:1px solid var(--line);font-size:11px;color:var(--muted);border-radius:5px}.formula code{display:block;color:var(--ink);font-family:var(--mono);font-size:11px;line-height:2;white-space:pre-wrap;margin-top:8px}.sources-row{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);padding:22px 0;margin-top:15px}.sources-row p{font-size:11px;color:var(--muted);margin:0}.footer{margin-top:40px;background:var(--ink);color:#d3dcd5;padding:30px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:10px}.footer strong{font-size:13px;color:#fff;font-weight:500}.tooltip{position:fixed;z-index:99;pointer-events:none;background:var(--ink);color:white;padding:9px 12px;font-size:11px;line-height:1.7;border-radius:4px;max-width:280px;display:none;white-space:pre-line}.back-top{position:fixed;bottom:24px;right:24px;background:var(--paper);border:1px solid var(--line);border-radius:4px;width:36px;height:36px;color:var(--muted);font-size:18px;z-index:10}.noscript{background:var(--red-light);padding:20px;text-align:center;color:var(--red)}.print-note{display:none}
+@media(min-width:1500px){.hero{padding-top:75px}.shell{max-width:1400px}.hero h1{font-size:58px}.kpi strong{font-size:32px}}
+@media(max-width:1100px){.topinner{padding:15px 25px;gap:15px}.nav{gap:15px}.nav a{font-size:11px}.shell{padding:0 25px}.hero-grid{gap:35px}.hero h1{font-size:44px}.kpi{padding:20px}.kpi strong{font-size:25px}.panel{padding:20px 18px 15px}.hero-aside .big{font-size:40px}.grid.three{grid-template-columns:1fr 1fr}.lab-extra{gap:16px}.live-stats.five{gap:12px}.stat-value{font-size:22px}.lane{grid-template-columns:135px 1fr 1fr 1fr 125px;gap:12px}}
+@media(max-width:800px){.brand{font-size:12px}.topinner{flex-wrap:wrap;gap:12px;padding:12px 22px}.nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px}.topinner>.btn{margin-left:auto}.shell{padding:0 22px}.hero{padding:38px 0 15px}.hero-grid{grid-template-columns:1fr;gap:25px}.hero h1{font-size:43px}.hero-aside{padding:20px 0 0;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.hero-aside .mini-label{grid-column:1/-1}.hero-aside .big{grid-column:1;margin:12px 0 0;font-size:38px}.hero-aside p{grid-column:1;margin-top:6px}.hero-range{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;margin-top:10px;justify-content:center}.hero-range strong{font-size:18px}.hero-aside #heroBand{grid-column:1/-1}.kpis{grid-template-columns:1fr 1fr;margin-top:22px}.kpi{padding:18px 20px}.kpi:nth-child(3){border-left:0;border-top:1px solid var(--line)}.kpi:nth-child(4){border-top:1px solid var(--line)}.kpi strong{font-size:27px}.section{padding-top:40px}.section-head{display:block;margin-bottom:18px}.section-desc{text-align:left;margin-top:10px;max-width:600px}.section h2{font-size:24px}.grid,.grid.three,.split-60{grid-template-columns:1fr}.lane{grid-template-columns:1fr 1fr 1fr;gap:14px}.lane-title{grid-column:1/-1}.lane-result{grid-column:1/-1;text-align:left;padding-top:8px}.flow-step:last-of-type:after{display:none}.controls{gap:20px;grid-template-columns:1fr}.control-panel{padding:22px}.live-stats{grid-template-columns:1fr 1fr;gap:17px}.live-stats.five{grid-template-columns:1fr 1fr}.stat-value{font-size:25px}.lab-top{grid-template-columns:1fr;gap:22px}.lab-extra{grid-template-columns:1fr 1fr;gap:22px}.scenario-card{padding:18px 15px}.scenario-card .metric{font-size:25px}.scenario-mini{flex-wrap:wrap}.scenario-card p{font-size:10px}.opportunities{grid-template-columns:1fr;gap:22px}.roadmap{grid-template-columns:1fr 1fr}.roadmap>div:nth-child(3){border-left:0;border-top:1px solid var(--line)}.roadmap>div:nth-child(4){border-top:1px solid var(--line)}.audit-grid,.formula-grid{grid-template-columns:1fr;gap:18px}.definitions{grid-template-columns:1fr;gap:15px}.insight-strip{display:block}.insight-strip p{margin-top:7px}.sources-row{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}.chart{min-height:unset}.back-top{bottom:15px;right:15px}.panel h3{font-size:14px}}
+@media(max-width:420px){.shell{padding:0 16px}.topinner{padding:12px 16px}.hero h1{font-size:37px}.hero-aside .big{font-size:32px}.kpi{padding:17px 14px}.kpi strong{font-size:25px}.panel{padding:19px 15px 14px}.scenario-cards{grid-template-columns:1fr}.scenario-card+.scenario-card{border-left:0;border-top:1px solid var(--line)}.scenario-card{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}.scenario-card h3{grid-column:1;margin:0}.scenario-card .metric{grid-row:1/3;grid-column:2;align-self:center}.scenario-card p{margin:0;grid-column:1}.scenario-mini{grid-column:1/-1;margin-top:5px;padding-top:8px}.control-panel{padding:18px}.controls-bottom{align-items:flex-start}.table-head{align-items:flex-start;flex-direction:column}.nav a{font-size:10px}.brand{font-size:11px}.topinner>.btn{font-size:10px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.topbar,.back-top,.tooltip,.btn,.tabs,.control input,.control select,.range-labels{display:none!important}.shell{padding:0;max-width:none}.hero{padding-top:10px}.hero-grid{grid-template-columns:1.1fr 1fr;gap:30px}.hero h1{font-size:36px}.hero-aside .big{font-size:32px}.hero-aside{display:block;border-top:0;border-left:1px solid var(--line);padding-left:20px}.hero-range{display:flex;flex-direction:row;gap:25px}.kpis{margin-top:22px}.kpi{padding:14px}.kpi strong{font-size:24px}.section{padding-top:26px}.section-head{break-after:avoid;display:flex}.section h2{font-size:22px}.section-desc{text-align:right}.panel,.control-panel,.scenario-cards,.roadmap,.opportunities,.insight-strip,.kpis{break-inside:avoid}.panel{padding:17px}.grid,.split-60{grid-template-columns:1fr 1fr;gap:12px}.grid.three{grid-template-columns:repeat(3,1fr)}.caption{font-size:9px}.control-panel{padding:17px}.controls{grid-template-columns:repeat(3,1fr);gap:20px}.control label{margin-bottom:4px}.controls-bottom{margin-top:8px}.live-stats{margin-top:12px;padding-top:12px}.lab-top{grid-template-columns:repeat(3,1fr)}.lab-extra{grid-template-columns:repeat(4,1fr);margin-top:14px;padding-top:14px}.live-stats.five{grid-template-columns:repeat(5,1fr)}.stat-value{font-size:22px}.scenario-cards{grid-template-columns:repeat(3,1fr)}.scenario-card{display:block;padding:18px}.scenario-card+.scenario-card{border-left:1px solid var(--line);border-top:0}.table-scroll{overflow:visible}.data-table{font-size:10px}.heatmap{min-width:0}.opportunities{grid-template-columns:repeat(3,1fr)}.roadmap{grid-template-columns:repeat(4,1fr)}.roadmap>div:nth-child(3),.roadmap>div:nth-child(4){border-top:0;border-left:1px solid var(--line)}.audit-grid,.formula-grid{grid-template-columns:1fr 1fr}.definitions{grid-template-columns:repeat(3,1fr)}.footer{margin-top:25px;padding:20px 0}.footer-inner{flex-direction:row}.print-note{display:block;font-size:10px;color:var(--muted);margin:10px 0}.chart{min-height:0}details:not([open]){display:none}details[open] .original{max-height:none;overflow:visible}#sources{break-before:page}}
+@media(max-width:800px){.hero-aside .big small{display:block;font-size:12px;line-height:1.5;margin-top:8px}}
+@media(max-width:600px){.hero-aside{display:block}.hero-range{flex-direction:row;justify-content:flex-start;gap:28px;margin-bottom:12px}.hero-aside .big{font-size:36px}.hero-aside .big small{display:inline;margin-left:6px}}
+
+
+/* Separate business entrances and report navigation. */
+html{scroll-padding-top:154px}.modebar{border-top:1px solid var(--line)}.mode-inner{max-width:1440px;margin:auto;padding:10px 40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.mode-label{font-size:11px;color:var(--muted)}.mode-label b{color:var(--ink);font-weight:600;margin-left:8px}.mode-switch{display:flex;gap:4px;background:#e7ece7;border-radius:5px;padding:3px}.mode-switch a{padding:7px 17px;border-radius:3px;font-size:12px;color:var(--muted);white-space:nowrap}.mode-switch a[aria-current="page"]{background:white;box-shadow:0 1px 4px #2032390d;color:var(--teal);font-weight:600}.mode-switch a:hover{background:#ffffffaa;color:var(--teal)}.export-actions{display:flex;gap:8px;flex-wrap:wrap}.research-status{border:1px solid var(--line);background:var(--teal-light);padding:18px 22px;display:flex;align-items:center;gap:22px;border-radius:6px;margin-bottom:18px}.research-status p{font-size:12px;margin:0;color:var(--muted)}.status-label{color:var(--teal);font-size:12px;white-space:nowrap;font-weight:600}.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.research-grid h3{margin-top:12px}.research-grid .sub{margin-top:12px}.text-link{font-size:12px;color:var(--teal);font-weight:600}.formula-grid>.formula:only-child{grid-column:1/-1}.topinner{gap:20px}.nav{gap:20px}body[data-mode="accessible"]{--teal:#4779be;--teal-light:#edf4fd}.landing{min-height:100vh;display:flex;flex-direction:column}.landing-header{border-bottom:1px solid var(--line)}.landing-header .topinner{padding-top:24px;padding-bottom:24px}.landing-meta{margin-left:auto;color:var(--muted);font-size:11px}.landing-main{flex:1;max-width:1240px;width:100%;margin:0 auto;padding:65px 40px 54px}.landing-hero{display:flex;justify-content:space-between;gap:50px;align-items:flex-end;margin-bottom:38px}.landing h1{font-size:48px;font-weight:600;line-height:1.25;letter-spacing:-.045em;margin:15px 0 0}.landing-intro{max-width:350px;font-size:13px;color:var(--muted);margin:0 0 4px}.entrances{display:grid;grid-template-columns:1fr 1fr;gap:24px}.entrance{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:7px;padding:32px;transition:box-shadow .15s,border-color .15s}.entrance:hover{box-shadow:0 12px 30px #2032390c}.entrance.accessible{--teal:#4779be;--teal-light:#edf4fd}.entrance-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.entrance-no{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.09em}.entrance h2{font-size:32px;letter-spacing:-.03em;margin:23px 0 8px;font-weight:600}.entrance-description{color:var(--muted);font-size:13px;line-height:1.8;min-height:48px;margin:0}.entrance-points{display:flex;flex-wrap:wrap;gap:8px;margin:23px 0 26px}.entrance-point{padding:5px 10px;background:var(--teal-light);border-radius:3px;color:var(--teal);font-size:11px}.entrance-note{padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);min-height:64px;margin-top:auto}.entrance-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:var(--teal);color:white;border-radius:4px;margin-top:22px;font-size:13px;font-weight:550}.entrance-link:hover{color:white;filter:brightness(.95)}.entrance-link span{font-size:19px;line-height:1}.landing-caption{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:26px;color:var(--muted);font-size:11px}.landing-caption p{margin:0}.landing-footer{border-top:1px solid var(--line);color:var(--muted);font-size:10px;padding:19px 40px;text-align:center}.landing .eyebrow{font-size:10px}.mode-page-link{font-size:11px;color:var(--muted);white-space:nowrap}
+@media(max-width:1100px){.mode-inner{padding:10px 25px}.nav{gap:14px}.topinner{gap:14px}.mode-label{font-size:10px}}
+@media(max-width:800px){html{scroll-padding-top:193px}.mode-inner{padding:10px 22px}.mode-label{display:none}.mode-switch{margin-left:auto}.nav{gap:16px;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}.landing-main{padding:40px 22px}.landing-hero{display:block;margin-bottom:28px}.landing h1{font-size:39px}.landing-intro{margin:18px 0 0;max-width:520px}.entrances{gap:18px}.entrance{padding:25px}.entrance h2{font-size:28px}.entrance-description{min-height:72px}.landing-caption{align-items:flex-start;flex-direction:column;gap:10px}.research-grid{grid-template-columns:1fr}.research-status{display:block}.research-status p{margin-top:9px}.landing-header .topinner{padding:18px 22px}.landing-meta{font-size:10px}}
+@media(max-width:600px){.entrances{grid-template-columns:1fr}.entrance-description{min-height:0}.landing h1{font-size:36px}.landing-main{padding-top:34px}.entrance{padding:25px}.mode-switch a{padding:7px 12px;font-size:11px}.mode-inner{gap:8px;padding:9px 16px}.mode-page-link{font-size:10px}.kpi strong{font-size:23px}.research-status{padding:16px}}
+@media print{.modebar{display:none}.landing{min-height:auto}.entrances{grid-template-columns:1fr 1fr}.landing-main{padding:25px 0}.entrance{break-inside:avoid}.landing-footer{margin-top:30px}.hero:before{content:attr(data-mode-title);font-size:12px;color:var(--teal)}}
+
+/* Keep both plans directly accessible in the top banner. */
+.topinner>.mode-switch{margin-left:auto;flex-shrink:0}
+.mode-switch a{min-height:38px;display:flex;align-items:center;justify-content:center;padding:8px 20px}
+.mode-inner .nav{min-width:0}
+.landing-header{position:sticky;top:0;z-index:20;background:rgba(244,245,242,.97)}
+.landing-meta{margin-left:0}
+@media(max-width:800px){html{scroll-padding-top:170px}.topinner>.btn{margin-left:0}.mode-inner{flex-wrap:wrap;gap:10px}.mode-inner .nav{order:initial;flex:1;width:auto;margin-left:auto;justify-content:flex-end}.landing-meta{display:none}}
+@media(max-width:600px){.topbar .topinner{padding:12px 16px;gap:10px}.topinner>.mode-switch{margin-left:auto}.mode-switch a{padding:8px 12px;min-height:40px}.topinner>#printBtn{margin-left:auto}.mode-inner{display:block}.mode-page-link{display:none}.mode-inner .nav{width:100%;justify-content:space-between;gap:16px}.landing-header .topinner{padding:14px 16px;gap:10px}}
+@media print{.landing-header .mode-switch{display:none}}
+
+
+/* Airy screen theme. Shared by the entrance and offline reports. */
+@media screen {
+  body { line-height:1.75; -webkit-font-smoothing:antialiased; }
+  .topbar,.landing-header { background:rgba(255,255,255,.94); backdrop-filter:blur(16px); }
+  .topinner { padding-top:16px; padding-bottom:16px; }
+  .brand { font-weight:600; letter-spacing:.02em; }
+  .brand-mark { width:30px; height:30px; border-radius:9px; background:var(--teal-light); color:var(--teal); font-weight:700; }
+  .modebar { border-top-color:#f2f5f7; }
+  .mode-inner { padding-top:9px; padding-bottom:9px; }
+  .mode-switch { padding:4px; gap:4px; background:#f3f6f8; border-radius:10px; }
+  .mode-switch a { border-radius:7px; font-size:12px; }
+  .mode-switch a[aria-current="page"] { box-shadow:0 1px 5px #29384908; }
+  .nav a { padding:5px 0; transition:color .18s; }
+  .nav a.active { box-shadow:inset 0 -2px var(--teal); }
+  .btn { background:white; border-radius:8px; padding:9px 15px; transition:background .18s,border-color .18s; }
+  .btn:hover { border-color:#c7dcd7; }
+  .btn.solid { background:var(--teal); border-color:var(--teal); }
+  .btn.solid:hover { filter:brightness(.95); }
+  .progress { height:2px; background:var(--chart-mint); }
+  .hero { padding:64px 0 24px; }
+  .hero-grid { gap:56px; grid-template-columns:1.2fr 1fr; }
+  .hero h1 { font-size:48px; font-weight:550; letter-spacing:-.045em; line-height:1.32; margin:18px 0 20px; }
+  .eyebrow,.section-index { font-size:10px; letter-spacing:.14em; }
+  .hero-copy { line-height:1.9; max-width:470px; }
+  .hero-aside { background:white; border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .hero-aside .big { font-size:39px; font-weight:500; letter-spacing:-.045em; margin:15px 0 12px; }
+  .hero-aside .big small { font-size:12px; }
+  .hero-aside p { line-height:1.85; }
+  .hero-range { gap:24px; }
+  .hero-range strong { font-size:18px; font-weight:500; }
+  .tag { border:0; background:#edf2f5; border-radius:6px; padding:5px 10px; }
+  .tag.green { background:var(--teal-light); }
+  .kpis { gap:16px; margin-top:28px; background:transparent; border:0; }
+  .kpi { background:white; border:1px solid var(--line); border-radius:12px; padding:22px; }
+  .kpi+.kpi { border-left:1px solid var(--line); }
+  .kpi strong { font-size:29px; font-weight:500; margin-top:10px; }
+  .kpi p { line-height:1.8; }
+  .kpi-label { font-size:11px; }
+  .kpi:nth-child(1) strong { color:var(--navy); }
+  .kpi:nth-child(2) strong { color:var(--teal); }
+  .kpi:nth-child(3) strong { color:#8065b3; }
+  .kpi:nth-child(4) strong { color:var(--amber); }
+  .dot { background:var(--chart-blue); }
+  .section { padding-top:64px; }
+  .section-head { margin-bottom:26px; gap:32px; }
+  .section h2 { font-size:25px; font-weight:550; line-height:1.5; }
+  .section-desc { line-height:1.85; }
+  .grid,.split-60,.research-grid { gap:24px; }
+  .panel { border-radius:14px; padding:27px 26px 20px; }
+  .panel h3 { font-size:15px; font-weight:550; }
+  .chart-no { font-size:9px; opacity:1; color:#91a0af; }
+  .sub { line-height:1.85; margin-top:7px; margin-bottom:22px; }
+  .caption { border-color:#f0f4f6; padding-top:13px; margin-top:14px; line-height:1.85; }
+  .legend { gap:20px; margin-bottom:15px; }
+  .swatch { width:9px; height:9px; border-radius:3px; }
+  .lanes { background:white; border:1px solid var(--line); border-radius:12px; padding:25px; }
+  .flow-step b,.lane-title { font-weight:550; }
+  .note { line-height:1.9; padding-top:14px; }
+  .insight-strip { background:#edf7f4; border:0; border-radius:12px; padding:20px 24px; gap:24px; margin-top:24px; }
+  .insight-strip strong { color:var(--teal); font-size:15px; font-weight:550; }
+  .insight-strip p { color:#658078; }
+  .control-panel { background:white; padding:30px; border-radius:14px; margin-bottom:24px; }
+  .control label { font-size:12px; }
+  .control output { padding:2px 8px; background:var(--teal-light); border-radius:5px; font-weight:550; }
+  .control input[type=number],.control input[type=text],.control select { width:100%; min-height:44px; padding:10px 13px; border:1px solid var(--line); border-radius:8px; background:#fafcfd; color:var(--ink); font:inherit; transition:border-color .18s,background .18s; }
+  .control input::placeholder { color:#95a2af; font-size:12px; }
+  .control input:focus-visible,.control select:focus-visible { outline:2px solid var(--teal); outline-offset:3px; background:white; }
+  .control small { margin-top:6px; }
+  .input-wrap>small { margin-top:0; }
+  .live-stats,.lab-extra { border-top-color:var(--line); padding-top:24px; margin-top:28px; }
+  .stat-value { font-size:28px; font-weight:500; }
+  .status-note { padding:13px 16px; border-radius:8px; line-height:1.8; }
+  .controls-bottom { margin-top:22px; }
+  .heatmap { gap:5px; }
+  .heat-cell,.heat-cell.feasible:after { border-radius:5px; }
+  .heat-cell.feasible:after { border-width:1px; }
+  .roadmap { background:transparent; border:0; gap:16px; }
+  .roadmap>div { background:white; border:1px solid var(--line); border-radius:12px; padding:24px; }
+  .roadmap>div+div { border-left:1px solid var(--line); }
+  .roadmap .step { font-size:10px; }
+  .roadmap>div:nth-child(2) .step { color:var(--navy); }
+  .roadmap>div:nth-child(3) .step { color:#8065b3; }
+  .roadmap>div:nth-child(4) .step { color:var(--amber); }
+  .roadmap p,.definition,.audit-item p { line-height:1.9; }
+  .definitions { gap:30px; margin-bottom:28px; }
+  details { padding:20px 0; }
+  summary span { margin-left:10px; }
+  .formula,.original { border-radius:10px; }
+  .sources-row { padding:25px 0; }
+  .footer { background:#eff4f7; color:var(--muted); margin-top:48px; padding:27px 0; border-top:1px solid var(--line); }
+  .footer strong { color:var(--ink); font-weight:500; }
+  .back-top { border-radius:12px; width:40px; height:40px; box-shadow:0 3px 12px #29384905; }
+  .tooltip { background:#293849; border-radius:8px; box-shadow:0 4px 20px #29384915; }
+  .landing-header .topinner { padding-top:20px; padding-bottom:20px; }
+  .landing-main { padding-top:70px; padding-bottom:60px; }
+  .landing-hero { margin-bottom:44px; }
+  .landing h1 { font-size:46px; font-weight:500; letter-spacing:-.04em; line-height:1.35; }
+  .landing-intro { line-height:1.95; }
+  .entrances { gap:28px; }
+  .entrance { border:1px solid var(--line); border-radius:16px; padding:34px; transition:transform .18s,border-color .18s,box-shadow .18s; }
+  .entrance:hover { transform:translateY(-3px); border-color:#c8e3db; box-shadow:0 12px 32px #29384906; }
+  .entrance.accessible:hover { border-color:#cedef4; }
+  .entrance h2 { font-size:30px; font-weight:550; margin-top:26px; }
+  .entrance-no { font-size:10px; letter-spacing:.1em; }
+  .entrance-description { line-height:1.95; }
+  .entrance-point { background:#f4f7f9; color:var(--muted); border-radius:6px; }
+  .entrance-link { padding:13px 16px; border-radius:9px; background:var(--teal-light); color:var(--teal); margin-top:24px; }
+  .entrance-link:hover { background:var(--teal); color:white; filter:none; }
+  .entrance-link span { font-size:20px; }
+  .entrance-note { border-color:#f0f4f6; }
+  .landing-caption { margin-top:28px; }
+  .landing-footer { border-color:var(--line); font-size:11px; }
+}
+@media screen and (min-width:1500px) {
+  .hero h1 { font-size:53px; }
+  .hero-aside .big { font-size:44px; }
+}
+@media screen and (max-width:1100px) {
+  .hero-grid { gap:30px; }
+  .hero h1 { font-size:40px; }
+  .hero-aside { padding:24px; }
+  .hero-aside .big { font-size:33px; }
+  .hero-range { flex-wrap:wrap; gap:16px; }
+  .kpis { gap:12px; }
+  .kpi { padding:20px 17px; }
+  .kpi strong { font-size:25px; }
+  .panel { padding:24px 20px 18px; }
+}
+@media screen and (max-width:800px) {
+  .hero { padding-top:38px; }
+  .hero-grid { grid-template-columns:1fr; gap:28px; }
+  .hero h1 { font-size:40px; }
+  .hero-aside { display:block; padding:24px; }
+  .hero-aside .big { font-size:36px; }
+  .hero-aside .big small { display:inline; }
+  .hero-range { flex-direction:row; gap:24px; }
+  .section { padding-top:44px; }
+  .section-head { margin-bottom:22px; }
+  .section h2 { font-size:23px; }
+  .grid,.split-60,.research-grid { gap:18px; }
+  .kpis { gap:12px; }
+  .control-panel { padding:24px; }
+  .lanes { padding:22px; }
+  .insight-strip { padding:20px; }
+  .roadmap { gap:12px; }
+  .roadmap>div { padding:21px; }
+  .landing-main { padding:42px 22px; }
+  .landing h1 { font-size:38px; }
+  .entrances { gap:18px; }
+  .entrance { padding:26px; }
+}
+@media screen and (max-width:600px) {
+  .topbar .topinner { gap:9px; }
+  .topinner>.mode-switch a { padding:8px 10px; font-size:11px; }
+  .topinner>#printBtn { width:34px; min-height:36px; padding:0; margin-left:0; font-size:0; }
+  .topinner>#printBtn:after { content:'↗'; font-size:18px; }
+  .landing-header .topinner { padding:14px 16px; }
+  .landing-main { padding:34px 16px; }
+  .landing h1 { font-size:34px; }
+  .landing-hero { margin-bottom:28px; }
+  .entrance h2 { font-size:27px; }
+  .hero h1 { font-size:35px; }
+  .hero-aside .big { font-size:32px; }
+  .hero-range { gap:20px; }
+  .hero-range strong { font-size:16px; }
+  .kpi { padding:18px 14px; }
+  .kpi strong { font-size:24px; }
+  .kpi p { font-size:10px; }
+  .panel { padding:22px 16px 17px; }
+  .panel-title { align-items:flex-start; }
+  .panel h3 { font-size:14px; }
+  .chart-no { flex-shrink:0; padding-top:3px; }
+  .control-panel { padding:21px 18px; }
+  .controls-bottom { align-items:flex-start; }
+  .stat-value { font-size:25px; }
+  .roadmap { grid-template-columns:1fr; }
+  .roadmap>div+div { border:1px solid var(--line); }
+  .definitions { gap:20px; }
+  .footer { margin-top:32px; }
+}
+
+/* Standalone production cost module. */
+.cost-entrance { margin-top:28px; display:grid; grid-template-columns:1.35fr 1fr; gap:48px; align-items:center; }
+.cost-entrance .entrance-description { min-height:0; }
+.cost-entrance .entrance-points { margin-bottom:0; }
+.cost-entrance-aside { border-left:1px solid var(--line); padding-left:36px; }
+.cost-entrance-aside>strong { display:block; font-size:34px; line-height:1.4; font-weight:560; color:var(--teal); margin:12px 0 8px; }
+.cost-entrance-aside strong small { font-size:13px; font-weight:400; color:var(--muted); }
+.cost-entrance-aside p { font-size:12px; color:var(--muted); margin:0; }
+.cost-entrance-aside .entrance-link { margin-top:20px; }
+.cost-detail { margin-top:24px; }
+.cost-unit { margin:12px 0 16px; color:var(--muted); font-size:13px; }
+.cost-unit strong { font-size:30px; font-weight:550; color:var(--teal); margin-right:6px; font-variant-numeric:tabular-nums; }
+.cost-table tbody th { background:transparent; color:var(--ink); font-size:12px; font-weight:500; }
+.cost-table .cost-total>* { background:var(--teal-light); font-weight:600; color:var(--teal); }
+.cost-resource-table { white-space:normal; min-width:710px; }
+.cost-resource-table td,.cost-resource-table th { text-align:left; vertical-align:top; }
+.cost-resource-table td:last-child { min-width:280px; }
+.cost-resource-table td:nth-child(2) { min-width:65px; }
+.cost-resource-table td:nth-child(3) { min-width:190px; }
+.cost-callout { padding-top:22px; margin-top:22px; border-top:1px solid var(--line); font-size:12px; }
+.cost-callout b { font-weight:550; }
+.cost-callout p { color:var(--muted); margin-bottom:0; }
+.cost-assumptions { margin-top:24px; padding-bottom:0; }
+.cost-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:22px 0 8px; }
+[data-mode="costs"] input[aria-invalid="true"] { border-color:var(--red); }
+[data-mode="costs"] .hero-aside .hero-range strong { white-space:nowrap; }
+@media(max-width:800px) {
+  .cost-entrance { grid-template-columns:1fr; gap:24px; }
+  .cost-entrance-aside { border-left:0; border-top:1px solid var(--line); padding:24px 0 0; }
+  .cost-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .cost-controls { grid-template-columns:1fr; gap:20px; }
+  .cost-entrance { margin-top:18px; }
+  [data-mode="costs"] .hero-aside .hero-range strong { font-size:14px; }
+}
+@media print {
+  .cost-entrance { break-inside:avoid; }
+  [data-mode="costs"] .cost-controls { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+</style>
+</head>
+<body data-mode="finance">
+<noscript><div class="noscript">请启用 JavaScript 查看图表与交互测算。资料可直接阅读，本报告无需联网。</div></noscript>
+<header class="topbar"><div class="topinner"><a class="brand" href="AI电商商业报告.html" aria-label="返回项目入口"><span class="brand-mark">AI</span> 电商商业研究</a><nav class="mode-switch" aria-label="切换研究板块"><a href="当前模式.html" aria-current="page">星迹模式</a><a href="无障碍模式.html">万域 AI 电商模式</a><a href="成本模块.html">成本模块</a></nav><button class="btn" id="printBtn" aria-label="打印 / 保存 PDF" title="打印 / 保存 PDF">打印 / 保存 PDF ↗</button></div><div class="modebar"><div class="mode-inner"><a class="mode-page-link" href="AI电商商业报告.html">← 项目入口</a><div class="mode-label">正在查看<b>第一板块 / 现有业务</b></div><nav class="nav" aria-label="本板块章节"><a href="#overview">业务模式</a><a href="#finance">财务模型</a><a href="#pricing">定价边界</a><a href="#actions">验证计划</a><a href="#sources">口径与资料</a></nav></div></div><div class="progress" id="readProgress"></div></header>
+<main class="shell" id="top"><section class="hero">
+<div class="hero-grid"><div><div class="eyebrow">01 / CURRENT BUSINESS MODEL</div><h1>当前模式<br>视频售卖与<span>佣金模型</span></h1><p class="hero-copy">沿用现有业务：平台生成视频，剪辑手采购并发布，商品成交后按原比例分配佣金。聚焦现有数据、财务与定价。</p><div class="hero-tags"><span class="tag">2026 年 11 月 18 日</span><span class="tag">人民币 · CNY</span><span class="tag green">第一板块 · 现有业务</span></div></div><aside class="hero-aside"><div class="mini-label">视频售卖 / 双方均为正贡献的历史价格区间</div><div class="big">0.4310–0.5394 <small>元 / 条</small></div><p>严格位于区间内，且尚未覆盖其他经营费用。</p><div id="heroBand"></div><div class="hero-range"><div><span class="mini-label">候选试跑区间</span><strong>0.45–0.49 元</strong></div><div><span class="mini-label">平台 + 剪辑手合计缓冲</span><strong>0.1084 元 / 条</strong></div></div></aside></div>
+<div class="kpis"><div class="kpi"><div class="kpi-label"><i class="dot"></i> 历史支付 GMV · 90 天</div><strong>2,158.25<small>万元</small></strong><p>转述汇总数据，非后台账单核验</p></div><div class="kpi"><div class="kpi-label">成功生成 → 领取</div><strong>58.00<small>%</small></strong><p>81.13 万条成功生成 · 47.05 万条领取</p></div><div class="kpi"><div class="kpi-label">双方合计贡献 · 90 天</div><strong>5.10<small>万元</small></strong><p>剪辑佣金 − 全部成功生成成本</p></div><div class="kpi"><div class="kpi-label">剪辑手 / 渠道商佣金分成</div><strong>70<small>%</small> / 30<small>%</small></strong><p>平台按视频售卖收费，沿用原分配方式</p></div></div>
+</section><section class="section" id="overview"><div class="section-head"><div><div class="section-index">01 / BUSINESS MODEL</div><h2>沿用现有业务，读清三方收益</h2></div><p class="section-desc">保持原有视频售卖链路、佣金比例和财务口径；本板块以历史 90 天汇总为基础。</p></div><div class="lanes"><div class="lane"><div class="lane-title">视频售卖<small>历史均值 · 90 天</small></div><div class="flow-step"><b>平台生成视频</b><small>0.25 元 / 成功生成</small></div><div class="flow-step"><b>剪辑手采购与发布</b><small>按付费领取数 × 售价</small></div><div class="flow-step"><b>商品成交并确收</b><small>21% 确收 × 8% 佣金</small></div><div class="lane-result">剪辑手 70%<br>渠道商 30%</div></div></div><p class="note"><b>阅读口径：</b>领取暂代付费售出；平台通过视频售卖收费，商品佣金由剪辑手和渠道商按 70% / 30% 分配。</p></section><section class="section" id="finance"><div class="section-head"><div><div class="section-index">02 / FINANCIAL ENGINE</div><h2>流量走到哪里，钱就留在哪里</h2></div><p class="section-desc">63,965 笔支付订单；90 天具体起止日期未披露。以下采用同一归因范围的静态汇总。</p></div>
+<div class="grid"><article class="panel"><div class="panel-title"><h3>视频漏斗：约一半生成未被领取</h3><span class="chart-no">FIG. 01</span></div><p class="sub">横轴：视频数量（条） · 条末标注相对上一步比例</p><div class="chart" id="videoFunnel"></div><p class="caption">来源：财务模型输入.json · 历史 90 天转述数据。阶段比例按汇总数计算，未验证逐视频批次归因。</p></article>
+<article class="panel"><div class="panel-title"><h3>账号漏斗：动销 ≠ 盈利</h3><span class="chart-no">FIG. 02</span></div><p class="sub">横轴：账号数量（个） · 领取账号中 65.84% 曾动销</p><div class="chart" id="accountFunnel"></div><p class="caption">来源：财务模型输入.json · 历史 90 天。AI 授权 2,165、解除 305 个账号；集合关系不明，未加入漏斗。</p></article>
+<article class="panel wide"><div class="panel-title"><h3>佣金链路：支付 GMV 最终转为 36.26 万元商品佣金</h3><span class="chart-no">FIG. 03</span></div><p class="sub">金额单位：万元 · 21% 确收率只使用一次 · 连线为交易关系，宽度不代表金额比例</p><div class="chart" id="cashFlow"></div><p class="caption">来源：财务模型输入.json · 历史 90 天。总佣金 = 支付 GMV × 21% × 8%；平台视频采购款单独结算。</p></article>
+<article class="panel"><div class="panel-title"><h3>生成成本：42.00% 对应未领取视频</h3><span class="chart-no">FIG. 04</span></div><p class="sub">全部成功生成成本 20.28 万元；尚未领取 340,753 条</p><div class="chart" id="costDonut"></div><p class="caption">来源：财务模型输入.json · 历史 90 天。按领取状态分组展示已发生成本；未领取部分并非可直接冲销的成本。</p></article>
+<article class="panel"><div class="panel-title"><h3>0.47 元售价下，每条佣金的去向</h3><span class="chart-no">FIG. 05</span></div><p class="sub">横轴：每条领取视频对应金额（元 / 条）</p><div class="chart" id="unitEconomics"></div><p class="caption">来源：财务模型整理.md 复算 · 历史 90 天均值。平台及剪辑手贡献合计 0.108365 元 / 条，均未扣其他费用。</p></article></div>
+<div class="insight-strip"><strong>调价改变分配，不能创造利润池。</strong><p>保持销量和产出不变，平台与剪辑手的合计贡献始终约为 5.10 万元 / 90 天。0.47 元只是其中一种分配方案。</p></div></section><section class="section" id="pricing"><div class="section-head"><div><div class="section-index">03 / PRICING & RESILIENCE</div><h2>先看可行区间，再谈定价策略</h2></div><p class="section-desc">调整售价、确收率与生成成本，查看同一历史销量下的贡献变化。其他输入保持不变。</p></div>
+<div class="control-panel"><div class="controls"><div class="control"><label for="price">视频售价 <output id="priceOut"></output></label><input id="price" type="range" min="0.2" max="1.2" step="0.01" value="0.47"><div class="range-labels"><span>0.20 元</span><span>1.20 元 / 条</span></div></div><div class="control"><label for="confirmation">GMV 确收率 <output id="confirmationOut"></output></label><input id="confirmation" type="range" min="10" max="45" step="0.5" value="21"><div class="range-labels"><span>10%</span><span>45%</span></div></div><div class="control"><label for="generationCost">成功生成成本 <output id="generationCostOut"></output></label><input id="generationCost" type="range" min="0.1" max="0.45" step="0.005" value="0.25"><div class="range-labels"><span>0.10 元</span><span>0.45 元 / 条</span></div></div></div>
+<div class="live-stats"><div><span class="stat-label">平台贡献 · 90 天</span><strong class="stat-value" id="platformTotal"></strong></div><div><span class="stat-label">剪辑手贡献 · 90 天</span><strong class="stat-value" id="editorTotal"></strong></div><div><span class="stat-label">渠道商佣金 · 未扣成本</span><strong class="stat-value" id="channelTotal"></strong></div><div><span class="stat-label">双方合计可覆盖其余费用</span><strong class="stat-value" id="jointTotal"></strong></div></div><div class="status-note" id="pricingStatus" role="status" aria-live="polite"></div><div class="controls-bottom"><p>模拟保持 470,533 条付费领取与支付 GMV 不变；未估计价格弹性及新增需求。</p><button class="btn" id="resetFinance">恢复历史参数</button></div></div>
+<div class="grid"><article class="panel"><div class="panel-title"><h3>双方正贡献的售价区间</h3><span class="chart-no">FIG. 06 · LIVE</span></div><p class="sub">横轴：售价（元 / 条） · 下限为平台成本，上限为剪辑佣金</p><div class="chart" id="priceBand"></div><p class="caption">来源：财务模型输入.json + 当前参数 · 静态 90 天测算。端点各有一方保本；其他成本会进一步压缩区间。</p></article>
+<article class="panel"><div class="panel-title"><h3>售价与双方贡献的此消彼长</h3><span class="chart-no">FIG. 07 · LIVE</span></div><p class="sub">纵轴：贡献（元 / 条） · 横轴：视频售价（元 / 条）</p><div class="legend" id="pricingLegend"></div><div class="chart" id="priceLines"></div><p class="caption">来源：财务模型输入.json + 当前确收率、生成成本 · 静态 90 天。虚线为双方合计贡献 / 条。</p></article>
+<article class="panel"><div class="panel-title"><h3>确收率下降，剪辑手先承压</h3><span class="chart-no">FIG. 08 · LIVE</span></div><p class="sub">纵轴：贡献（万元 / 90 天） · 横轴：GMV 确收率</p><div class="legend" id="stressLegend"></div><div class="chart" id="confirmationStress"></div><p class="caption">来源：财务模型输入.json + 当前售价、生成成本 · 仅改变确收率。历史售价 0.47 元、确收率 18% 时剪辑手亏约 0.00765 元 / 条。</p></article>
+<article class="panel"><div class="panel-title"><h3>售价 × 确收率：寻找双方交集</h3><span class="chart-no">FIG. 09 · LIVE</span></div><p class="sub">单元格：剪辑手贡献（元 / 条） · 当前生成成本参与可行性判断</p><div class="chart table-scroll" id="priceHeatmap"></div><p class="caption">来源：财务模型输入.json + 当前生成成本 · 静态 90 天。绿框表示平台、剪辑手贡献均大于零；格内为均值，非盈利人数。</p></article>
+<article class="panel"><div class="panel-title"><h3>1 元售价：佣金总额仍不够覆盖采购</h3><span class="chart-no">FIG. 10 · 历史基准</span></div><p class="sub">横轴：金额（元 / 领取视频） · 1 元时剪辑手共差 21.67 万元 / 90 天</p><div class="chart" id="oneYuan"></div><p class="caption">来源：财务模型整理.md · 历史 21% 确收、8% 佣金。即使剪辑手拿 100% 商品佣金也只有 0.7706 元 / 条。</p></article>
+<article class="panel"><div class="panel-title"><h3>1 元保本的四条单因素路径</h3><span class="chart-no">FIG. 11 · 历史基准</span></div><p class="sub">各指标按“所需水平 = 100%”归一化；条末列出原始单位</p><div class="chart" id="breakEvenPaths"></div><p class="caption">来源：财务模型整理.md · 每条路径分别改变一个因素，其余维持历史均值。只覆盖采购费，不含运营成本。</p></article></div>
+</section><section class="section" id="actions"><div class="section-head"><div><div class="section-index">04 / OPERATING PRIORITIES</div><h2>围绕现有业务，逐步验证</h2></div><p class="section-desc">以原有业务模式为基础，先核对账单，再验证定价与批次收益。</p></div><div class="roadmap"><div><span class="step">01 / 对齐账单</span><h3>确认收入与成本分母</h3><p>实际付费未退款视频数、成功及失败生成计费、最终结算佣金、完整成本。</p></div><div><span class="step">02 / 校准模型</span><h3>按视频批次复核归因</h3><p>对齐领取、发布、动销及确收期间，补齐逐账号成本和佣金分布。</p></div><div><span class="step">03 / 小规模试跑</span><h3>验证 0.45–0.49 元候选价</h3><p>同时观察付费领取量、带货产出、平台和剪辑手贡献，判断价格弹性。</p></div><div><span class="step">04 / 再评估规模</span><h3>跟踪 7 / 30 / 90 天批次</h3><p>对齐成熟结算，检查单账号收益、爆款集中度及获客回收。</p></div></div></section><section class="section" id="sources"><div class="section-head"><div><div class="section-index">05 / DEFINITIONS & SOURCEBOOK</div><h2>本板块的口径与资料</h2></div><p class="section-desc">本页内嵌本板块的原文、数据和公式，可离线查看并独立导出。</p></div><div class="definitions"><div class="definition"><b>收入</b>视频售卖款、商品佣金分别归属对应主体，按原有业务关系核算。</div><div class="definition"><b>贡献余额</b>收入减已列成本；尚未扣除所有人工、获客、账号、研发及税费。</div><div class="definition"><b>净利润</b>需要完整收入、成本与税费；当前数据无法确定净利润。</div></div><div class="audit-grid"><div class="audit-item"><h3>历史数据的证据边界</h3><p>来源为项目文件整理的分享对话转述，标注页面日期 2026-10-07。90 天起止不详；原始后台、佣金结算和计费账单未独立核验。</p></div><div class="audit-item"><h3>不能从汇总推出账号盈利</h3><p>账号动销率 65.84% 不等于盈利比例；原模型 0.47 元时，每个领取账号平均贡献仅约 7.21 元 / 90 天。仍需逐账号成本和佣金分布。</p></div></div><details><summary>核心公式 <span>视频售卖</span></summary><div class="formula-grid"><div class="formula">视频售卖 / 全部成功生成成本口径<code>确收 GMV = 支付 GMV × 确收率
+商品佣金 = 确收 GMV × 有效佣金率
+剪辑佣金 = 商品佣金 × 70%
+平台成本 = 成功生成数 × 单条成本
+平台贡献 = 付费领取数 × 售价 − 平台成本
+剪辑贡献 = 剪辑佣金 − 付费领取数 × 售价
+价格下限 = (平台成本 + 其他成本 + 目标利润) / 付费数
+价格上限 = (剪辑佣金 − 其他成本 − 目标利润) / 付费数</code></div></div></details><details><summary>财务模型复核原文 <span>完整项目说明 · 内嵌备查</span></summary><pre class="original" id="originalFinance"></pre></details><details><summary>本板块原始结构化参数 <span>财务输入</span></summary><pre class="original" id="originalJson"></pre></details><div class="sources-row"><p>数据底稿：数据/当前模式/财务模型整理.md · 财务模型输入.json<br>报告整理：2026-11-18 · 人民币 CNY</p><div class="export-actions"><button class="btn solid" id="downloadSnapshot">下载本板块模型 JSON</button></div></div><p class="print-note">打印保留当前参数。静态基准图与交互试算以图注区分。</p></section></main>
+<footer class="footer"><div class="shell footer-inner"><strong>AI 电商 · 当前模式</strong><span>第一板块 · 现有业务 · 独立资料与模型</span><span>2026.11.18 / CNY</span></div></footer><button class="back-top" id="backTop" aria-label="回到顶部">↑</button><div class="tooltip" id="tooltip" role="tooltip"></div>
+<script id="report-data" type="application/json">{"mode":"finance","name":"当前模式","status":"现有业务","finance":{"model_name":"AI电商视频售卖三方财务模型","reviewed_at":"2026-11-18","source_url":"https://www.doubao.com/thread/xyMscTcppzeoW2kTQ","source_page_date":"2026-10-07","source_scope":"分享对话中转述的90天累计数据；未独立核验后台原始截图、订单、结算及计费账单；90天起止日期未提供","inputs":{"period_days":90,"paid_GMV_CNY":21582545.16,"paid_orders":63965,"generation_attempts":981453,"generated_successfully":811286,"received_videos":470533,"returned_videos":432777,"selling_videos_deduplicated":44814,"receiving_accounts":4531,"returning_accounts":3957,"selling_accounts":2983,"AI_authorized_accounts":2165,"AI_deauthorized_accounts":305,"GMV_confirmation_rate":0.21,"commission_rate":0.08,"editor_commission_share":0.7,"channel_commission_share":0.3,"production_cost_per_success_CNY":0.25},"assumptions":["领取视频数暂代实际付费售出数；需以实际付费且未退款的视频数替换","支付GMV、视频及账号来自相同统计期且归因范围一致","21%按支付金额加权的最终确收率处理，不是视频动销率，也不是订单数量确收率","8%为有效佣金率，佣金仅按确收GMV计算，剪辑手和渠道商分成之和为100%","主场景按全部成功生成视频乘0.25元计成本；失败生成是否收费待核实","三方人工、获客、账号、存储、支付手续费、税费及固定费用未提供，未计入","历史汇总均值仅用于静态测算，不保证每位剪辑手及每个账号盈利"],"primary_formulas":{"confirmed_GMV":"paid_GMV * GMV_confirmation_rate","total_commission":"confirmed_GMV * commission_rate","editor_commission_total":"total_commission * editor_commission_share","channel_commission_total":"total_commission * channel_commission_share","platform_generation_cost":"generated_successfully * production_cost_per_success","editor_revenue_per_paid_video":"editor_commission_total / paid_videos","platform_cost_per_paid_video":"platform_generation_cost / paid_videos","platform_contribution":"paid_videos * price - platform_generation_cost","editor_contribution":"editor_commission_total - paid_videos * price","joint_profit_pool":"editor_commission_total - platform_generation_cost","price_lower_bound_with_costs":"(platform_generation_cost + platform_other_costs + platform_target_profit) / paid_videos","price_upper_bound_with_costs":"(editor_commission_total - editor_other_costs - editor_target_profit) / paid_videos"}},"originals":{"财务模型整理.md":"# AI 电商视频售卖：财务模型整理与复核\n\n整理日期：2026 年 11 月 18 日。\n\n来源：[豆包分享对话：视频售卖定价建议](https://www.doubao.com/thread/xyMscTcppzeoW2kTQ)，页面标注日期为 2026 年 10 月 7 日。采用对话中转述的 90 天累计数据，起止日期未披露。本次重新验算了公式及结果；后台原始截图、佣金明细和计费账单未独立核验。配套结构化输入见同目录的《财务模型输入.json》。\n\n## 1. 可以保留的结论\n\n在“领取即付费售出、每条成功生成成本 0.25 元、全部成功生成成本由本业务承担、GMV 与视频归因一致”的前提下：\n\n- 每条领取视频对应剪辑手佣金收入约 **0.5394 元**。\n- 每条领取视频应分摊平台生成成本约 **0.4310 元**。\n- 忽略其他费用时，平台与剪辑手同时有正贡献的价格区间为 **0.4310 < P < 0.5394 元／条**。端点是各自保本点。\n- **0.45～0.49 元可作为候选试跑区间，0.47 元是其中一个方案。**这不是经过价格弹性验证的最优价格。\n- **1 元售价在历史汇总均值下无法让剪辑手群体回本**：每条采购差额约亏 0.4606 元。部分账号可能盈利，汇总数据不能判断盈利人数。\n\n以上是扣除视频生成或采购成本后的贡献余额，不能直接称为净利润。平台还有技术、人工、获客等费用；剪辑手还有账号、运营和时间成本；渠道商也有未提供的成本。\n\n## 2. 三方交易及佣金分配\n\n平台承担生成成本，向剪辑手出售视频；剪辑手承担采购及运营成本，发布视频带货；渠道商分得商品佣金。当前安排下，平台不参与商品佣金分成。\n\n支付 GMV 先乘 **21% 的 GMV 确收率**，再乘 **8% 商品佣金率**。所得佣金中，剪辑手分 **70%**，渠道商分 **30%**。\n\n21% 只在支付金额转换为确收金额时使用一次。它不代表 21% 的视频出单。视频动销率需要单独计算。\n\n## 3. 统一的 90 天输入\n\n- 支付 GMV：21,582,545.16 元；支付订单：63,965 单。\n- 发起生成：981,453 条；成功生成：811,286 条。\n- 领取：470,533 条；回传：432,777 条；去重动销：44,814 条。\n- 领取账号：4,531 个；回传账号：3,957 个；动销账号：2,983 个。\n- AI 授权账号：2,165 个；解除账号：305 个。这两项暂不进入定价公式。\n- 成功生成单条成本：0.25 元。\n\n关键转化率各有不同分母：成功生成→领取为 **58.00%**；领取→回传为 **91.98%**；领取→动销为 **9.5241%**；回传→动销为 **10.3550%**；成功生成→动销为 **5.5238%**。\n\n账号领取→动销为 **65.8354%**。账号出过单不等于账号盈利，也不能用账号动销率替代视频动销率。\n\n“领取”是否确实等于“付费、未退款的售出”，需要用订单确认。如果存在免费领取、试用、退款或赠送，应替换分母及相应收入，重新计算。\n\n## 4. 最稳妥的计算链路\n\n用总量计算，能减少把不同转化率重复相乘的风险。\n\n设 G 为支付 GMV，r 为 GMV 确收率，k 为佣金率，a 为剪辑手分成，N 为成功生成数，B 为付费领取数，C 为成功生成成本，P 为视频售价。\n\n```text\n确收 GMV              = G × r\n可分商品佣金          = G × r × k\n剪辑手总佣金          = G × r × k × a\n渠道商总佣金          = G × r × k × (1 − a)\n平台生成总成本        = N × C\n\n平台贡献余额          = B × P − N × C\n剪辑手贡献余额        = G × r × k × a − B × P\n渠道商佣金收入        = G × r × k × (1 − a)\n\n平台单位成本下限      = N × C ÷ B\n剪辑手单位收入上限    = G × r × k × a ÷ B\n```\n\n代入后得到：确收 GMV **4,532,334.48 元**，商品佣金 **362,586.76 元**；剪辑手总佣金 **253,810.73 元**，渠道商总佣金 **108,776.03 元**；平台生成总成本 **202,821.50 元**。\n\n单条领取视频对应的剪辑手收入为 **0.539411 元**，渠道商佣金为 **0.231176 元**，平台分摊成本为 **0.431046 元**。\n\n也可以用视频动销率验算：\n\n```text\n单条动销视频支付 GMV = G ÷ D = 481.6027 元\n单条动销视频剪辑佣金 = 481.6027 × 21% × 8% × 70% = 5.663648 元\n领取→动销率          = D ÷ B = 9.524093%\n每条领取视频剪辑收入 = 5.663648 × 9.524093% = 0.539411 元\n```\n\n其中 D 为去重动销视频数。两种算法必须一致。若已经使用“总 GMV÷全部领取视频数”，就不能再乘一次视频动销率。\n\n## 5. 0.47 元售价意味着什么\n\n保持历史销量和带货表现不变，按全部成功生成成本计算：\n\n- 平台：每条贡献余额 **0.038954 元**；90 天共 **18,329.01 元**。\n- 剪辑手：每条贡献余额 **0.069411 元**；90 天共 **32,660.22 元**。\n- 渠道商：每条佣金收入 **0.231176 元**；90 天共 **108,776.03 元**，尚未扣其成本。\n\n平台与剪辑手合计仅剩 **50,989.23 元／90 天**，即 **0.108365 元／条**，供双方覆盖其余成本并取得利润。调整售价只改变这笔余额在双方之间的分配；当销量和产出不变时，不会增加总余额。\n\n0.47 元时，平台在扣除其他费用前的贡献率约 **8.29%**；剪辑手相对采购支出的贡献回报约 **14.77%**。是否值得做，还需要人工、获客和资金周转数据。\n\n若两方各希望每条至少留 0.05 元、仍不考虑其他费用，价格只能落在约 **0.4810～0.4894 元**，说明缓冲很窄。\n\n## 6. 按生成成本和按领取成本，何时分别成立\n\n主场景假设 811,286 条成功生成视频都已经发生 0.25 元成本，全部生成现金支出为 **202,821.50 元**。暂未领取视频为 **340,753 条**，对应成本 **85,188.25 元**。\n\n如果只按 470,533 条领取视频计成本，总成本变成 **117,633.25 元**，每条成本是 0.25 元。但这必须有真实业务依据，例如仅付费领取时才触发生成或计费。\n\n在这种真实“仅领取才计费”的模式中，0.40 元售价的测算是：平台贡献 **70,579.95 元**，剪辑手贡献 **65,597.53 元**。若全部成功生成成本已实际发生，同样的 0.40 元售价会使平台贡献变为 **−14,608.30 元**。\n\n因此，改变统计分母不能让实际成本消失。可复用的未领取视频可能形成后续售卖机会，但不能假定最终全部售出；应保留已发生现金支出，并跟踪最终售出率、报废率及必要的成本分配。补贴或其他业务支持应单列收入来源，也不等于生成成本为零。\n\n即使领取率达到 80%，按成功生成收费时每条领取成本仍是 **0.25÷80%=0.3125 元**，不会自动等于 0.25 元。\n\n## 7. 1 元售价需要达到什么水平\n\n在当前汇总数据下，剪辑手采购 470,533 条视频支出 **470,533.00 元**，佣金收入 **253,810.73 元**，贡献余额为 **−216,722.27 元**。增加同样效率的视频采购量会扩大亏损。\n\n只改变一个因素、保持其他条件不变时，保本所需水平分别为：\n\n- 领取→动销率：从 **9.5241%** 提到 **17.6565%**；对应至少 **83,080 条**动销视频，较当前多 38,266 条。假设单条动销视频产出不下降。\n- GMV 确收率：从 **21%** 提到 **38.9313%**。\n- 单条动销视频支付 GMV：从 **481.60 元** 提到 **892.83 元**。\n- 有效商品佣金率：从 **8%** 提到 **14.8310%**。\n- 同样付费领取量对应的支付 GMV：达到约 **40,011,309.52 元**，为当前的约 **1.8539 倍**。\n\n这些是分别达到保本的替代路径，也可组合改善；不是要求同时全部达成。任何保本线都还没覆盖剪辑手其他费用。不能保证提高动销率时，单条动销 GMV 仍保持不变。\n\n**仅改变分成比例不可行。**剪辑手即使拿到 100% 商品佣金，每条领取视频收入仍只有 **0.770587 元**。理论上需要约 **129.77%** 分成才能覆盖 1 元采购价，超过可分配总额。\n\n## 8. 压力测试及调价边界\n\n以下仅改变 GMV 确收率，支付 GMV、视频数量、佣金率和分成均保持不变：\n\n- 确收率 **21%**：剪辑收入 **0.5394 元／条**；0.47 元价下剩 **+0.0694 元／条**。\n- 确收率 **18%**：剪辑收入 **0.4624 元／条**；0.47 元价下剩 **−0.0076 元／条**。\n- 确收率 **15%**：剪辑收入 **0.3853 元／条**；已经低于平台 **0.4310 元**的单位生成成本，此时仅调价无法同时保住双方。\n\n0.47 元售价下，剪辑手仅覆盖采购费所需的确收率约为 **18.2977%**。在当前成本和产出下，要存在任意一个让平台、剪辑手均不亏的价格，确收率至少约 **16.7812%**，且此时还未留其他成本和利润。\n\n调价应使用以下边界：\n\n```text\n下限 = (全部实际生成成本 + 平台其他成本 + 平台目标利润) ÷ 实际付费视频数\n上限 = (剪辑手可结算佣金 − 剪辑手其他成本 − 剪辑手目标利润) ÷ 实际付费视频数\n```\n\n若上限低于下限，现有成本、效果和分成组合下无可行价格，应优化产出、成本或分成。降价能否扩大付费领取量，需要实际试验，不能由当前汇总数据直接推断。\n\n## 9. 账号维度能说明什么\n\n按全部 4,531 个领取账号均摊，每个账号平均领取 **103.8475 条**，对应佣金 **56.0165 元**。1 元售价下，平均贡献为 **−47.8310 元／账号**；0.47 元售价下，平均贡献约 **7.2082 元／账号／90 天**，尚未扣除账号及人工成本。\n\n但不能把全部 470,533 条领取视频除以 2,983 个动销账号，再声称这是动销账号的实际购买量，因为未动销账号也领取了视频。原对话据此推导“动销账号亏得最多”没有数据支持。\n\n同样，不能用每个动销账号的佣金 85.1 元，替代每个领取账号的佣金 56.0 元。若维持当前每个领取账号的平均佣金不变，1 元售价时平均采购数需降到约 **56 条以内**才覆盖采购费，原文“降到 85 条即可保本”的结论有误；减少采购后能否保住 GMV 尚需验证。\n\n判断账号盈利，需要逐账号的付费视频数、实际采购款、确收佣金和运营成本，并查看盈利账号占比、佣金中位数及集中度。领取账号数、动销账号数的比例只能反映是否出过单。\n\nAI 授权数与动销账号数的集合关系、时点和统计窗口未确认，不能凭总数差就认定恰有 818 个未授权动销账号；也不能直接据此评价授权功能效果。\n\n## 10. 原对话需要纠正的地方\n\n1. 早期把 GMV 确收率解释成视频出单概率，进而给出 3 元左右建议价，口径错误；后续完整漏斗模型才得到约 0.5394 元的单位剪辑收入。\n2. “0.47 元售价在 18% 确收率下还盈利”算错，应为每条约亏 **0.00765 元**。\n3. “渠道全部分成让给剪辑手即可支持 1 元”算错，全拿也只有 **0.7706 元／条**。\n4. “每个领取账号买 85 条即可在 1 元价下回本”混用了账号分母，正确静态上限约为 **56 条**。\n5. 成功生成减领取为 **340,753 条**，原文的 340,392 条是减法错误。\n6. 0.47 元是一个利润分配方案，不是唯一可行价格；0.43 元甚至略低于当前平台成本线。\n7. 不能把“未提供成本”当成“渠道无成本”，也不能把贡献余额当成净利润。\n8. 领取率变化如何影响 GMV，取决于新增领取视频是否带来增量成交。若 GMV 和生成数都不变，只增大领取分母，平台单位成本和剪辑单位收入都会同比下降，双方合计的总贡献不变。\n\n## 11. 后续复用方法\n\n每次更新同一批次、同一归因范围的支付 GMV、实际确收 GMV、佣金、实际付费领取数、成功生成数、实际生成账单和其他成本，重新计算价格上下限。优先直接使用最终结算佣金，避免用平均佣金率和平均确收率近似；不同商品的有效佣金率不一时尤其如此。\n\n“同一观察期的 GMV÷同一观察期领取视频”不一定等于这批视频的完整生命周期产出：旧视频可能在本期出单，新视频也可能尚未经历退款和结算。后续应按领取批次跟踪 7／30／90 天表现，并与成熟结算周期对齐，防止时间错配。\n\n当前整理采用静态历史均值，未估计每个账号收益分布、价格对领取量的影响、爆款集中度及结算时间差。建议先以真实完整成本为主场景评估 0.45～0.49 元候选价，再用小规模实际付费数据验证。是否已经覆盖全部运营成本，比单看“三方表面有余额”更关键。\n"}}</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('report-data').textContent);
+// Chart and interface colors share the offline report's theme tokens.
+const theme = getComputedStyle(document.body);
+const token = name => theme.getPropertyValue('--'+name).trim();
+const C = {teal:token('teal'),navy:token('navy'),sage:token('sage'),amber:token('amber'),red:token('red'),ink:token('ink'),muted:token('muted'),line:token('line'),pale:token('teal-light'),mint:token('chart-mint'),blue:token('chart-blue'),lavender:token('chart-lavender'),gold:token('chart-amber'),coral:token('chart-coral'),track:token('chart-track')};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v,d=2) => Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = (v,d=2) => fmt(v*100,d)+'%';
+const compact = v => Math.abs(v)>=10000 ? fmt(v/10000,Math.abs(v)>=100000?0:1)+'万' : fmt(v,0);
+const money = (v,d=2) => fmt(v/10000,d)+'<small>万元</small>';
+const colors = [C.blue,C.lavender,C.mint,C.gold,C.coral];
+const width = id => Math.max(280,Math.round($(id).getBoundingClientRect().width));
+const txt = (x,y,t,size=11,fill=C.muted,anchor='start',weight=400) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${esc(t)}</text>`;
+const line = (x1,y1,x2,y2,color=C.line,dash='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const rect = (x,y,w,h,color,tip='',rx=5) => `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="${rx}" fill="${color}" ${tip?`data-tip="${esc(tip)}"`:''}/>`;
+function svg(id,h,content,title,w=width(id)){
+  $(id).innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-title"><title id="${id}-title">${esc(title)}</title>${content}</svg>`;
+}
+function legend(target,items){
+  const el=typeof target==='string'?$(target):target;
+  el.innerHTML=items.map(s=>`<span><i class="swatch" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('');
+}
+function nice(v){if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;}
+function hbars(id,items,{max=null,valueFmt=v=>fmt(v,0),ticks=4,reference=null,title='横向数量比较',left=94,right=105,height=null}={}){
+  const w=width(id),h=height||Math.max(210,items.length*48+46),L=left,R=right,T=14,B=32;
+  const M=max||nice(Math.max(...items.map(s=>s.value))*1.03),pw=Math.max(40,w-L-R),row=(h-T-B)/items.length;
+  let s='';
+  for(let i=0;i<=ticks;i++){const x=L+pw*i/ticks;s+=line(x,T,x,h-B);s+=txt(x,h-11,M<2?fmt(M*i/ticks,2):M<20?fmt(M*i/ticks,1):compact(M*i/ticks),9,C.muted,'middle');}
+  if(reference!==null){const x=L+reference/M*pw;s+=line(x,T,x,h-B,C.amber,'4 3');}
+  items.forEach((r,i)=>{const y=T+row*(i+.5),tip=r.tip||`${r.name}：${valueFmt(r.value)}`;s+=txt(L-12,y+4,r.name,11,C.ink,'end');s+=rect(L,y-10,pw*r.value/M,20,r.color||C.teal,tip);s+=txt(L+pw+10,y+4,valueFmt(r.value),11,C.ink);if(r.detail)s+=txt(L+pw+10,y+18,r.detail,9,C.muted);});
+  svg(id,h,s,title);
+}
+function donut(id,items,center,unit,title){
+  const w=width(id),mobile=w<440,h=mobile?330:250,cx=mobile?w/2:w*.29,cy=mobile?105:120,r=72,sw=26,total=items.reduce((s,x)=>s+x.value,0),circ=2*Math.PI*r;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.track}" stroke-width="${sw}"/>`,offset=0;
+  items.forEach(x=>{const len=x.value/total*circ;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${x.color}" stroke-width="${sw}" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" data-tip="${esc(x.name+'：'+fmt(x.value,4)+'；占比 '+pct(x.value/total,1))}"/>`;offset+=len;});
+  s+=txt(cx,cy-3,center,25,C.ink,'middle',580)+txt(cx,cy+20,unit,10,C.muted,'middle');
+  items.forEach((x,i)=>{const x0=mobile?24:w*.56,y=mobile?218+i*35:70+i*60;s+=rect(x0,y-9,9,9,x.color);s+=txt(x0+18,y,x.name,11,C.ink);s+=txt(mobile?w-24:w-8,y,pct(x.value/total,1),14,x.color,'end',580);s+=txt(x0+18,y+17,x.label||fmt(x.value,2),10,C.muted);});
+  svg(id,h,s,title);
+}
+function grouped(id,categories,series,{unit='',formatter=null,title='多组柱形比较',height=260}={}){
+  const w=width(id),h=height,L=47,R=10,T=20,B=42,pw=w-L-R,ph=h-T-B;
+  const vals=series.flatMap(s=>s.values),low=Math.min(0,...vals),high=Math.max(0,...vals),step=nice((high-low)/4),ymin=Math.floor(low/step)*step,ymax=Math.ceil(high/step)*step||1,range=ymax-ymin;
+  const y=v=>T+(ymax-v)/range*ph;let out='';
+  for(let v=ymin;v<=ymax+step*.1;v+=step){const yy=y(v);out+=line(L,yy,w-R,yy,Math.abs(v)<1e-8?C.sage:C.line);out+=txt(L-8,yy+3,formatter?formatter(v):fmt(v,Math.abs(step)<1?2:0),9,C.muted,'end');}
+  const group=pw/categories.length,bw=Math.min(28,group*.74/series.length);
+  categories.forEach((c,i)=>{const center=L+group*(i+.5);out+=txt(center,h-17,c,10,C.muted,'middle');series.forEach((s,j)=>{const v=s.values[i],x=center+(j-(series.length-1)/2)*bw-bw*.43,yy=Math.min(y(v),y(0));out+=rect(x,yy,bw*.86,Math.max(.7,Math.abs(y(v)-y(0))),s.color,`${c} · ${s.name}\n${fmt(v,3)} ${unit}`);});});
+  svg(id,h,out,title);
+}
+function lines(id,series,{xmin=null,xmax=null,marker=null,xFormat=x=>fmt(x,2),yFormat=y=>fmt(y,2),height=260,title='曲线比较'}={}){
+  const w=width(id),h=height,L=48,R=17,T=24,B=42,pw=w-L-R,ph=h-T-B,xs=series.flatMap(s=>s.values.map(v=>v.x)),ys=series.flatMap(s=>s.values.map(v=>v.y));
+  const lo=xmin??Math.min(...xs),hi=xmax??Math.max(...xs),ylo=Math.min(0,...ys),yhi=Math.max(0,...ys),step=nice((yhi-ylo)/4),min=Math.floor(ylo/step)*step,max=Math.ceil(yhi/step)*step||1;
+  const x=v=>L+(v-lo)/(hi-lo)*pw,y=v=>T+(max-v)/(max-min)*ph;let out='';
+  for(let v=min;v<=max+step*.1;v+=step){out+=line(L,y(v),w-R,y(v),Math.abs(v)<1e-8?C.sage:C.line);out+=txt(L-8,y(v)+3,yFormat(v),9,C.muted,'end');}
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;out+=txt(x(v),h-17,xFormat(v),10,C.muted,'middle');}
+  if(marker!==null&&marker>=lo&&marker<=hi){out+=line(x(marker),T,x(marker),h-B,C.amber,'4 3');out+=txt(Math.max(L+35,Math.min(w-R-35,x(marker))),13,'当前 '+xFormat(marker),9,C.amber,'middle');}
+  series.forEach(s=>{out+=`<path d="${s.values.map((v,i)=>`${i?'L':'M'}${x(v.x)},${y(v.y)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.3" ${s.dash?'stroke-dasharray="5 4"':''}/>`;s.values.forEach(v=>out+=`<circle cx="${x(v.x)}" cy="${y(v.y)}" r="${s.values.length>25?2:3}" fill="${s.color}" data-tip="${esc(s.name+'\n横轴 '+xFormat(v.x)+'；纵轴 '+yFormat(v.y))}"/>`);});
+  svg(id,h,out,title);
+}
+function waterfall(id,items,title){
+  const w=width(id),h=260,L=48,R=12,T=30,B=46,pw=w-L-R,ph=h-T-B;
+  let running=0;const bars=items.map(x=>{const start=x.total?0:running,end=x.total?x.value:running+x.value;if(!x.total)running=end;return {...x,start,end};});
+  const low=Math.min(0,...bars.flatMap(x=>[x.start,x.end])),high=Math.max(0,...bars.flatMap(x=>[x.start,x.end])),step=nice((high-low)/4),min=Math.floor(low/step)*step,max=Math.ceil(high/step)*step||1,y=v=>T+(max-v)/(max-min)*ph;
+  let out='';for(let v=min;v<=max+step*.1;v+=step){out+=line(L,y(v),w-R,y(v),Math.abs(v)<1e-8?C.sage:C.line)+txt(L-8,y(v)+4,fmt(v,Math.abs(step)<1?1:0),9,C.muted,'end');}
+  const group=pw/bars.length,bw=group*.5;
+  bars.forEach((b,i)=>{const center=L+group*(i+.5),color=b.color||(b.total?(b.value>=0?C.navy:C.red):b.value>=0?C.teal:C.sage);out+=rect(center-bw/2,Math.min(y(b.start),y(b.end)),bw,Math.max(.8,Math.abs(y(b.start)-y(b.end))),color,`${b.name}：${fmt(b.value,3)} 万元`);out+=txt(center,Math.min(y(b.start),y(b.end))-8,(b.value>0&&!b.total?'+':'')+fmt(b.value,2),11,color,'middle',550)+txt(center,h-18,b.name,10,C.muted,'middle');if(i<bars.length-1)out+=line(center+bw/2,y(b.end),center+group-bw/2,y(b.end),C.sage,'3 3');});
+  svg(id,h,out,title);
+}
+function heatmap(id,rows,cols,cell,{rowLabel,colLabel,format=v=>fmt(v,3),feasible=null,tipUnit=''}={}){
+  const all=rows.flatMap(r=>cols.map(c=>cell(r,c))),M=Math.max(.0001,...all.map(Math.abs));let out=`<div class="heat-axis"><span>行：${esc(rowLabel)}</span><span>列：${esc(colLabel)}</span></div><div class="heatmap" role="table" aria-label="${esc(rowLabel+' × '+colLabel)}" style="grid-template-columns:64px repeat(${cols.length},minmax(40px,1fr))"><div class="heat-label"></div>`;
+  cols.forEach(c=>out+=`<div class="heat-label" role="columnheader">${esc(c.label)}</div>`);
+  rows.forEach(r=>{out+=`<div class="heat-label" role="rowheader">${esc(r.label)}</div>`;cols.forEach(c=>{const v=cell(r,c),rgb=v>=0?'36,133,115':'191,94,113',alpha=.06+Math.abs(v)/M*.18,good=feasible&&feasible(r,c);out+=`<div role="cell" class="heat-cell${good?' feasible':''}" style="background:rgba(${rgb},${alpha});color:${v>=0?C.teal:C.red}" data-tip="${esc(rowLabel+' '+r.label+' / '+colLabel+' '+c.label+'\n'+format(v)+' '+tipUnit+(good?'；双方均为正贡献':''))}">${format(v)}</div>`;});});
+  out+='</div>';if(feasible)out+='<div class="heat-key"><i></i> 双方均为正贡献 <span style="margin-left:auto">红：负值 · 绿：正值</span></div>';$(id).innerHTML=out;
+}
+function number(id,fallback=0){const el=$(id),n=el.valueAsNumber;return Number.isFinite(n)?Math.min(Number(el.max)||Infinity,Math.max(Number(el.min)||0,n)):fallback;}
+function colorStat(id,v,html){$(id).innerHTML=html;$(id).classList.toggle('negative',v<0);$(id).classList.toggle('positive',v>=0);}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+
+function restoreDraft(ids,state={}){
+  try {
+    const draft=JSON.parse(sessionStorage.getItem('ai-commerce:'+DATA.mode+':v1'));
+    if(!draft)return;
+    for(const id of ids){const el=$(id),value=draft.inputs?.[id];if(value===undefined)continue;const before=el.value;el.value=value;if(el.value===''||!el.validity.valid)el.value=before;}
+  } catch {/* Storage may be unavailable when opened directly as a local file. */}
+}
+function initReport({renderAll,snapshot,ids,state={},api,persistDraft=true}){
+  const save=()=>{try{sessionStorage.setItem('ai-commerce:'+DATA.mode+':v1',JSON.stringify({inputs:Object.fromEntries(ids.map(id=>[id,$(id).value])),state}));}catch{}};
+  if(persistDraft){document.addEventListener('input',save);document.addEventListener('change',save);document.addEventListener('click',e=>{if(e.target.closest('[data-scenario],[data-period],#resetFinance,#resetAds'))save();});window.addEventListener('pagehide',save);}
+  $('downloadSnapshot').addEventListener('click',()=>download(DATA.name+'_当前模型.json',JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8'));
+  $('printBtn').addEventListener('click',()=>window.print());$('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+  const tooltip=$('tooltip');document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el){tooltip.textContent=el.dataset.tip;tooltip.style.display='block';}});document.addEventListener('pointermove',e=>{if(tooltip.style.display==='block'){const box=tooltip.getBoundingClientRect();tooltip.style.left=Math.max(8,Math.min(window.innerWidth-box.width-12,e.clientX+14))+'px';tooltip.style.top=Math.max(8,Math.min(window.innerHeight-box.height-12,e.clientY+14))+'px';}});document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))tooltip.style.display='none';});document.addEventListener('scroll',()=>{tooltip.style.display='none';const max=document.documentElement.scrollHeight-window.innerHeight;$('readProgress').style.width=(max?window.scrollY/max*100:0)+'%';},{passive:true});
+  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav a').forEach(a=>{const active=a.hash==='#'+e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-10% 0px -65% 0px',threshold:0});document.querySelectorAll('main>section[id]').forEach(s=>observer.observe(s));
+  let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(renderAll,150);});window.addEventListener('beforeprint',renderAll);window.addEventListener('afterprint',renderAll);
+  renderAll();window.report={...api,snapshot,renderAll,source:DATA};document.documentElement.dataset.reportReady='true';
+}
+
+const F=DATA.finance.inputs;
+function financeModel(price=.47,confirmation=F.GMV_confirmation_rate,cost=F.production_cost_per_success_CNY){
+  const confirmed=F.paid_GMV_CNY*confirmation,total=confirmed*F.commission_rate,editor=total*F.editor_commission_share,channel=total*F.channel_commission_share,generation=F.generated_successfully*cost,purchase=F.received_videos*price;
+  return {price,confirmation,cost,confirmed,total,editor,channel,generation,purchase,platform:purchase-generation,editorBalance:editor-purchase,joint:editor-generation,lower:generation/F.received_videos,upper:editor/F.received_videos};
+}
+const BASE=financeModel();
+function financialState(){return financeModel(number('price',.47),number('confirmation',21)/100,number('generationCost',.25));}
+function renderPriceBand(id,m,mini=false){
+  const w=width(id),h=mini?67:225,L=mini?10:25,R=mini?10:25,T=mini?22:90,pw=w-L-R,M=Math.max(1.2,m.upper*1.08,m.lower*1.08),x=v=>L+v/M*pw;
+  let out=rect(L,T,pw,mini?7:18,C.track);
+  if(m.upper>m.lower)out+=rect(x(m.lower),T,x(m.upper)-x(m.lower),mini?7:18,C.teal,`双方正贡献：${fmt(m.lower,6)} < 售价 < ${fmt(m.upper,6)} 元 / 条`);
+  if(!mini){out+=line(x(m.lower),T-28,x(m.lower),T+36,C.navy)+line(x(m.upper),T-28,x(m.upper),T+36,C.teal);out+=txt(L,30,'平台成本线',11,C.navy)+txt(L,52,fmt(m.lower,4)+' 元',19,C.navy,'start',580);out+=txt(w-R,30,'剪辑收入上限',11,C.teal,'end')+txt(w-R,52,fmt(m.upper,4)+' 元',19,C.teal,'end',580);out+=txt(w/2,173,m.upper>m.lower?'可行价差 '+fmt(m.upper-m.lower,4)+' 元 / 条':'当前无双方正贡献的价格交集',12,m.upper>m.lower?C.teal:C.red,'middle',550);}
+  const mark=Math.min(M,Math.max(0,m.price));out+=`<circle cx="${x(mark)}" cy="${T+(mini?3.5:9)}" r="${mini?5:6}" fill="${C.amber}" stroke="white" stroke-width="2" data-tip="当前售价 ${fmt(m.price,2)} 元 / 条"/>`;
+  for(let i=0;i<=4;i++)out+=txt(x(M*i/4),T+(mini?30:44),fmt(M*i/4,2),9,C.muted,'middle');
+  svg(id,h,out,'视频价格上下限与当前售价；单位元 / 条');
+}
+function renderStatic(){
+  renderPriceBand('heroBand',BASE,true);
+  const ns=[F.generation_attempts,F.generated_successfully,F.received_videos,F.returned_videos,F.selling_videos_deduplicated];
+  hbars('videoFunnel',ns.map((value,i)=>({name:['发起生成','成功生成','领取视频','回传视频','去重动销'][i],value,color:colors[i],detail:i?'上一步 '+pct(value/ns[i-1],2):'汇总起点'})),{title:'视频数量漏斗；横轴数量（条），纵轴视频阶段',right:110});
+  const ac=[F.receiving_accounts,F.returning_accounts,F.selling_accounts];
+  hbars('accountFunnel',ac.map((value,i)=>({name:['领取账号','回传账号','动销账号'][i],value,color:[C.blue,C.lavender,C.mint][i],detail:i?'领取基数 '+pct(value/ac[0],2):'汇总基数'})),{title:'账号数量漏斗；横轴账号数量（个），纵轴账号阶段',right:110,height:286});
+  const w=width('cashFlow'),mobile=w<700,h=mobile?430:220,nodeW=mobile?Math.min(240,w-26):w*.19,nodeH=64;
+  const pos=mobile?[[w/2-nodeW/2,5],[w/2-nodeW/2,103],[w/2-nodeW/2,201],[4,333],[w/2+8,333]]:[[4,73],[w*.265,73],[w*.525,73],[w*.79,15],[w*.79,133]];
+  const boxes=[['支付 GMV',F.paid_GMV_CNY/10000,'按金额 × 21%'],['确收 GMV',BASE.confirmed/10000,'有效佣金率 × 8%'],['商品佣金',BASE.total/10000,'分配 100%'],['剪辑手佣金',BASE.editor/10000,'70%'],['渠道商佣金',BASE.channel/10000,'30%']];
+  let flow='<defs><marker id="flow-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="${C.sage}"/></marker></defs>';
+  [[0,1],[1,2],[2,3],[2,4]].forEach(([a,b])=>{const [x1,y1]=pos[a],[x2,y2]=pos[b],bw=mobile&&b>2?(w-24)/2:nodeW;let d;if(mobile)d=`M${x1+nodeW/2},${y1+nodeH} V${y2-18} H${x2+bw/2} V${y2-6}`;else d=`M${x1+nodeW},${y1+nodeH/2} H${x2-19} V${y2+nodeH/2} H${x2-6}`;flow+=`<path d="${d}" fill="none" stroke="${C.line}" stroke-width="2" marker-end="url(#flow-arrow)"/>`;});
+  boxes.forEach((n,i)=>{const [x,y]=pos[i],bw=mobile&&i>2?(w-24)/2:nodeW;flow+=rect(x,y,bw,nodeH,[C.track,'#edf4fd','#f3effb',C.pale,'#fdf6e9'][i]);flow+=txt(x+14,y+20,n[0],10,C.muted)+txt(x+14,y+46,fmt(n[1],2),mobile&&i>2?20:24,i>2?C.teal:C.ink,'start',550);if(!mobile||i<3)flow+=txt(x+bw-9,y+20,n[2],9,C.muted,'end');else flow+=txt(x+bw-10,y+20,n[2],9,C.teal,'end');});
+  svg('cashFlow',h,flow,'90天金额链路；支付GMV、确收GMV、商品佣金、剪辑手与渠道商分成；单位万元');
+  donut('costDonut',[{name:'已领取对应生成成本',value:F.received_videos*.25,color:C.mint,label:fmt(F.received_videos*.25/10000,2)+' 万元 · 470,533 条'},{name:'未领取对应生成成本',value:(F.generated_successfully-F.received_videos)*.25,color:C.lavender,label:fmt((F.generated_successfully-F.received_videos)*.25/10000,2)+' 万元 · 340,753 条'}],fmt(BASE.generation/10000,2),'万元 · 已发生成本','按领取状态分组的生成成本占比；金额万元');
+  const uw=width('unitEconomics'),items=[{name:'平台分摊生成成本',value:BASE.lower,color:C.navy},{name:'平台贡献余额',value:.47-BASE.lower,color:C.lavender},{name:'剪辑手贡献余额',value:BASE.upper-.47,color:C.teal}],left=12,pw=uw-24;let unit='';
+  let cum=0;items.forEach(s=>{unit+=rect(left+cum/BASE.upper*pw,34,s.value/BASE.upper*pw,31,s.color,`${s.name}：${fmt(s.value,6)} 元 / 条`,1);cum+=s.value;});
+  [0,.2,.4,BASE.upper].forEach(v=>unit+=txt(left+v/BASE.upper*pw,88,fmt(v,4),9,C.muted,v===0?'start':v===BASE.upper?'end':'middle'));
+  items.forEach((s,i)=>{const y=124+i*39;unit+=rect(left,y-8,9,9,s.color)+txt(left+19,y,s.name,11,C.ink)+txt(uw-12,y,fmt(s.value,4)+' 元',14,s.color,'end',550);});
+  unit+=txt(left,251,'剪辑手佣金收入 '+fmt(BASE.upper,4)+' 元 / 领取视频',10,C.muted);svg('unitEconomics',270,unit,'每条领取视频的剪辑佣金分解：生成成本、平台贡献、剪辑手贡献；元 / 条');
+  hbars('oneYuan',[{name:'当前剪辑佣金',value:BASE.upper,color:C.teal},{name:'拿全部佣金',value:BASE.total/F.received_videos,color:C.lavender},{name:'采购价格',value:1,color:C.gold}],{max:1.1,valueFmt:v=>fmt(v,4)+' 元',reference:1,title:'一元售价与每条领取视频佣金的对比；单位元 / 条',right:100,left:96,height:250});
+  const paths=[['领取→动销率',pct(F.selling_videos_deduplicated/F.received_videos,2),pct((F.selling_videos_deduplicated/F.received_videos)/BASE.upper,2)],['GMV 确收率','21.00%',pct(.21/BASE.upper,2)],['单条动销 GMV',fmt(F.paid_GMV_CNY/F.selling_videos_deduplicated,2)+' 元',fmt((F.paid_GMV_CNY/F.selling_videos_deduplicated)/BASE.upper,2)+' 元'],['有效佣金率','8.00%',pct(.08/BASE.upper,2)]];
+  const bw=width('breakEvenPaths');let path='';paths.forEach((r,i)=>{const y=14+i*56;path+=txt(8,y+11,r[0],11,C.ink)+txt(bw-8,y+11,r[1]+' → '+r[2],10,C.muted,'end');path+=rect(8,y+25,bw-16,9,C.track)+rect(8,y+25,(bw-16)*BASE.upper,9,[C.blue,C.mint,C.lavender,C.gold][i]);});path+=txt(8,251,'当前约为保本所需水平的 53.94%；各路径独立测算',10,C.muted);svg('breakEvenPaths',266,path,'一元保本的单因素改善路径：当前与所需水平对比，各按所需水平归一化100%');
+}
+function renderFinance(){
+  const m=financialState();$('priceOut').textContent=fmt(m.price,2)+' 元 / 条';$('confirmationOut').textContent=pct(m.confirmation,1);$('generationCostOut').textContent=fmt(m.cost,3)+' 元 / 条';
+  colorStat('platformTotal',m.platform,money(m.platform));colorStat('editorTotal',m.editorBalance,money(m.editorBalance));colorStat('channelTotal',m.channel,money(m.channel));colorStat('jointTotal',m.joint,money(m.joint));
+  const good=m.platform>0&&m.editorBalance>0,interval=m.upper>m.lower;
+  $('pricingStatus').classList.toggle('bad',!good);
+  $('pricingStatus').textContent=good?`当前双方均为正贡献：平台 ${fmt(m.platform/F.received_videos,4)} 元 / 条，剪辑手 ${fmt(m.editorBalance/F.received_videos,4)} 元 / 条；仍需覆盖其他费用。`:interval?`当前${m.platform<=0?'平台':'剪辑手'}贡献不大于零。双方正贡献需 ${fmt(m.lower,4)} < 售价 < ${fmt(m.upper,4)} 元 / 条。`:`当前剪辑佣金不高于平台生成成本，没有让双方均为正贡献的售价。需改善成本、带货产出或佣金。`;
+  renderPriceBand('priceBand',m);
+  const ps=Array.from({length:31},(_,i)=>.2+i/30),series=[{name:'平台贡献',color:C.navy,values:ps.map(x=>({x,y:x-m.lower}))},{name:'剪辑手贡献',color:C.teal,values:ps.map(x=>({x,y:m.upper-x}))},{name:'双方合计',color:C.lavender,dash:true,values:[{x:.2,y:m.upper-m.lower},{x:1.2,y:m.upper-m.lower}]}];legend('pricingLegend',series);lines('priceLines',series,{xmin:.2,xmax:1.2,marker:m.price,title:'视频售价与每条平台、剪辑手贡献；横轴元 / 条，纵轴贡献元 / 条'});
+  const rates=[.15,.18,.21,.25,.30],stress=[{name:'平台贡献',color:C.navy,values:rates.map(r=>financeModel(m.price,r,m.cost).platform/10000)},{name:'剪辑手贡献',color:C.teal,values:rates.map(r=>financeModel(m.price,r,m.cost).editorBalance/10000)}];legend('stressLegend',stress);grouped('confirmationStress',rates.map(r=>pct(r,0)),stress,{unit:'万元 / 90天',title:'确收率压力测试；横轴GMV确收率，纵轴平台和剪辑手贡献（万元 / 90天）'});
+  heatmap('priceHeatmap',[.15,.18,.21,.24,.27,.30,.33].map(v=>({v,label:pct(v,0)})),[.35,.4,.45,.47,.49,.55,.65].map(v=>({v,label:fmt(v,2)})),(r,c)=>financeModel(c.v,r.v,m.cost).editorBalance/F.received_videos,{rowLabel:'确收率（%）',colLabel:'售价（元 / 条）',feasible:(r,c)=>{const v=financeModel(c.v,r.v,m.cost);return v.platform>0&&v.editorBalance>0;},tipUnit:'元 / 条'});
+}
+function resetFinance(){for(const [id,val] of Object.entries({price:.47,confirmation:21,generationCost:.25}))$(id).value=val;renderFinance();}
+
+function snapshot(){return {mode:'finance',reportDate:'2026-11-18',currency:'CNY',financial:{period:'历史90天；具体起止未披露',...financialState()},sources:DATA,notes:['全部余额仅扣所列成本，不代表净利润']};}
+function renderAll(){renderStatic();renderFinance();}
+function init(){
+  $('originalFinance').textContent=DATA.originals['财务模型整理.md'];$('originalJson').textContent=JSON.stringify(DATA.finance,null,2);
+  const ids=['price','confirmation','generationCost'];restoreDraft(ids);
+  ids.forEach(id=>$(id).addEventListener('input',renderFinance));$('resetFinance').addEventListener('click',resetFinance);
+  initReport({renderAll,snapshot,ids,api:{financeModel}});
+}
+init();
+
+</script>
+</body>
+</html>
