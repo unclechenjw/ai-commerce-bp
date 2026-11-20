@@ -105,7 +105,7 @@ if(typeof document!=='undefined'&&document.getElementById('scaleResults')){
     $('scaleFunding').innerHTML=[['生产服务器采购估值',r.serverCapex],['硬盘采购估值',r.diskCapex],['应用服务器采购额',base.applicationCapex],['存储机头采购额',base.storageHeadCapex],['已知设备总投入',r.equipment],['相对当前设备新增采购',r.incrementalCapex],['设备计息本金',r.capitalPrincipal],['Token预付本金',r.prepayPrincipal],['从零配置资金需求（设备＋Token垫付）',r.startupFunding]].map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${display(v)}</td></tr>`).join('');
     $('scaleDecision').textContent=`每月现金运营小计${fmt(r.monthlyCash)}元；含折旧、不含资金成本${fmt(r.totalExInterest)}元。按${fmt(Number(settings.marginPct),0)}%的目标成本利润率，已知成本覆盖价为${fmt(r.priceAtMargin,4)}元/可用视频（成本÷(1−利润率)）。未含待补费用、税费、销售渠道费用与利润分成，不等于最终报价。`;
     $('scalePlateau').textContent=`在本次条件下，从最低档到最高档，含资金成本的单条可用视频成本由${fmt(rows[0].unitUsable,4)}元降至${fmt(rows.at(-1).unitUsable,4)}元。Token的单位费用为${fmt(r.tokenUnit,4)}元/生成视频；新增服务器仍带来采购、折旧与机柜电费，规模扩大后单价不会趋近于零。`;
-    $('scaleChartBasis').textContent=`横轴：${settings.period==='day'?'日产':'月产'}${settings.basis==='generated'?'生成':'可用'}视频 / 条（对数刻度）。纵轴：元 / 可用视频。来源：当前项目最近一个月样本及本页假设；不是历史价格走势。`;
+    $('scaleChartBasis').textContent=`横轴：${settings.period==='day'?'日产':'月产'}${settings.basis==='generated'?'生成':'可用'}视频 / 条（对数刻度）。纵轴：元 / 可用视频。来源：当前项目最近30天样本及本页假设；不是历史价格走势。`;
     drawCost(rows);
   }
   function download(kind){

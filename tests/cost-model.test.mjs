@@ -13,19 +13,19 @@ const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8,
 test('20% waste allocates existing spending over 80% usable output without billing twice', () => {
   const base = model(), noWaste = model({ wastePct: 0 });
   assert.equal(base.valid, true);
-  near(base.total, 77846 + 23000 + 18750 + 1000000 / 60);
+  near(base.total, 77049 + 23000 + 18750 + 1000000 / 60);
   near(base.total, noWaste.total);
   near(base.cash, noWaste.cash);
   near(base.equipment.total, noWaste.equipment.total);
-  near(base.waste.usableVideos, 366939.2);
-  near(base.waste.wastedVideos, 91734.8);
-  near(base.waste.token, 15569.2);
+  near(base.waste.usableVideos, 388000);
+  near(base.waste.wastedVideos, 97000);
+  near(base.waste.token, 15409.8);
   near(base.waste.monthly, base.total * .2);
   near(base.waste.annual, base.waste.monthly * 12);
   near(base.views.combined.unit, noWaste.views.combined.unit / .8);
   near(base.waste.unit, base.unit - noWaste.unit);
-  assert.equal(base.views.combined.unit.toFixed(4), '0.3713');
-  assert.equal(base.views.token.unit.toFixed(4), '0.2121');
+  assert.equal(base.views.combined.unit.toFixed(4), '0.3491');
+  assert.equal(base.views.token.unit.toFixed(4), '0.1986');
   near(noWaste.waste.monthly, 0);
 });
 
@@ -41,7 +41,7 @@ test('waste follows production equipment costs and volume; two device amounts st
   assert.deepEqual(Array.from(base.missing), ['applicationCapex', 'storageHeadCapex']);
   assert.equal(added.missing.length, 0);
   near(added.cash, base.cash);
-  near(model({ videos: 917348 }).unit, base.unit / 2);
+  near(model({ videos: 970000 }).unit, base.unit / 2);
   near(model({ wastePct: 50 }).unit, model({ wastePct: 0 }).unit * 2);
 });
 

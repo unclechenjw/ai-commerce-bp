@@ -10,18 +10,18 @@ vm.runInContext(readFileSync(new URL('规模成本交互.js',root),'utf8'),conte
 const run=(q,s={},b={})=>context.scaleCostModel({...base,...b},{...config.defaults,...s},q);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7*Math.max(1,Math.abs(b)),`${a} ≈ ${b}`);
 test('current monthly production reconciles to existing 90-server model without interest',()=>{
-  const r=run(458674,{period:'month',interestPct:0});
-  assert.equal(r.servers,90);near(r.rackCost,18000);near(r.tokenCost,77846);
-  near(r.total,136262.66666666666);near(r.usable,366939.2);near(r.equipment,2350000);
+  const r=run(485000,{period:'month',interestPct:0});
+  assert.equal(r.servers,90);near(r.rackCost,18000);near(r.tokenCost,77049);
+  near(r.total,135465.66666666666);near(r.usable,388000);near(r.equipment,2350000);
   assert.equal(r.incrementalCapex,0);assert.equal(r.missing.length,4);
 });
 test('all ten tiers scale machines both directions and preserve fixed storage/bandwidth',()=>{
   assert.deepEqual(config.tiers,[1000,5000,10000,15000,20000,50000,100000,200000,500000,1000000]);
-  const machines=[6,30,59,89,118,295,589,1178,2944,5887];
+  const machines=[6,28,56,84,112,279,557,1114,2784,5568];
   for(const [i,q] of config.tiers.entries()){
-    const r=run(q),n=Math.ceil(q*30/458674*90);
+    const r=run(q),n=Math.ceil(q*30/485000*90);
     assert.equal(r.servers,machines[i]);assert.equal(r.servers,n);
-    const token=q*30*77846/458674,cap=n*15000+1000000;
+    const token=q*30*77049/485000,cap=n*15000+1000000;
     near(r.total,token+n*200+5000+n*15000*.5/36+1000000/60+(cap+token)*.05/12);
     near(r.details.reduce((sum,d)=>sum+(d.value??0),0),r.total);
     near(r.unitUsable*r.usable,r.total);near(r.diskTB,2000);near(r.bandwidthCost,5000);
@@ -41,9 +41,9 @@ test('server rounding, whole racks, reserve, retained fleet and alternative reso
   assert.equal(run(1000,{rackMode:'whole'}).rackCost,4500);
   assert.equal(run(1000,{retainFleet:1}).servers,90);
   near(run(1000,{retainFleet:1}).rackCost,18000);
-  const reserve=run(10000,{reservePct:20,efficiencyPct:50});assert.equal(reserve.servers,142);
+  const reserve=run(10000,{reservePct:20,efficiencyPct:50});assert.equal(reserve.servers,134);
   const linear=run(10000,{storageMode:'proportional',bandwidthMode:'proportional'});
-  near(linear.diskTB,2000*300000/458674);near(linear.bandwidthCost,5000*300000/458674);
+  near(linear.diskTB,2000*300000/485000);near(linear.bandwidthCost,5000*300000/485000);
 });
 test('unknown differs from confirmed zero; depreciation, cash and interest are not duplicated',()=>{
   const baseline=run(10000),full=run(10000,{extraFixed:0,extraUnit:0},{applicationCapex:0,storageHeadCapex:0});

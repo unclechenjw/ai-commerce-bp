@@ -1,7 +1,7 @@
 const COST = DATA.costs;
 const COST_DEFAULTS = COST.inputs;
 const COST_OPTIONAL = ['applicationCapex','storageHeadCapex'];
-const COST_LABELS = {videos:'最近一个月生成总量',wastePct:'AI废片率',token:'最近一个月Token费用',bandwidthMonthly:'5G带宽月费',aiPrice:'每台生产服务器采购额',aiMonths:'生产服务器测算月数',aiResidualPct:'生产服务器期末残值率',diskResidualPct:'硬盘期末残值率',ssdPrice:'SSD单价',hddPrice:'机械盘单价',diskMonths:'硬盘分摊月数',rawFactor:'原始容量放大倍数',applicationCapex:'应用服务器采购额',storageHeadCapex:'存储机头采购额'};
+const COST_LABELS = {videos:'最近30天生成总量',wastePct:'AI废片率',token:'最近30天Token费用',bandwidthMonthly:'5G带宽月费',aiPrice:'每台生产服务器采购额',aiMonths:'生产服务器测算月数',aiResidualPct:'生产服务器期末残值率',diskResidualPct:'硬盘期末残值率',ssdPrice:'SSD单价',hddPrice:'机械盘单价',diskMonths:'硬盘分摊月数',rawFactor:'原始容量放大倍数',applicationCapex:'应用服务器采购额',storageHeadCapex:'存储机头采购额'};
 const COST_FIELDS = Array.from(document.querySelectorAll('[data-cost-key]'));
 
 function costModel(overrides={}){
