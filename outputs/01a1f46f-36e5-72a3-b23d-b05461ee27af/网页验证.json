@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "10 tiers",
+    "daily/monthly",
+    "generated/usable",
+    "whole racks",
+    "retain fleet",
+    "invalid input",
+    "zero interest",
+    "JSON export",
+    "CSV export",
+    "Excel download",
+    "mobile overflow",
+    "offline HTML"
+  ],
+  "errors": []
+}

@@ -1,0 +1,76 @@
+<section class="hero scale-hero">
+  <div class="eyebrow">04 / CAPACITY & UNIT COST</div>
+  <h1>不同产量，需要多少设备，<br>每条视频<span>成本多少</span>。</h1>
+  <p class="hero-copy">用当前90台服务器的生产样本，推算1,000至1,000,000条的十档成本。默认按每天生成总量测算，保留20%废片率；服务器与机柜随规模增减，现有存储和带宽保持固定。</p>
+  <div class="hero-tags"><span class="tag green">当前生产数据</span><span class="tag">十档规模测算</span><span class="tag">含假设资金成本</span></div>
+</section>
+
+<section class="section" id="conditions">
+  <div class="section-head"><div><div class="section-index">01 / PRODUCTION CONDITIONS</div><h2>先确定生产条件</h2></div><p class="section-desc">所有参数仅作用于本页。90台是当前规模，默认不设最低保有量。</p></div>
+  <div class="panel">
+    <div class="controls scale-controls">
+      <div class="control"><label for="scalePeriod">档位时间单位</label><select id="scalePeriod" data-scale-key="period"><option value="day">每天（沿用附件）</option><option value="month">每月</option></select></div>
+      <div class="control"><label for="scaleBasisInput">档位数量口径</label><select id="scaleBasisInput" data-scale-key="basis"><option value="generated">生成总量（含废片）</option><option value="usable">可用视频量</option></select></div>
+      <div class="control"><label for="scaleDays">每月生产天数 / 天</label><input id="scaleDays" data-scale-key="days" type="number" min="1" max="366" step="1"><small>30天为规划假设，原样本未给具体日期</small></div>
+      <div class="control"><label for="scaleWaste">AI废片率 / %</label><input id="scaleWaste" data-base-key="wastePct" type="number" min="0" max="99.99" step="any"><small>成本已包含废片消耗，不重复加费</small></div>
+      <div class="control"><label for="scaleEfficiency">相对当前单机效率 / %</label><input id="scaleEfficiency" data-scale-key="efficiencyPct" type="number" min="0.01" max="1000" step="any"><small>100% = 当前月产量÷90；不是硬件利用率</small></div>
+      <div class="control"><label for="scaleReserve">服务器预留余量 / %</label><input id="scaleReserve" data-scale-key="reservePct" type="number" min="0" max="1000" step="any"><small>按需求台数增加余量后向上取整</small></div>
+      <div class="control"><label for="scaleRackMode">机柜及电费计费</label><select id="scaleRackMode" data-scale-key="rackMode"><option value="proportional">同比折算（200元/台月基准）</option><option value="whole">整柜向上取整（4500元/柜月）</option></select></div>
+      <div class="control"><label for="scaleFleet">服务器配置策略</label><select id="scaleFleet" data-scale-key="retainFleet"><option value="0">按需增减，允许低于90台</option><option value="1">保留现有90台，不足再增购</option></select></div>
+      <div class="control"><label for="scaleStorageMode">存储条件</label><select id="scaleStorageMode" data-scale-key="storageMode"><option value="fixed">保留现有2PB（默认）</option><option value="proportional">与生成量同比（另行情景）</option></select></div>
+      <div class="control"><label for="scaleBandMode">带宽条件</label><select id="scaleBandMode" data-scale-key="bandwidthMode"><option value="fixed">保留固定5G（默认）</option><option value="proportional">与生成量同比（另行情景）</option></select></div>
+      <div class="control"><label for="scaleInterest">资金年化成本率 / %</label><input id="scaleInterest" data-scale-key="interestPct" type="number" min="0" max="100" step="any"><small>借用附件5%假设，可设0；非融资报价</small></div>
+      <div class="control"><label for="scalePrepay">Token提前支付月数</label><input id="scalePrepay" data-scale-key="prepayMonths" type="number" min="0" max="120" step="any"><small>仅Token垫付；不含其他费用预付与应收账期</small></div>
+    </div>
+    <details class="scale-advanced"><summary>调整采购、损耗与待补费用</summary>
+      <div class="controls scale-controls">
+        <div class="control"><label for="scaleBaseVideos">样本月生成量 / 条</label><input id="scaleBaseVideos" data-base-key="videos" type="number" min="1" step="1"></div>
+        <div class="control"><label for="scaleToken">样本月Token支出 / 元</label><input id="scaleToken" data-base-key="token" type="number" min="0" step="any"></div>
+        <div class="control"><label for="scalePrice">生产服务器单价 / 元</label><input id="scalePrice" data-base-key="aiPrice" type="number" min="0" step="any"></div>
+        <div class="control"><label for="scaleLife">生产服务器损耗期 / 月</label><input id="scaleLife" data-base-key="aiMonths" type="number" min="1" step="1"></div>
+        <div class="control"><label for="scaleResidual">生产服务器期末残值 / %</label><input id="scaleResidual" data-base-key="aiResidualPct" type="number" min="0" max="100" step="any"></div>
+        <div class="control"><label for="scaleDiskLife">硬盘损耗期 / 月</label><input id="scaleDiskLife" data-base-key="diskMonths" type="number" min="1" step="1"></div>
+        <div class="control"><label for="scaleDiskResidual">硬盘期末残值 / %</label><input id="scaleDiskResidual" data-base-key="diskResidualPct" type="number" min="0" max="100" step="any"></div>
+        <div class="control"><label for="scaleCapitalPct">设备计息本金比例 / %</label><input id="scaleCapitalPct" data-scale-key="capitalPct" type="number" min="0" max="100" step="any"><small>按采购估值满额或部分计息，不假定逐月还本</small></div>
+        <div class="control"><label for="scaleApp">应用服务器采购额 / 元</label><input id="scaleApp" data-base-key="applicationCapex" type="number" min="0" step="any" placeholder="待补"><small>固定配置；36个月、零残值；不含生产服务器</small></div>
+        <div class="control"><label for="scaleHead">存储机头采购额 / 元</label><input id="scaleHead" data-base-key="storageHeadCapex" type="number" min="0" step="any" placeholder="待补"><small>固定配置；60个月、零残值；不含硬盘</small></div>
+        <div class="control"><label for="scaleExtraFixed">其他生产月费 / 元</label><input id="scaleExtraFixed" data-scale-key="extraFixed" type="number" min="0" step="any" placeholder="待补"><small>人工、维修等；0代表已确认无此项，空白为未知</small></div>
+        <div class="control"><label for="scaleExtraUnit">其他按生成量费用 / 元每条</label><input id="scaleExtraUnit" data-scale-key="extraUnit" type="number" min="0" step="any" placeholder="待补"><small>仅补未被Token等覆盖的生产费用，避免重复</small></div>
+        <div class="control"><label for="scaleMargin">目标成本利润率 / %</label><input id="scaleMargin" data-scale-key="marginPct" type="number" min="0" max="99.99" step="any"><small>默认30%仅用于成本覆盖价试算，不是业务现状</small></div>
+      </div>
+    </details>
+    <div class="export-actions"><button class="btn" id="scaleReset">恢复当前基准</button><button class="btn" id="scaleCsv">导出当前十档 CSV</button><button class="btn" id="scaleJson">导出完整试算 JSON</button><a class="btn" href="outputs/01a1f46f-36e5-72a3-b23d-b05461ee27af/AI视频生产_十档规模成本测算.xlsx" download>下载基准公式 Excel</a></div>
+    <p class="caption">Excel为默认条件的独立公式工作簿，可在其中调整参数；网页调整不会改写该文件。当前试算请导出CSV或JSON。</p>
+    <p id="scaleError" class="scale-error" role="alert" hidden></p>
+  </div>
+</section>
+
+<div id="scaleResults">
+  <section class="section" id="overview">
+    <div class="section-head"><div><div class="section-index">02 / UNIT ECONOMICS</div><h2>产能与成本一起看</h2></div><div class="control scale-selector"><label for="scaleSelected">查看明细的产量档位 / 条</label><select id="scaleSelected"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option><option value="15000">15,000</option><option value="20000">20,000</option><option value="50000">50,000</option><option value="100000">100,000</option><option value="200000">200,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option></select></div></div>
+    <p class="mini-label" id="scaleBasis"></p><p id="scaleSummary"></p>
+    <div class="scale-highlight"><span class="mini-label">已知成本 + 假设资金成本</span><div id="scaleUnit" class="scale-main-number"></div><p id="scaleStatus" class="caption"></p></div>
+    <div class="kpis"><div class="kpi"><span class="kpi-label">月度已知成本 / 含资金成本</span><strong id="scaleTotal"></strong><p>经常性费用 + 折旧 + 资金成本</p></div><div class="kpi"><span class="kpi-label">月度现金运营 / 不含资金成本</span><strong id="scaleCash"></strong><p>Token、机柜电费、带宽及已填费用</p></div><div class="kpi"><span class="kpi-label">全部设备采购估值</span><strong id="scaleCapital"></strong><p>配置投入存量，不重复加入月成本</p></div><div class="kpi"><span class="kpi-label">较当前设备新增采购</span><strong id="scaleIncrement"></strong><p>仅新增服务器与硬盘，无自动处置回款</p></div></div>
+    <p id="scaleCapacity" class="note"></p><p id="scaleInfrastructure" class="note"></p>
+    <article class="panel"><div class="panel-title"><h3>每条可用视频成本随产量变化</h3></div><div id="scaleChart" class="chart"></div><div id="scaleLegend" class="legend"></div><p id="scaleChartBasis" class="caption"></p></article>
+    <div class="cost-callout"><b>固定费用逐步摊薄，按量费用形成成本下限</b><p id="scalePlateau"></p></div>
+  </section>
+
+  <section class="section" id="tiers">
+    <div class="section-head"><div><div class="section-index">03 / TEN PRODUCTION LEVELS</div><h2>十档规模成本总表</h2></div><p class="section-desc">点击档位查看逐项明细。金额按原始精度计算，表内万元展示。</p></div>
+    <div class="table-scroll scale-table-wrap"><table class="data-table scale-table"><thead><tr><th id="scaleTierHeading" scope="col">产量档位</th><th scope="col">服务器<br>台</th><th scope="col">机柜当量<br>/ 整柜</th><th scope="col">现金运营<br>万元/月</th><th scope="col">折旧损耗<br>万元/月</th><th scope="col">资金成本<br>万元/月</th><th scope="col">已知成本<br>万元/月</th><th scope="col">元/生成<br>含资金</th><th scope="col">元/可用<br>含资金</th><th scope="col">设备投入<br>万元</th><th scope="col">新增采购<br>万元</th></tr></thead><tbody id="scaleTierBody"></tbody></table></div>
+    <p class="caption">机柜当量按当前90台/4柜换算，相当于22.5台/柜，仅为费用分配比例。整柜数量不是经U位、功率、散热验算的部署方案。</p>
+  </section>
+
+  <section class="section" id="details">
+    <div class="section-head"><div><div class="section-index">04 / COST ALLOCATION</div><h2>当前选中档位的逐项成本</h2></div><p class="section-desc">全部生成费用由可用视频承担，废片只影响分母。未知费用保留“待补”。</p></div>
+    <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">成本项</th><th scope="col">变化方式</th><th scope="col">元/月</th><th scope="col">元/年（年化）</th><th scope="col">元/可用视频</th></tr></thead><tbody id="scaleDetails"></tbody></table></div>
+    <div class="scale-two-columns"><article class="panel"><h3>设备投入与资金占用 / 元</h3><table class="data-table"><thead><tr><th scope="col">项目</th><th scope="col">金额</th></tr></thead><tbody id="scaleFunding"></tbody></table></article><article class="panel"><h3>成本覆盖与现金安排</h3><p id="scaleDecision"></p><p class="note">设备本金只列为投入。月成本计入折旧损耗和假设资金成本，避免把采购款和折旧重复相加。自有资金机会成本不代表实际利息付款。</p><p class="note">“从零配置资金需求”仅含所列设备与Token垫付，未含押金、安装迁移、其他预付费用及客户回款账期。利息按满额计息本金估算，未模拟还本计划。</p></article></div>
+  </section>
+</div>
+
+<section class="section" id="sources">
+  <div class="section-head"><div><div class="section-index">05 / BASIS & LIMITS</div><h2>哪些数据已知，哪些条件要验证</h2></div></div>
+  <div class="scale-two-columns"><article class="panel"><h3>本次采用的当前数据</h3><p>最近一个月生成458,674条，Token支出77,846元，90台生产服务器。单台采购估值15,000元；服务器使用36个月、期末残值50%。4个机柜每柜每月4,500元，已含电费。</p><p>固定5G带宽合计5,000元/月。原始硬盘2PB（2,000TB），SSD占20%、单价1,500元/TB；机械盘占80%、单价250元/TB。硬盘估值合计100万元，60个月、零残值。上述采购价为项目估值。</p><p class="caption">来源：数据/成本模块/成本测算输入.json，2026-11-19版本。生产样本具体起止日期未提供。改变样本月产量会同时改变单机效率与Token单位成本。</p></article><article class="panel"><h3>附件借鉴与口径差异</h3><p>附件“分档完整成本表”B6:I6采用日产量；本页补齐2万和20万两个档位。资金假设参考“参数与口径”B25:B27：年率5%、提前垫付1个月、设备计息本金100%。</p><p>附件旧32台服务器、40%损耗、每日998元、旧设备单价、素材提纯、数据库/ECS费用不进入当前基准。云固定费、DataWorks、其他云按量费与OSS继续按当前项目范围排除。</p><p class="caption">附件用于结构参考，未将其旧费用与当前Token重复叠加。未获得真实资金利率时，5%仅作可调估算。</p></article></div>
+  <div class="cost-callout"><b>扩容成本成立的生产条件</b><p>单机工作负载、视频长度/分辨率、模型调用策略和运行时长需与样本相近。此处没有GPU型号、并发、失败重试或压测数据，无法证明90台满载产能。可通过“相对效率”和“预留余量”评估效率下降的影响。</p><p>默认扩大服务器只增加生产服务器与对应机柜电费，保留2PB和5G。大档位的存储保留期、单片大小、I/O与带宽可能成为瓶颈；现有资料无法给出可承载上限。同比分配存储/带宽只是另行情景，不能替代供应商报价和容量测试。</p><p>缩容按设备可转用或退出成本归集、机柜合同可同比调整测算。已买但闲置的服务器不会自动停止折旧，也不产生自动退款；用“保留现有90台”可比较保留设备的成本。人工、维修和未列服务需补数，当前结果均为已知项目小计。</p></div>
+</section>

@@ -1,0 +1,6 @@
+---
+description: 每次项目更新完成后创建 Git commit
+alwaysApply: true
+---
+
+遵循项目根目录 `AGENTS.md` 中的版本管理约定。每次完成实际文件更新后，检查改动、执行适用验证并创建一个新的 commit；例如 `git commit -m "更新规模成本测算参数"`。

@@ -1,0 +1,27 @@
+body[data-mode="scale"] .scale-hero {padding:42px 0 16px}
+body[data-mode="scale"] .hero h1 {font-size:38px;max-width:850px;letter-spacing:-.035em}
+body[data-mode="scale"] .hero-copy {max-width:850px}
+body[data-mode="scale"] .scale-controls {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:12px 0 24px}
+body[data-mode="scale"] .scale-advanced {border-top:1px solid var(--line);padding:18px 0;margin:8px 0 16px}
+body[data-mode="scale"] .scale-advanced summary {cursor:pointer;font-weight:600}
+body[data-mode="scale"] .scale-selector {width:240px;max-width:100%}
+body[data-mode="scale"] .scale-highlight {border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:20px 0}
+body[data-mode="scale"] .scale-main-number {font-size:40px;font-weight:600;color:var(--teal);letter-spacing:-.03em}
+body[data-mode="scale"] .scale-main-number small {font-size:14px;font-weight:400;color:var(--muted)}
+body[data-mode="scale"] .scale-table {min-width:1180px;width:100%}
+body[data-mode="scale"] .scale-table td {white-space:nowrap}
+body[data-mode="scale"] .scale-table th:first-child {width:135px;min-width:135px;position:sticky;left:0;background:var(--paper);z-index:1}
+body[data-mode="scale"] .scale-table thead th:first-child {background:var(--teal-light)}
+body[data-mode="scale"] .scale-active td,body[data-mode="scale"] .scale-active th:first-child {background:var(--teal-light)}
+body[data-mode="scale"] .scale-row {border:0;background:transparent;color:var(--teal);font:inherit;font-weight:600;padding:6px;text-decoration:underline;text-underline-offset:4px}
+body[data-mode="scale"] .scale-two-columns {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+body[data-mode="scale"] .scale-two-columns .panel {min-width:0}
+body[data-mode="scale"] .scale-two-columns p {line-height:1.9;font-size:13px}
+body[data-mode="scale"] .scale-two-columns td {white-space:nowrap}
+body[data-mode="scale"] .scale-error {color:var(--red);font-weight:600}
+body[data-mode="scale"] [aria-invalid="true"] {border-color:var(--red)}
+body[data-mode="scale"] [hidden] {display:none!important}
+body[data-mode="scale"] .panel {box-shadow:none}
+@media(max-width:1000px){body[data-mode="scale"] .scale-controls{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-mode="scale"] .mode-inner{flex-wrap:wrap}body[data-mode="scale"] .mode-switch a{padding:7px 10px}body[data-mode="scale"] .topinner{flex-wrap:wrap}}
+@media(max-width:640px){body[data-mode="scale"] .hero h1{font-size:29px}body[data-mode="scale"] .scale-controls{grid-template-columns:1fr}body[data-mode="scale"] .scale-two-columns{grid-template-columns:1fr}body[data-mode="scale"] .section-head{display:block}body[data-mode="scale"] .scale-selector{margin-top:16px}body[data-mode="scale"] .scale-main-number{font-size:33px}body[data-mode="scale"] .mode-switch{width:100%;overflow-x:auto}body[data-mode="scale"] .mode-inner .nav{overflow-x:auto;width:100%}}
+@media print{body[data-mode="scale"] .scale-controls{grid-template-columns:repeat(4,minmax(0,1fr));font-size:10px}body[data-mode="scale"] .export-actions{display:none}body[data-mode="scale"] .scale-table{min-width:0;font-size:9px}body[data-mode="scale"] .scale-table td,body[data-mode="scale"] .scale-table th{min-width:0;padding:6px 3px}body[data-mode="scale"] .table-scroll{overflow:visible}body[data-mode="scale"] #tiers{break-before:page}body[data-mode="scale"] .scale-two-columns{display:block}body[data-mode="scale"] .section{break-inside:auto}body[data-mode="scale"] tr{break-inside:avoid}}

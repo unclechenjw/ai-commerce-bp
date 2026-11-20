@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="按当前90台服务器样本测算十档日产量的设备规模、现金运营、折旧和资金成本。">
+<title>规模成本 · AI 电商商业研究</title>
+<style>
+:root{--bg:#f7fafb;--paper:#fff;--ink:#293849;--muted:#71808e;--line:#e7edf1;--teal:#248573;--teal-light:#eaf7f2;--navy:#4d79c7;--sage:#bac8d2;--amber:#ad7628;--red:#bf5e71;--red-light:#fceff2;--chart-mint:#40aa94;--chart-blue:#608ed8;--chart-lavender:#9780cf;--chart-amber:#e1b364;--chart-coral:#dc8b9b;--chart-track:#f0f4f7;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.65}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:4px}button:disabled{cursor:default}::selection{background:#cfe3d8}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:inherit;font-variant-numeric:tabular-nums}.num,.kpi strong,.stat-value,output,td{font-variant-numeric:tabular-nums}.topbar{position:sticky;top:0;z-index:20;background:rgba(244,245,242,.97);border-bottom:1px solid var(--line)}.topinner{max-width:1440px;margin:auto;display:flex;align-items:center;gap:26px;padding:17px 40px}.brand{font-size:13px;font-weight:650;letter-spacing:.04em;display:flex;align-items:center;gap:11px;white-space:nowrap}.brand-mark{width:27px;height:27px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:11px;letter-spacing:-1px}.nav{display:flex;gap:24px;margin-left:auto}.nav a{color:var(--muted);font-size:12px;white-space:nowrap}.nav a.active{color:var(--teal);font-weight:650}.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;font-size:12px;white-space:nowrap}.btn:hover{background:var(--teal-light);border-color:var(--sage)}.btn.solid{background:var(--ink);color:white;border-color:var(--ink)}.progress{height:2px;background:var(--teal);width:0}.shell{max-width:1360px;margin:0 auto;padding:0 40px}.hero{padding:66px 0 30px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--teal);font-weight:650;text-transform:uppercase}.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}.hero h1{font-size:52px;letter-spacing:-.055em;font-weight:620;line-height:1.22;margin:19px 0 18px}.hero h1 span{color:var(--teal)}.hero-copy{max-width:460px;color:var(--muted);font-size:14px}.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tag{font-size:10px;line-height:1.5;padding:5px 9px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}.tag.green{background:var(--teal-light);color:var(--teal);border-color:transparent}.hero-aside{border-left:1px solid var(--line);padding-left:32px}.mini-label{font-size:11px;color:var(--muted);letter-spacing:.04em}.hero-aside .big{font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.04em;margin:10px 0 8px}.hero-aside .big small{font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0}.hero-aside p{font-size:12px;color:var(--muted);margin:6px 0 20px}.hero-range{display:flex;gap:30px;margin-top:20px}.hero-range strong{font-size:20px;display:block;font-weight:550}.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:6px}.kpi{padding:24px 26px;position:relative}.kpi+.kpi{border-left:1px solid var(--line)}.kpi-label{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}.kpi strong{font-size:29px;font-weight:580;line-height:1.4;letter-spacing:-.04em;display:block;margin-top:8px}.kpi strong small{font-size:12px;font-weight:400;margin-left:5px;letter-spacing:0}.kpi p{font-size:10px;margin:5px 0 0;color:var(--muted)}.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block}.section{padding-top:58px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:22px}.section-index{font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:7px;letter-spacing:.12em}.section h2{font-size:27px;font-weight:570;letter-spacing:-.03em;line-height:1.35;margin:0}.section-desc{color:var(--muted);max-width:410px;font-size:12px;margin:0;text-align:right}.lanes{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}.lane{display:grid;grid-template-columns:160px 1fr 1fr 1fr 155px;align-items:center;gap:15px}.lane+.lane{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}.lane-title{font-weight:600;font-size:13px}.lane-title small{font-size:10px;color:var(--muted);display:block;font-weight:400}.flow-step{position:relative;padding-right:22px;font-size:12px}.flow-step b{display:block;font-weight:550}.flow-step small{color:var(--muted);font-size:10px}.flow-step:after{content:'→';position:absolute;right:0;top:9px;color:var(--sage);font-size:18px}.lane-result{text-align:right;font-size:12px;color:var(--teal);font-weight:550}.note{font-size:11px;color:var(--muted);padding:11px 0;margin:0}.note b{font-weight:550;color:var(--ink)}.grid{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px 24px 17px;min-width:0}.panel.wide{grid-column:1/-1}.panel-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:5px}.panel h3{font-size:15px;font-weight:580;letter-spacing:-.02em;margin:0;line-height:1.5}.chart-no{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.65;white-space:nowrap}.sub{font-size:11px;color:var(--muted);margin:4px 0 16px}.chart{min-height:170px}.caption{font-size:10px;color:var(--muted);line-height:1.6;margin:10px 0 0;border-top:1px solid #edf0ec;padding-top:9px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:8px 0 10px}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:10px;height:5px;display:inline-block;border-radius:1px}.insight-strip{margin:20px 0 0;padding:16px 20px;border-left:3px solid var(--teal);background:var(--teal-light);display:flex;gap:22px;align-items:center}.insight-strip strong{font-size:16px;font-weight:580;white-space:nowrap}.insight-strip p{margin:0;font-size:12px;color:#526a62}.split-60{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.control-panel{background:#edf1eb;border:1px solid var(--line);border-radius:6px;padding:24px;margin-bottom:18px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.control label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:12px}.control output{color:var(--teal);font-weight:650}.control input[type=range]{width:100%;accent-color:var(--teal);height:4px;display:block;margin:20px 0 14px;cursor:pointer}.range-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.control small{display:block;color:var(--muted);font-size:10px}.input-wrap{display:flex;align-items:center;gap:8px}.control input[type=number],.control select{width:100%;background:white;border:1px solid #cfd9d1;border-radius:4px;padding:8px 10px;color:var(--ink);outline-offset:2px}.control input[type=number]{font-family:var(--mono);font-size:14px}.controls-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:19px;gap:15px}.controls-bottom p{font-size:10px;color:var(--muted);margin:0}.live-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d3ded3;padding-top:18px;margin-top:24px;gap:20px}.live-stats.five{grid-template-columns:repeat(5,minmax(0,1fr))}.stat-label{font-size:10px;color:var(--muted)}.stat-value{display:block;font-size:25px;line-height:1.4;font-weight:560;letter-spacing:-.03em;margin-top:4px}.stat-value small{font-size:11px;font-weight:400;letter-spacing:0;margin-left:3px}.positive{color:var(--teal)}.negative{color:var(--red)}.status-note{padding:10px 14px;border-radius:3px;background:var(--teal-light);font-size:11px;color:var(--teal);margin:13px 0 0}.status-note.bad{color:var(--red);background:var(--red-light)}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.data-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.data-table th{font-size:10px;text-align:right;color:var(--muted);font-weight:500;background:#f5f7f3}.data-table td,.data-table th{padding:11px 13px;border-bottom:1px solid #e7ece6;text-align:right}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table td.base{font-weight:600;color:var(--teal);background:#f1f7f1}.data-table tr:last-child td{border-bottom:0}.heatmap{display:grid;gap:4px;font-size:10px;min-width:400px;align-items:stretch}.heat-label{color:var(--muted);display:flex;align-items:center;justify-content:center;min-height:28px;font-size:9px;white-space:nowrap}.heat-cell{display:flex;justify-content:center;align-items:center;min-height:32px;border-radius:2px;font-variant-numeric:tabular-nums;position:relative}.heat-cell.feasible:after{content:'';position:absolute;inset:0;border:1.5px solid var(--teal);border-radius:2px}.heat-axis{display:flex;justify-content:space-between;gap:14px;font-size:10px;color:var(--muted);margin-bottom:8px}.heat-key{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted);margin-top:10px}.heat-key i{width:12px;height:12px;background:var(--teal-light);border:1.5px solid var(--teal);display:inline-block}.scenario-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px;background:white}.scenario-card{padding:23px 26px}.scenario-card+.scenario-card{border-left:1px solid var(--line)}.scenario-card.selected{background:var(--teal-light)}.scenario-card h3{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:580;margin:0 0 12px}.scenario-card .metric{font-size:30px;line-height:1.25;font-weight:550;letter-spacing:-.04em}.scenario-card .metric small{font-size:11px;font-weight:400;letter-spacing:0}.scenario-card p{font-size:11px;color:var(--muted);margin:10px 0 0}.scenario-mini{display:flex;justify-content:space-between;padding-top:13px;margin-top:15px;border-top:1px solid var(--line);gap:8px;font-size:10px;color:var(--muted)}.scenario-mini b{color:var(--ink);font-size:12px;font-weight:550;display:block;margin-top:3px}.tabs{display:inline-flex;gap:2px;background:#e9eee7;padding:3px;border-radius:4px}.tabs button{border:0;background:transparent;padding:6px 13px;font-size:10px;color:var(--muted);border-radius:3px}.tabs button.active{background:white;color:var(--teal);font-weight:600}.table-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.table-head h3{margin:0}.lab-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}.lab-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;border-top:1px solid #d3ded3;padding-top:22px;margin-top:24px}.lab-scenario{margin-top:10px}.opportunities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:25px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.opportunity .label{font-family:var(--mono);font-size:10px;color:var(--teal)}.opportunity h3{font-weight:570;font-size:14px;margin:7px 0}.opportunity p{font-size:11px;color:var(--muted);margin:5px 0}.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border:1px solid var(--line);border-radius:5px;background:var(--paper)}.roadmap>div{padding:22px}.roadmap>div+div{border-left:1px solid var(--line)}.roadmap .step{font-family:var(--mono);font-size:11px;color:var(--teal)}.roadmap h3{font-size:13px;font-weight:580;margin:12px 0 7px}.roadmap p{font-size:11px;color:var(--muted);margin:0}.audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:22px 0}.audit-item{border-top:1px solid var(--line);padding-top:15px}.audit-item h3{font-size:12px;margin:0 0 8px;font-weight:580}.audit-item p{font-size:11px;color:var(--muted);margin:0}.definitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0}.definition{font-size:11px;color:var(--muted)}.definition b{display:block;font-size:12px;font-weight:580;color:var(--ink);margin-bottom:5px}details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-size:12px;color:var(--ink);list-style-position:inside}summary span{color:var(--muted);font-size:10px;margin-left:14px}.original{font-family:inherit;font-size:11px;line-height:1.9;white-space:pre-wrap;word-break:break-word;padding:18px 22px;background:white;border:1px solid var(--line);max-height:600px;overflow:auto;color:var(--muted)}.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.formula{background:white;padding:20px;border:1px solid var(--line);font-size:11px;color:var(--muted);border-radius:5px}.formula code{display:block;color:var(--ink);font-family:var(--mono);font-size:11px;line-height:2;white-space:pre-wrap;margin-top:8px}.sources-row{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);padding:22px 0;margin-top:15px}.sources-row p{font-size:11px;color:var(--muted);margin:0}.footer{margin-top:40px;background:var(--ink);color:#d3dcd5;padding:30px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:10px}.footer strong{font-size:13px;color:#fff;font-weight:500}.tooltip{position:fixed;z-index:99;pointer-events:none;background:var(--ink);color:white;padding:9px 12px;font-size:11px;line-height:1.7;border-radius:4px;max-width:280px;display:none;white-space:pre-line}.back-top{position:fixed;bottom:24px;right:24px;background:var(--paper);border:1px solid var(--line);border-radius:4px;width:36px;height:36px;color:var(--muted);font-size:18px;z-index:10}.noscript{background:var(--red-light);padding:20px;text-align:center;color:var(--red)}.print-note{display:none}
+@media(min-width:1500px){.hero{padding-top:75px}.shell{max-width:1400px}.hero h1{font-size:58px}.kpi strong{font-size:32px}}
+@media(max-width:1100px){.topinner{padding:15px 25px;gap:15px}.nav{gap:15px}.nav a{font-size:11px}.shell{padding:0 25px}.hero-grid{gap:35px}.hero h1{font-size:44px}.kpi{padding:20px}.kpi strong{font-size:25px}.panel{padding:20px 18px 15px}.hero-aside .big{font-size:40px}.grid.three{grid-template-columns:1fr 1fr}.lab-extra{gap:16px}.live-stats.five{gap:12px}.stat-value{font-size:22px}.lane{grid-template-columns:135px 1fr 1fr 1fr 125px;gap:12px}}
+@media(max-width:800px){.brand{font-size:12px}.topinner{flex-wrap:wrap;gap:12px;padding:12px 22px}.nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px}.topinner>.btn{margin-left:auto}.shell{padding:0 22px}.hero{padding:38px 0 15px}.hero-grid{grid-template-columns:1fr;gap:25px}.hero h1{font-size:43px}.hero-aside{padding:20px 0 0;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.hero-aside .mini-label{grid-column:1/-1}.hero-aside .big{grid-column:1;margin:12px 0 0;font-size:38px}.hero-aside p{grid-column:1;margin-top:6px}.hero-range{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;margin-top:10px;justify-content:center}.hero-range strong{font-size:18px}.hero-aside #heroBand{grid-column:1/-1}.kpis{grid-template-columns:1fr 1fr;margin-top:22px}.kpi{padding:18px 20px}.kpi:nth-child(3){border-left:0;border-top:1px solid var(--line)}.kpi:nth-child(4){border-top:1px solid var(--line)}.kpi strong{font-size:27px}.section{padding-top:40px}.section-head{display:block;margin-bottom:18px}.section-desc{text-align:left;margin-top:10px;max-width:600px}.section h2{font-size:24px}.grid,.grid.three,.split-60{grid-template-columns:1fr}.lane{grid-template-columns:1fr 1fr 1fr;gap:14px}.lane-title{grid-column:1/-1}.lane-result{grid-column:1/-1;text-align:left;padding-top:8px}.flow-step:last-of-type:after{display:none}.controls{gap:20px;grid-template-columns:1fr}.control-panel{padding:22px}.live-stats{grid-template-columns:1fr 1fr;gap:17px}.live-stats.five{grid-template-columns:1fr 1fr}.stat-value{font-size:25px}.lab-top{grid-template-columns:1fr;gap:22px}.lab-extra{grid-template-columns:1fr 1fr;gap:22px}.scenario-card{padding:18px 15px}.scenario-card .metric{font-size:25px}.scenario-mini{flex-wrap:wrap}.scenario-card p{font-size:10px}.opportunities{grid-template-columns:1fr;gap:22px}.roadmap{grid-template-columns:1fr 1fr}.roadmap>div:nth-child(3){border-left:0;border-top:1px solid var(--line)}.roadmap>div:nth-child(4){border-top:1px solid var(--line)}.audit-grid,.formula-grid{grid-template-columns:1fr;gap:18px}.definitions{grid-template-columns:1fr;gap:15px}.insight-strip{display:block}.insight-strip p{margin-top:7px}.sources-row{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}.chart{min-height:unset}.back-top{bottom:15px;right:15px}.panel h3{font-size:14px}}
+@media(max-width:420px){.shell{padding:0 16px}.topinner{padding:12px 16px}.hero h1{font-size:37px}.hero-aside .big{font-size:32px}.kpi{padding:17px 14px}.kpi strong{font-size:25px}.panel{padding:19px 15px 14px}.scenario-cards{grid-template-columns:1fr}.scenario-card+.scenario-card{border-left:0;border-top:1px solid var(--line)}.scenario-card{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}.scenario-card h3{grid-column:1;margin:0}.scenario-card .metric{grid-row:1/3;grid-column:2;align-self:center}.scenario-card p{margin:0;grid-column:1}.scenario-mini{grid-column:1/-1;margin-top:5px;padding-top:8px}.control-panel{padding:18px}.controls-bottom{align-items:flex-start}.table-head{align-items:flex-start;flex-direction:column}.nav a{font-size:10px}.brand{font-size:11px}.topinner>.btn{font-size:10px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.topbar,.back-top,.tooltip,.btn,.tabs,.control input,.control select,.range-labels{display:none!important}.shell{padding:0;max-width:none}.hero{padding-top:10px}.hero-grid{grid-template-columns:1.1fr 1fr;gap:30px}.hero h1{font-size:36px}.hero-aside .big{font-size:32px}.hero-aside{display:block;border-top:0;border-left:1px solid var(--line);padding-left:20px}.hero-range{display:flex;flex-direction:row;gap:25px}.kpis{margin-top:22px}.kpi{padding:14px}.kpi strong{font-size:24px}.section{padding-top:26px}.section-head{break-after:avoid;display:flex}.section h2{font-size:22px}.section-desc{text-align:right}.panel,.control-panel,.scenario-cards,.roadmap,.opportunities,.insight-strip,.kpis{break-inside:avoid}.panel{padding:17px}.grid,.split-60{grid-template-columns:1fr 1fr;gap:12px}.grid.three{grid-template-columns:repeat(3,1fr)}.caption{font-size:9px}.control-panel{padding:17px}.controls{grid-template-columns:repeat(3,1fr);gap:20px}.control label{margin-bottom:4px}.controls-bottom{margin-top:8px}.live-stats{margin-top:12px;padding-top:12px}.lab-top{grid-template-columns:repeat(3,1fr)}.lab-extra{grid-template-columns:repeat(4,1fr);margin-top:14px;padding-top:14px}.live-stats.five{grid-template-columns:repeat(5,1fr)}.stat-value{font-size:22px}.scenario-cards{grid-template-columns:repeat(3,1fr)}.scenario-card{display:block;padding:18px}.scenario-card+.scenario-card{border-left:1px solid var(--line);border-top:0}.table-scroll{overflow:visible}.data-table{font-size:10px}.heatmap{min-width:0}.opportunities{grid-template-columns:repeat(3,1fr)}.roadmap{grid-template-columns:repeat(4,1fr)}.roadmap>div:nth-child(3),.roadmap>div:nth-child(4){border-top:0;border-left:1px solid var(--line)}.audit-grid,.formula-grid{grid-template-columns:1fr 1fr}.definitions{grid-template-columns:repeat(3,1fr)}.footer{margin-top:25px;padding:20px 0}.footer-inner{flex-direction:row}.print-note{display:block;font-size:10px;color:var(--muted);margin:10px 0}.chart{min-height:0}details:not([open]){display:none}details[open] .original{max-height:none;overflow:visible}#sources{break-before:page}}
+@media(max-width:800px){.hero-aside .big small{display:block;font-size:12px;line-height:1.5;margin-top:8px}}
+@media(max-width:600px){.hero-aside{display:block}.hero-range{flex-direction:row;justify-content:flex-start;gap:28px;margin-bottom:12px}.hero-aside .big{font-size:36px}.hero-aside .big small{display:inline;margin-left:6px}}
+
+
+/* Separate business entrances and report navigation. */
+html{scroll-padding-top:154px}.modebar{border-top:1px solid var(--line)}.mode-inner{max-width:1440px;margin:auto;padding:10px 40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.mode-label{font-size:11px;color:var(--muted)}.mode-label b{color:var(--ink);font-weight:600;margin-left:8px}.mode-switch{display:flex;gap:4px;background:#e7ece7;border-radius:5px;padding:3px}.mode-switch a{padding:7px 17px;border-radius:3px;font-size:12px;color:var(--muted);white-space:nowrap}.mode-switch a[aria-current="page"]{background:white;box-shadow:0 1px 4px #2032390d;color:var(--teal);font-weight:600}.mode-switch a:hover{background:#ffffffaa;color:var(--teal)}.export-actions{display:flex;gap:8px;flex-wrap:wrap}.research-status{border:1px solid var(--line);background:var(--teal-light);padding:18px 22px;display:flex;align-items:center;gap:22px;border-radius:6px;margin-bottom:18px}.research-status p{font-size:12px;margin:0;color:var(--muted)}.status-label{color:var(--teal);font-size:12px;white-space:nowrap;font-weight:600}.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.research-grid h3{margin-top:12px}.research-grid .sub{margin-top:12px}.text-link{font-size:12px;color:var(--teal);font-weight:600}.formula-grid>.formula:only-child{grid-column:1/-1}.topinner{gap:20px}.nav{gap:20px}body[data-mode="accessible"]{--teal:#4779be;--teal-light:#edf4fd}.landing{min-height:100vh;display:flex;flex-direction:column}.landing-header{border-bottom:1px solid var(--line)}.landing-header .topinner{padding-top:24px;padding-bottom:24px}.landing-meta{margin-left:auto;color:var(--muted);font-size:11px}.landing-main{flex:1;max-width:1240px;width:100%;margin:0 auto;padding:65px 40px 54px}.landing-hero{display:flex;justify-content:space-between;gap:50px;align-items:flex-end;margin-bottom:38px}.landing h1{font-size:48px;font-weight:600;line-height:1.25;letter-spacing:-.045em;margin:15px 0 0}.landing-intro{max-width:350px;font-size:13px;color:var(--muted);margin:0 0 4px}.entrances{display:grid;grid-template-columns:1fr 1fr;gap:24px}.entrance{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:7px;padding:32px;transition:box-shadow .15s,border-color .15s}.entrance:hover{box-shadow:0 12px 30px #2032390c}.entrance.accessible{--teal:#4779be;--teal-light:#edf4fd}.entrance-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.entrance-no{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.09em}.entrance h2{font-size:32px;letter-spacing:-.03em;margin:23px 0 8px;font-weight:600}.entrance-description{color:var(--muted);font-size:13px;line-height:1.8;min-height:48px;margin:0}.entrance-points{display:flex;flex-wrap:wrap;gap:8px;margin:23px 0 26px}.entrance-point{padding:5px 10px;background:var(--teal-light);border-radius:3px;color:var(--teal);font-size:11px}.entrance-note{padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);min-height:64px;margin-top:auto}.entrance-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:var(--teal);color:white;border-radius:4px;margin-top:22px;font-size:13px;font-weight:550}.entrance-link:hover{color:white;filter:brightness(.95)}.entrance-link span{font-size:19px;line-height:1}.landing-caption{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:26px;color:var(--muted);font-size:11px}.landing-caption p{margin:0}.landing-footer{border-top:1px solid var(--line);color:var(--muted);font-size:10px;padding:19px 40px;text-align:center}.landing .eyebrow{font-size:10px}.mode-page-link{font-size:11px;color:var(--muted);white-space:nowrap}
+@media(max-width:1100px){.mode-inner{padding:10px 25px}.nav{gap:14px}.topinner{gap:14px}.mode-label{font-size:10px}}
+@media(max-width:800px){html{scroll-padding-top:193px}.mode-inner{padding:10px 22px}.mode-label{display:none}.mode-switch{margin-left:auto}.nav{gap:16px;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}.landing-main{padding:40px 22px}.landing-hero{display:block;margin-bottom:28px}.landing h1{font-size:39px}.landing-intro{margin:18px 0 0;max-width:520px}.entrances{gap:18px}.entrance{padding:25px}.entrance h2{font-size:28px}.entrance-description{min-height:72px}.landing-caption{align-items:flex-start;flex-direction:column;gap:10px}.research-grid{grid-template-columns:1fr}.research-status{display:block}.research-status p{margin-top:9px}.landing-header .topinner{padding:18px 22px}.landing-meta{font-size:10px}}
+@media(max-width:600px){.entrances{grid-template-columns:1fr}.entrance-description{min-height:0}.landing h1{font-size:36px}.landing-main{padding-top:34px}.entrance{padding:25px}.mode-switch a{padding:7px 12px;font-size:11px}.mode-inner{gap:8px;padding:9px 16px}.mode-page-link{font-size:10px}.kpi strong{font-size:23px}.research-status{padding:16px}}
+@media print{.modebar{display:none}.landing{min-height:auto}.entrances{grid-template-columns:1fr 1fr}.landing-main{padding:25px 0}.entrance{break-inside:avoid}.landing-footer{margin-top:30px}.hero:before{content:attr(data-mode-title);font-size:12px;color:var(--teal)}}
+
+/* Keep both plans directly accessible in the top banner. */
+.topinner>.mode-switch{margin-left:auto;flex-shrink:0}
+.mode-switch a{min-height:38px;display:flex;align-items:center;justify-content:center;padding:8px 20px}
+.mode-inner .nav{min-width:0}
+.landing-header{position:sticky;top:0;z-index:20;background:rgba(244,245,242,.97)}
+.landing-meta{margin-left:0}
+@media(max-width:800px){html{scroll-padding-top:170px}.topinner>.btn{margin-left:0}.mode-inner{flex-wrap:wrap;gap:10px}.mode-inner .nav{order:initial;flex:1;width:auto;margin-left:auto;justify-content:flex-end}.landing-meta{display:none}}
+@media(max-width:600px){.topbar .topinner{padding:12px 16px;gap:10px}.topinner>.mode-switch{margin-left:auto}.mode-switch a{padding:8px 12px;min-height:40px}.topinner>#printBtn{margin-left:auto}.mode-inner{display:block}.mode-page-link{display:none}.mode-inner .nav{width:100%;justify-content:space-between;gap:16px}.landing-header .topinner{padding:14px 16px;gap:10px}}
+@media print{.landing-header .mode-switch{display:none}}
+
+
+/* Airy screen theme. Shared by the entrance and offline reports. */
+@media screen {
+  body { line-height:1.75; -webkit-font-smoothing:antialiased; }
+  .topbar,.landing-header { background:rgba(255,255,255,.94); backdrop-filter:blur(16px); }
+  .topinner { padding-top:16px; padding-bottom:16px; }
+  .brand { font-weight:600; letter-spacing:.02em; }
+  .brand-mark { width:30px; height:30px; border-radius:9px; background:var(--teal-light); color:var(--teal); font-weight:700; }
+  .modebar { border-top-color:#f2f5f7; }
+  .mode-inner { padding-top:9px; padding-bottom:9px; }
+  .mode-switch { padding:4px; gap:4px; background:#f3f6f8; border-radius:10px; }
+  .mode-switch a { border-radius:7px; font-size:12px; }
+  .mode-switch a[aria-current="page"] { box-shadow:0 1px 5px #29384908; }
+  .nav a { padding:5px 0; transition:color .18s; }
+  .nav a.active { box-shadow:inset 0 -2px var(--teal); }
+  .btn { background:white; border-radius:8px; padding:9px 15px; transition:background .18s,border-color .18s; }
+  .btn:hover { border-color:#c7dcd7; }
+  .btn.solid { background:var(--teal); border-color:var(--teal); }
+  .btn.solid:hover { filter:brightness(.95); }
+  .progress { height:2px; background:var(--chart-mint); }
+  .hero { padding:64px 0 24px; }
+  .hero-grid { gap:56px; grid-template-columns:1.2fr 1fr; }
+  .hero h1 { font-size:48px; font-weight:550; letter-spacing:-.045em; line-height:1.32; margin:18px 0 20px; }
+  .eyebrow,.section-index { font-size:10px; letter-spacing:.14em; }
+  .hero-copy { line-height:1.9; max-width:470px; }
+  .hero-aside { background:white; border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .hero-aside .big { font-size:39px; font-weight:500; letter-spacing:-.045em; margin:15px 0 12px; }
+  .hero-aside .big small { font-size:12px; }
+  .hero-aside p { line-height:1.85; }
+  .hero-range { gap:24px; }
+  .hero-range strong { font-size:18px; font-weight:500; }
+  .tag { border:0; background:#edf2f5; border-radius:6px; padding:5px 10px; }
+  .tag.green { background:var(--teal-light); }
+  .kpis { gap:16px; margin-top:28px; background:transparent; border:0; }
+  .kpi { background:white; border:1px solid var(--line); border-radius:12px; padding:22px; }
+  .kpi+.kpi { border-left:1px solid var(--line); }
+  .kpi strong { font-size:29px; font-weight:500; margin-top:10px; }
+  .kpi p { line-height:1.8; }
+  .kpi-label { font-size:11px; }
+  .kpi:nth-child(1) strong { color:var(--navy); }
+  .kpi:nth-child(2) strong { color:var(--teal); }
+  .kpi:nth-child(3) strong { color:#8065b3; }
+  .kpi:nth-child(4) strong { color:var(--amber); }
+  .dot { background:var(--chart-blue); }
+  .section { padding-top:64px; }
+  .section-head { margin-bottom:26px; gap:32px; }
+  .section h2 { font-size:25px; font-weight:550; line-height:1.5; }
+  .section-desc { line-height:1.85; }
+  .grid,.split-60,.research-grid { gap:24px; }
+  .panel { border-radius:14px; padding:27px 26px 20px; }
+  .panel h3 { font-size:15px; font-weight:550; }
+  .chart-no { font-size:9px; opacity:1; color:#91a0af; }
+  .sub { line-height:1.85; margin-top:7px; margin-bottom:22px; }
+  .caption { border-color:#f0f4f6; padding-top:13px; margin-top:14px; line-height:1.85; }
+  .legend { gap:20px; margin-bottom:15px; }
+  .swatch { width:9px; height:9px; border-radius:3px; }
+  .lanes { background:white; border:1px solid var(--line); border-radius:12px; padding:25px; }
+  .flow-step b,.lane-title { font-weight:550; }
+  .note { line-height:1.9; padding-top:14px; }
+  .insight-strip { background:#edf7f4; border:0; border-radius:12px; padding:20px 24px; gap:24px; margin-top:24px; }
+  .insight-strip strong { color:var(--teal); font-size:15px; font-weight:550; }
+  .insight-strip p { color:#658078; }
+  .control-panel { background:white; padding:30px; border-radius:14px; margin-bottom:24px; }
+  .control label { font-size:12px; }
+  .control output { padding:2px 8px; background:var(--teal-light); border-radius:5px; font-weight:550; }
+  .control input[type=number],.control input[type=text],.control select { width:100%; min-height:44px; padding:10px 13px; border:1px solid var(--line); border-radius:8px; background:#fafcfd; color:var(--ink); font:inherit; transition:border-color .18s,background .18s; }
+  .control input::placeholder { color:#95a2af; font-size:12px; }
+  .control input:focus-visible,.control select:focus-visible { outline:2px solid var(--teal); outline-offset:3px; background:white; }
+  .control small { margin-top:6px; }
+  .input-wrap>small { margin-top:0; }
+  .live-stats,.lab-extra { border-top-color:var(--line); padding-top:24px; margin-top:28px; }
+  .stat-value { font-size:28px; font-weight:500; }
+  .status-note { padding:13px 16px; border-radius:8px; line-height:1.8; }
+  .controls-bottom { margin-top:22px; }
+  .heatmap { gap:5px; }
+  .heat-cell,.heat-cell.feasible:after { border-radius:5px; }
+  .heat-cell.feasible:after { border-width:1px; }
+  .roadmap { background:transparent; border:0; gap:16px; }
+  .roadmap>div { background:white; border:1px solid var(--line); border-radius:12px; padding:24px; }
+  .roadmap>div+div { border-left:1px solid var(--line); }
+  .roadmap .step { font-size:10px; }
+  .roadmap>div:nth-child(2) .step { color:var(--navy); }
+  .roadmap>div:nth-child(3) .step { color:#8065b3; }
+  .roadmap>div:nth-child(4) .step { color:var(--amber); }
+  .roadmap p,.definition,.audit-item p { line-height:1.9; }
+  .definitions { gap:30px; margin-bottom:28px; }
+  details { padding:20px 0; }
+  summary span { margin-left:10px; }
+  .formula,.original { border-radius:10px; }
+  .sources-row { padding:25px 0; }
+  .footer { background:#eff4f7; color:var(--muted); margin-top:48px; padding:27px 0; border-top:1px solid var(--line); }
+  .footer strong { color:var(--ink); font-weight:500; }
+  .back-top { border-radius:12px; width:40px; height:40px; box-shadow:0 3px 12px #29384905; }
+  .tooltip { background:#293849; border-radius:8px; box-shadow:0 4px 20px #29384915; }
+  .landing-header .topinner { padding-top:20px; padding-bottom:20px; }
+  .landing-main { padding-top:70px; padding-bottom:60px; }
+  .landing-hero { margin-bottom:44px; }
+  .landing h1 { font-size:46px; font-weight:500; letter-spacing:-.04em; line-height:1.35; }
+  .landing-intro { line-height:1.95; }
+  .entrances { gap:28px; }
+  .entrance { border:1px solid var(--line); border-radius:16px; padding:34px; transition:transform .18s,border-color .18s,box-shadow .18s; }
+  .entrance:hover { transform:translateY(-3px); border-color:#c8e3db; box-shadow:0 12px 32px #29384906; }
+  .entrance.accessible:hover { border-color:#cedef4; }
+  .entrance h2 { font-size:30px; font-weight:550; margin-top:26px; }
+  .entrance-no { font-size:10px; letter-spacing:.1em; }
+  .entrance-description { line-height:1.95; }
+  .entrance-point { background:#f4f7f9; color:var(--muted); border-radius:6px; }
+  .entrance-link { padding:13px 16px; border-radius:9px; background:var(--teal-light); color:var(--teal); margin-top:24px; }
+  .entrance-link:hover { background:var(--teal); color:white; filter:none; }
+  .entrance-link span { font-size:20px; }
+  .entrance-note { border-color:#f0f4f6; }
+  .landing-caption { margin-top:28px; }
+  .landing-footer { border-color:var(--line); font-size:11px; }
+}
+@media screen and (min-width:1500px) {
+  .hero h1 { font-size:53px; }
+  .hero-aside .big { font-size:44px; }
+}
+@media screen and (max-width:1100px) {
+  .hero-grid { gap:30px; }
+  .hero h1 { font-size:40px; }
+  .hero-aside { padding:24px; }
+  .hero-aside .big { font-size:33px; }
+  .hero-range { flex-wrap:wrap; gap:16px; }
+  .kpis { gap:12px; }
+  .kpi { padding:20px 17px; }
+  .kpi strong { font-size:25px; }
+  .panel { padding:24px 20px 18px; }
+}
+@media screen and (max-width:800px) {
+  .hero { padding-top:38px; }
+  .hero-grid { grid-template-columns:1fr; gap:28px; }
+  .hero h1 { font-size:40px; }
+  .hero-aside { display:block; padding:24px; }
+  .hero-aside .big { font-size:36px; }
+  .hero-aside .big small { display:inline; }
+  .hero-range { flex-direction:row; gap:24px; }
+  .section { padding-top:44px; }
+  .section-head { margin-bottom:22px; }
+  .section h2 { font-size:23px; }
+  .grid,.split-60,.research-grid { gap:18px; }
+  .kpis { gap:12px; }
+  .control-panel { padding:24px; }
+  .lanes { padding:22px; }
+  .insight-strip { padding:20px; }
+  .roadmap { gap:12px; }
+  .roadmap>div { padding:21px; }
+  .landing-main { padding:42px 22px; }
+  .landing h1 { font-size:38px; }
+  .entrances { gap:18px; }
+  .entrance { padding:26px; }
+}
+@media screen and (max-width:600px) {
+  .topbar .topinner { gap:9px; }
+  .topinner>.mode-switch a { padding:8px 10px; font-size:11px; }
+  .topinner>#printBtn { width:34px; min-height:36px; padding:0; margin-left:0; font-size:0; }
+  .topinner>#printBtn:after { content:'↗'; font-size:18px; }
+  .landing-header .topinner { padding:14px 16px; }
+  .landing-main { padding:34px 16px; }
+  .landing h1 { font-size:34px; }
+  .landing-hero { margin-bottom:28px; }
+  .entrance h2 { font-size:27px; }
+  .hero h1 { font-size:35px; }
+  .hero-aside .big { font-size:32px; }
+  .hero-range { gap:20px; }
+  .hero-range strong { font-size:16px; }
+  .kpi { padding:18px 14px; }
+  .kpi strong { font-size:24px; }
+  .kpi p { font-size:10px; }
+  .panel { padding:22px 16px 17px; }
+  .panel-title { align-items:flex-start; }
+  .panel h3 { font-size:14px; }
+  .chart-no { flex-shrink:0; padding-top:3px; }
+  .control-panel { padding:21px 18px; }
+  .controls-bottom { align-items:flex-start; }
+  .stat-value { font-size:25px; }
+  .roadmap { grid-template-columns:1fr; }
+  .roadmap>div+div { border:1px solid var(--line); }
+  .definitions { gap:20px; }
+  .footer { margin-top:32px; }
+}
+
+/* Standalone production cost module. */
+.cost-entrance { margin-top:28px; display:grid; grid-template-columns:1.35fr 1fr; gap:48px; align-items:center; }
+.cost-entrance .entrance-description { min-height:0; }
+.cost-entrance .entrance-points { margin-bottom:0; }
+.cost-entrance-aside { border-left:1px solid var(--line); padding-left:36px; }
+.cost-entrance-aside>strong { display:block; font-size:34px; line-height:1.4; font-weight:560; color:var(--teal); margin:12px 0 8px; }
+.cost-entrance-aside strong small { font-size:13px; font-weight:400; color:var(--muted); }
+.cost-entrance-aside p { font-size:12px; color:var(--muted); margin:0; }
+.cost-entrance-aside .entrance-link { margin-top:20px; }
+.cost-detail { margin-top:24px; }
+.cost-unit { margin:12px 0 16px; color:var(--muted); font-size:13px; }
+.cost-unit strong { font-size:30px; font-weight:550; color:var(--teal); margin-right:6px; font-variant-numeric:tabular-nums; }
+.cost-table tbody th { background:transparent; color:var(--ink); font-size:12px; font-weight:500; }
+.cost-table .cost-total>* { background:var(--teal-light); font-weight:600; color:var(--teal); }
+.cost-resource-table { white-space:normal; min-width:710px; }
+.cost-resource-table td,.cost-resource-table th { text-align:left; vertical-align:top; }
+.cost-resource-table td:last-child { min-width:280px; }
+.cost-resource-table td:nth-child(2) { min-width:65px; }
+.cost-resource-table td:nth-child(3) { min-width:190px; }
+.cost-callout { padding-top:22px; margin-top:22px; border-top:1px solid var(--line); font-size:12px; }
+.cost-callout b { font-weight:550; }
+.cost-callout p { color:var(--muted); margin-bottom:0; }
+.cost-assumptions { margin-top:24px; padding-bottom:0; }
+.cost-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:22px 0 8px; }
+[data-mode="costs"] input[aria-invalid="true"] { border-color:var(--red); }
+[data-mode="costs"] .hero-aside .hero-range strong { white-space:nowrap; }
+@media(max-width:800px) {
+  .cost-entrance { grid-template-columns:1fr; gap:24px; }
+  .cost-entrance-aside { border-left:0; border-top:1px solid var(--line); padding:24px 0 0; }
+  .cost-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .cost-controls { grid-template-columns:1fr; gap:20px; }
+  .cost-entrance { margin-top:18px; }
+  [data-mode="costs"] .hero-aside .hero-range strong { font-size:14px; }
+}
+@media print {
+  .cost-entrance { break-inside:avoid; }
+  [data-mode="costs"] .cost-controls { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* Wanyu revenue research: scoped additions. */
+body[data-mode="accessible"] .wanyu-row{margin-top:24px}
+body[data-mode="accessible"] .model-input{width:86px;min-height:38px;padding:7px 8px;text-align:right;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper);font:inherit}
+body[data-mode="accessible"] .wanyu-wrap{min-width:850px;white-space:normal}
+body[data-mode="accessible"] .wanyu-wrap td{white-space:normal;text-align:left;min-width:175px;vertical-align:top;line-height:1.8}
+body[data-mode="accessible"] .wanyu-wrap th{text-align:left}
+body[data-mode="accessible"] .formula p,body[data-mode="accessible"] .panel>p{font-size:12px;line-height:1.9;color:var(--muted)}
+body[data-mode="accessible"] .formula code{font-family:inherit}
+body[data-mode="accessible"] .source-item{border-bottom:1px solid var(--line);padding-bottom:12px}
+body[data-mode="accessible"] .source-item a{color:var(--teal);font-weight:550}
+body[data-mode="accessible"] .source-item small{display:block;margin-top:5px}
+body[data-mode="accessible"] .nav{gap:18px}
+body[data-mode="accessible"] .mode-label{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){body[data-mode="accessible"] .lab-top{grid-template-columns:1fr}body[data-mode="accessible"] .mode-inner .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}body[data-mode="accessible"] .mode-inner .nav a{flex-shrink:0}body[data-mode="accessible"] .scenario-cards{grid-template-columns:1fr}body[data-mode="accessible"] .scenario-card+.scenario-card{border-left:0;border-top:1px solid var(--line)}}
+@media print{body[data-mode="accessible"] .model-input{border:0;width:70px;padding:0}body[data-mode="accessible"] .scenario-cards{display:block}body[data-mode="accessible"] .scenario-card{display:inline-block;width:32%;vertical-align:top}body[data-mode="accessible"] .table-scroll{overflow:visible}body[data-mode="accessible"] .wanyu-wrap{min-width:0}body[data-mode="accessible"] .wanyu-wrap td{min-width:0}body[data-mode="accessible"] .panel:has(table){break-inside:auto}body[data-mode="accessible"] thead{display:table-header-group}body[data-mode="accessible"] tr{break-inside:avoid}body[data-mode="accessible"] .lab-top,body[data-mode="accessible"] .controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{
+ body[data-mode="accessible"] .section{padding-top:24px}
+ body[data-mode="accessible"] #forecast{break-before:page}
+ body[data-mode="accessible"] #forecast .panel,body[data-mode="accessible"] #membership .panel{break-inside:avoid}
+ body[data-mode="accessible"] #sources{break-before:auto}
+ body[data-mode="accessible"] #sourceList{break-inside:auto}
+ body[data-mode="accessible"] .source-item{break-inside:avoid}
+ body[data-mode="accessible"] #sourceList h3{break-after:avoid}
+ body[data-mode="accessible"] .footer{display:none}
+ body[data-mode="accessible"] .panel{padding:14px}
+ body[data-mode="accessible"] .data-table td,body[data-mode="accessible"] .data-table th{padding:8px 10px}
+ body[data-mode="accessible"] .source-item{font-size:10px;padding-bottom:8px;margin:8px 0}
+}
+@media print{body[data-mode="accessible"] #forecast{break-before:auto}body[data-mode="accessible"] .formula-grid{break-inside:avoid}}
+@media print{body[data-mode="accessible"] .model-input{min-height:0;height:18px;font-size:10px;line-height:1.2}body[data-mode="accessible"] .scenario-card{padding:12px}body[data-mode="accessible"] .formula{padding:12px}}
+@media print{body[data-mode="accessible"] #model>.formula-grid{display:none}}
+body[data-mode="scale"] .scale-hero {padding:42px 0 16px}
+body[data-mode="scale"] .hero h1 {font-size:38px;max-width:850px;letter-spacing:-.035em}
+body[data-mode="scale"] .hero-copy {max-width:850px}
+body[data-mode="scale"] .scale-controls {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:12px 0 24px}
+body[data-mode="scale"] .scale-advanced {border-top:1px solid var(--line);padding:18px 0;margin:8px 0 16px}
+body[data-mode="scale"] .scale-advanced summary {cursor:pointer;font-weight:600}
+body[data-mode="scale"] .scale-selector {width:240px;max-width:100%}
+body[data-mode="scale"] .scale-highlight {border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:20px 0}
+body[data-mode="scale"] .scale-main-number {font-size:40px;font-weight:600;color:var(--teal);letter-spacing:-.03em}
+body[data-mode="scale"] .scale-main-number small {font-size:14px;font-weight:400;color:var(--muted)}
+body[data-mode="scale"] .scale-table {min-width:1180px;width:100%}
+body[data-mode="scale"] .scale-table td {white-space:nowrap}
+body[data-mode="scale"] .scale-table th:first-child {width:135px;min-width:135px;position:sticky;left:0;background:var(--paper);z-index:1}
+body[data-mode="scale"] .scale-table thead th:first-child {background:var(--teal-light)}
+body[data-mode="scale"] .scale-active td,body[data-mode="scale"] .scale-active th:first-child {background:var(--teal-light)}
+body[data-mode="scale"] .scale-row {border:0;background:transparent;color:var(--teal);font:inherit;font-weight:600;padding:6px;text-decoration:underline;text-underline-offset:4px}
+body[data-mode="scale"] .scale-two-columns {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+body[data-mode="scale"] .scale-two-columns .panel {min-width:0}
+body[data-mode="scale"] .scale-two-columns p {line-height:1.9;font-size:13px}
+body[data-mode="scale"] .scale-two-columns td {white-space:nowrap}
+body[data-mode="scale"] .scale-error {color:var(--red);font-weight:600}
+body[data-mode="scale"] [aria-invalid="true"] {border-color:var(--red)}
+body[data-mode="scale"] [hidden] {display:none!important}
+body[data-mode="scale"] .panel {box-shadow:none}
+@media(max-width:1000px){body[data-mode="scale"] .scale-controls{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-mode="scale"] .mode-inner{flex-wrap:wrap}body[data-mode="scale"] .mode-switch a{padding:7px 10px}body[data-mode="scale"] .topinner{flex-wrap:wrap}}
+@media(max-width:640px){body[data-mode="scale"] .hero h1{font-size:29px}body[data-mode="scale"] .scale-controls{grid-template-columns:1fr}body[data-mode="scale"] .scale-two-columns{grid-template-columns:1fr}body[data-mode="scale"] .section-head{display:block}body[data-mode="scale"] .scale-selector{margin-top:16px}body[data-mode="scale"] .scale-main-number{font-size:33px}body[data-mode="scale"] .mode-switch{width:100%;overflow-x:auto}body[data-mode="scale"] .mode-inner .nav{overflow-x:auto;width:100%}}
+@media print{body[data-mode="scale"] .scale-controls{grid-template-columns:repeat(4,minmax(0,1fr));font-size:10px}body[data-mode="scale"] .export-actions{display:none}body[data-mode="scale"] .scale-table{min-width:0;font-size:9px}body[data-mode="scale"] .scale-table td,body[data-mode="scale"] .scale-table th{min-width:0;padding:6px 3px}body[data-mode="scale"] .table-scroll{overflow:visible}body[data-mode="scale"] #tiers{break-before:page}body[data-mode="scale"] .scale-two-columns{display:block}body[data-mode="scale"] .section{break-inside:auto}body[data-mode="scale"] tr{break-inside:avoid}}
+</style>
+</head>
+<body data-mode="scale">
+<noscript><div class="noscript">请启用 JavaScript 查看图表与交互测算。资料可直接阅读，本报告无需联网。</div></noscript>
+<header class="topbar"><div class="topinner"><a class="brand" href="AI电商商业报告.html" aria-label="返回项目入口"><span class="brand-mark">AI</span> 电商商业研究</a><nav class="mode-switch" aria-label="切换研究板块"><a href="当前模式.html">星迹模式</a><a href="无障碍模式.html">万域 AI 电商模式</a><a href="成本模块.html">成本模块</a><a href="规模成本.html" aria-current="page">规模成本</a></nav><button class="btn" id="printBtn" aria-label="打印 / 保存 PDF" title="打印 / 保存 PDF">打印 / 保存 PDF ↗</button></div><div class="modebar"><div class="mode-inner"><a class="mode-page-link" href="AI电商商业报告.html">← 项目入口</a><div class="mode-label">正在查看<b>第四板块 / 十档产量与产能规划</b></div><nav class="nav" aria-label="本板块章节"><a href="#conditions">生产条件</a><a href="#overview">单位成本</a><a href="#tiers">十档总表</a><a href="#details">分项与资金</a><a href="#sources">依据与边界</a></nav></div></div><div class="progress" id="readProgress"></div></header>
+<main class="shell" id="top"><section class="hero scale-hero">
+  <div class="eyebrow">04 / CAPACITY & UNIT COST</div>
+  <h1>不同产量，需要多少设备，<br>每条视频<span>成本多少</span>。</h1>
+  <p class="hero-copy">用当前90台服务器的生产样本，推算1,000至1,000,000条的十档成本。默认按每天生成总量测算，保留20%废片率；服务器与机柜随规模增减，现有存储和带宽保持固定。</p>
+  <div class="hero-tags"><span class="tag green">当前生产数据</span><span class="tag">十档规模测算</span><span class="tag">含假设资金成本</span></div>
+</section>
+
+<section class="section" id="conditions">
+  <div class="section-head"><div><div class="section-index">01 / PRODUCTION CONDITIONS</div><h2>先确定生产条件</h2></div><p class="section-desc">所有参数仅作用于本页。90台是当前规模，默认不设最低保有量。</p></div>
+  <div class="panel">
+    <div class="controls scale-controls">
+      <div class="control"><label for="scalePeriod">档位时间单位</label><select id="scalePeriod" data-scale-key="period"><option value="day">每天（沿用附件）</option><option value="month">每月</option></select></div>
+      <div class="control"><label for="scaleBasisInput">档位数量口径</label><select id="scaleBasisInput" data-scale-key="basis"><option value="generated">生成总量（含废片）</option><option value="usable">可用视频量</option></select></div>
+      <div class="control"><label for="scaleDays">每月生产天数 / 天</label><input id="scaleDays" data-scale-key="days" type="number" min="1" max="366" step="1"><small>30天为规划假设，原样本未给具体日期</small></div>
+      <div class="control"><label for="scaleWaste">AI废片率 / %</label><input id="scaleWaste" data-base-key="wastePct" type="number" min="0" max="99.99" step="any"><small>成本已包含废片消耗，不重复加费</small></div>
+      <div class="control"><label for="scaleEfficiency">相对当前单机效率 / %</label><input id="scaleEfficiency" data-scale-key="efficiencyPct" type="number" min="0.01" max="1000" step="any"><small>100% = 当前月产量÷90；不是硬件利用率</small></div>
+      <div class="control"><label for="scaleReserve">服务器预留余量 / %</label><input id="scaleReserve" data-scale-key="reservePct" type="number" min="0" max="1000" step="any"><small>按需求台数增加余量后向上取整</small></div>
+      <div class="control"><label for="scaleRackMode">机柜及电费计费</label><select id="scaleRackMode" data-scale-key="rackMode"><option value="proportional">同比折算（200元/台月基准）</option><option value="whole">整柜向上取整（4500元/柜月）</option></select></div>
+      <div class="control"><label for="scaleFleet">服务器配置策略</label><select id="scaleFleet" data-scale-key="retainFleet"><option value="0">按需增减，允许低于90台</option><option value="1">保留现有90台，不足再增购</option></select></div>
+      <div class="control"><label for="scaleStorageMode">存储条件</label><select id="scaleStorageMode" data-scale-key="storageMode"><option value="fixed">保留现有2PB（默认）</option><option value="proportional">与生成量同比（另行情景）</option></select></div>
+      <div class="control"><label for="scaleBandMode">带宽条件</label><select id="scaleBandMode" data-scale-key="bandwidthMode"><option value="fixed">保留固定5G（默认）</option><option value="proportional">与生成量同比（另行情景）</option></select></div>
+      <div class="control"><label for="scaleInterest">资金年化成本率 / %</label><input id="scaleInterest" data-scale-key="interestPct" type="number" min="0" max="100" step="any"><small>借用附件5%假设，可设0；非融资报价</small></div>
+      <div class="control"><label for="scalePrepay">Token提前支付月数</label><input id="scalePrepay" data-scale-key="prepayMonths" type="number" min="0" max="120" step="any"><small>仅Token垫付；不含其他费用预付与应收账期</small></div>
+    </div>
+    <details class="scale-advanced"><summary>调整采购、损耗与待补费用</summary>
+      <div class="controls scale-controls">
+        <div class="control"><label for="scaleBaseVideos">样本月生成量 / 条</label><input id="scaleBaseVideos" data-base-key="videos" type="number" min="1" step="1"></div>
+        <div class="control"><label for="scaleToken">样本月Token支出 / 元</label><input id="scaleToken" data-base-key="token" type="number" min="0" step="any"></div>
+        <div class="control"><label for="scalePrice">生产服务器单价 / 元</label><input id="scalePrice" data-base-key="aiPrice" type="number" min="0" step="any"></div>
+        <div class="control"><label for="scaleLife">生产服务器损耗期 / 月</label><input id="scaleLife" data-base-key="aiMonths" type="number" min="1" step="1"></div>
+        <div class="control"><label for="scaleResidual">生产服务器期末残值 / %</label><input id="scaleResidual" data-base-key="aiResidualPct" type="number" min="0" max="100" step="any"></div>
+        <div class="control"><label for="scaleDiskLife">硬盘损耗期 / 月</label><input id="scaleDiskLife" data-base-key="diskMonths" type="number" min="1" step="1"></div>
+        <div class="control"><label for="scaleDiskResidual">硬盘期末残值 / %</label><input id="scaleDiskResidual" data-base-key="diskResidualPct" type="number" min="0" max="100" step="any"></div>
+        <div class="control"><label for="scaleCapitalPct">设备计息本金比例 / %</label><input id="scaleCapitalPct" data-scale-key="capitalPct" type="number" min="0" max="100" step="any"><small>按采购估值满额或部分计息，不假定逐月还本</small></div>
+        <div class="control"><label for="scaleApp">应用服务器采购额 / 元</label><input id="scaleApp" data-base-key="applicationCapex" type="number" min="0" step="any" placeholder="待补"><small>固定配置；36个月、零残值；不含生产服务器</small></div>
+        <div class="control"><label for="scaleHead">存储机头采购额 / 元</label><input id="scaleHead" data-base-key="storageHeadCapex" type="number" min="0" step="any" placeholder="待补"><small>固定配置；60个月、零残值；不含硬盘</small></div>
+        <div class="control"><label for="scaleExtraFixed">其他生产月费 / 元</label><input id="scaleExtraFixed" data-scale-key="extraFixed" type="number" min="0" step="any" placeholder="待补"><small>人工、维修等；0代表已确认无此项，空白为未知</small></div>
+        <div class="control"><label for="scaleExtraUnit">其他按生成量费用 / 元每条</label><input id="scaleExtraUnit" data-scale-key="extraUnit" type="number" min="0" step="any" placeholder="待补"><small>仅补未被Token等覆盖的生产费用，避免重复</small></div>
+        <div class="control"><label for="scaleMargin">目标成本利润率 / %</label><input id="scaleMargin" data-scale-key="marginPct" type="number" min="0" max="99.99" step="any"><small>默认30%仅用于成本覆盖价试算，不是业务现状</small></div>
+      </div>
+    </details>
+    <div class="export-actions"><button class="btn" id="scaleReset">恢复当前基准</button><button class="btn" id="scaleCsv">导出当前十档 CSV</button><button class="btn" id="scaleJson">导出完整试算 JSON</button><a class="btn" href="outputs/01a1f46f-36e5-72a3-b23d-b05461ee27af/AI视频生产_十档规模成本测算.xlsx" download>下载基准公式 Excel</a></div>
+    <p class="caption">Excel为默认条件的独立公式工作簿，可在其中调整参数；网页调整不会改写该文件。当前试算请导出CSV或JSON。</p>
+    <p id="scaleError" class="scale-error" role="alert" hidden></p>
+  </div>
+</section>
+
+<div id="scaleResults">
+  <section class="section" id="overview">
+    <div class="section-head"><div><div class="section-index">02 / UNIT ECONOMICS</div><h2>产能与成本一起看</h2></div><div class="control scale-selector"><label for="scaleSelected">查看明细的产量档位 / 条</label><select id="scaleSelected"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option><option value="15000">15,000</option><option value="20000">20,000</option><option value="50000">50,000</option><option value="100000">100,000</option><option value="200000">200,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option></select></div></div>
+    <p class="mini-label" id="scaleBasis"></p><p id="scaleSummary"></p>
+    <div class="scale-highlight"><span class="mini-label">已知成本 + 假设资金成本</span><div id="scaleUnit" class="scale-main-number"></div><p id="scaleStatus" class="caption"></p></div>
+    <div class="kpis"><div class="kpi"><span class="kpi-label">月度已知成本 / 含资金成本</span><strong id="scaleTotal"></strong><p>经常性费用 + 折旧 + 资金成本</p></div><div class="kpi"><span class="kpi-label">月度现金运营 / 不含资金成本</span><strong id="scaleCash"></strong><p>Token、机柜电费、带宽及已填费用</p></div><div class="kpi"><span class="kpi-label">全部设备采购估值</span><strong id="scaleCapital"></strong><p>配置投入存量，不重复加入月成本</p></div><div class="kpi"><span class="kpi-label">较当前设备新增采购</span><strong id="scaleIncrement"></strong><p>仅新增服务器与硬盘，无自动处置回款</p></div></div>
+    <p id="scaleCapacity" class="note"></p><p id="scaleInfrastructure" class="note"></p>
+    <article class="panel"><div class="panel-title"><h3>每条可用视频成本随产量变化</h3></div><div id="scaleChart" class="chart"></div><div id="scaleLegend" class="legend"></div><p id="scaleChartBasis" class="caption"></p></article>
+    <div class="cost-callout"><b>固定费用逐步摊薄，按量费用形成成本下限</b><p id="scalePlateau"></p></div>
+  </section>
+
+  <section class="section" id="tiers">
+    <div class="section-head"><div><div class="section-index">03 / TEN PRODUCTION LEVELS</div><h2>十档规模成本总表</h2></div><p class="section-desc">点击档位查看逐项明细。金额按原始精度计算，表内万元展示。</p></div>
+    <div class="table-scroll scale-table-wrap"><table class="data-table scale-table"><thead><tr><th id="scaleTierHeading" scope="col">产量档位</th><th scope="col">服务器<br>台</th><th scope="col">机柜当量<br>/ 整柜</th><th scope="col">现金运营<br>万元/月</th><th scope="col">折旧损耗<br>万元/月</th><th scope="col">资金成本<br>万元/月</th><th scope="col">已知成本<br>万元/月</th><th scope="col">元/生成<br>含资金</th><th scope="col">元/可用<br>含资金</th><th scope="col">设备投入<br>万元</th><th scope="col">新增采购<br>万元</th></tr></thead><tbody id="scaleTierBody"></tbody></table></div>
+    <p class="caption">机柜当量按当前90台/4柜换算，相当于22.5台/柜，仅为费用分配比例。整柜数量不是经U位、功率、散热验算的部署方案。</p>
+  </section>
+
+  <section class="section" id="details">
+    <div class="section-head"><div><div class="section-index">04 / COST ALLOCATION</div><h2>当前选中档位的逐项成本</h2></div><p class="section-desc">全部生成费用由可用视频承担，废片只影响分母。未知费用保留“待补”。</p></div>
+    <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">成本项</th><th scope="col">变化方式</th><th scope="col">元/月</th><th scope="col">元/年（年化）</th><th scope="col">元/可用视频</th></tr></thead><tbody id="scaleDetails"></tbody></table></div>
+    <div class="scale-two-columns"><article class="panel"><h3>设备投入与资金占用 / 元</h3><table class="data-table"><thead><tr><th scope="col">项目</th><th scope="col">金额</th></tr></thead><tbody id="scaleFunding"></tbody></table></article><article class="panel"><h3>成本覆盖与现金安排</h3><p id="scaleDecision"></p><p class="note">设备本金只列为投入。月成本计入折旧损耗和假设资金成本，避免把采购款和折旧重复相加。自有资金机会成本不代表实际利息付款。</p><p class="note">“从零配置资金需求”仅含所列设备与Token垫付，未含押金、安装迁移、其他预付费用及客户回款账期。利息按满额计息本金估算，未模拟还本计划。</p></article></div>
+  </section>
+</div>
+
+<section class="section" id="sources">
+  <div class="section-head"><div><div class="section-index">05 / BASIS & LIMITS</div><h2>哪些数据已知，哪些条件要验证</h2></div></div>
+  <div class="scale-two-columns"><article class="panel"><h3>本次采用的当前数据</h3><p>最近一个月生成458,674条，Token支出77,846元，90台生产服务器。单台采购估值15,000元；服务器使用36个月、期末残值50%。4个机柜每柜每月4,500元，已含电费。</p><p>固定5G带宽合计5,000元/月。原始硬盘2PB（2,000TB），SSD占20%、单价1,500元/TB；机械盘占80%、单价250元/TB。硬盘估值合计100万元，60个月、零残值。上述采购价为项目估值。</p><p class="caption">来源：数据/成本模块/成本测算输入.json，2026-11-19版本。生产样本具体起止日期未提供。改变样本月产量会同时改变单机效率与Token单位成本。</p></article><article class="panel"><h3>附件借鉴与口径差异</h3><p>附件“分档完整成本表”B6:I6采用日产量；本页补齐2万和20万两个档位。资金假设参考“参数与口径”B25:B27：年率5%、提前垫付1个月、设备计息本金100%。</p><p>附件旧32台服务器、40%损耗、每日998元、旧设备单价、素材提纯、数据库/ECS费用不进入当前基准。云固定费、DataWorks、其他云按量费与OSS继续按当前项目范围排除。</p><p class="caption">附件用于结构参考，未将其旧费用与当前Token重复叠加。未获得真实资金利率时，5%仅作可调估算。</p></article></div>
+  <div class="cost-callout"><b>扩容成本成立的生产条件</b><p>单机工作负载、视频长度/分辨率、模型调用策略和运行时长需与样本相近。此处没有GPU型号、并发、失败重试或压测数据，无法证明90台满载产能。可通过“相对效率”和“预留余量”评估效率下降的影响。</p><p>默认扩大服务器只增加生产服务器与对应机柜电费，保留2PB和5G。大档位的存储保留期、单片大小、I/O与带宽可能成为瓶颈；现有资料无法给出可承载上限。同比分配存储/带宽只是另行情景，不能替代供应商报价和容量测试。</p><p>缩容按设备可转用或退出成本归集、机柜合同可同比调整测算。已买但闲置的服务器不会自动停止折旧，也不产生自动退款；用“保留现有90台”可比较保留设备的成本。人工、维修和未列服务需补数，当前结果均为已知项目小计。</p></div>
+</section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><strong>AI 电商 · 规模成本</strong><span>第四板块 · 十档产量与产能规划 · 独立资料与模型</span><span>2026.11.19 / CNY</span></div></footer><button class="back-top" id="backTop" aria-label="回到顶部">↑</button><div class="tooltip" id="tooltip" role="tooltip"></div>
+<script id="report-data" type="application/json">{"mode":"scale","name":"规模成本","status":"十档产量与产能规划","costs":{"reviewed_at":"2026-11-19","period":"最近一个月，具体起止日期未提供","currency":"CNY","inputs":{"months":1,"videos":458674,"token":77846,"aiCount":90,"aiPrice":15000,"aiMonths":36,"storagePB":2,"TBPerPB":1000,"rawFactor":1,"ssdShare":0.2,"ssdPrice":1500,"hddPrice":250,"diskMonths":60,"rackCount":4,"rackMonthlyPrice":4500,"bandwidthG":5,"bandwidthMonthly":5000,"applicationCapex":null,"storageHeadCapex":null,"applicationMonths":36,"storageHeadMonths":60,"aiResidualPct":50,"diskResidualPct":0,"wastePct":20},"budget2027":{"bailian":916600},"sources":{"production":"用户最新提供：最近一个月458674条视频、Token费用77846元；替换此前三个月样本","oss":"用户最新要求：本次测算移除OSS费用；不再使用此前三个月9万元暂估","hardware":"生产服务器90台×15000元；硬盘SSD1500元/TB、机械盘250元/TB为内部粗估，非已核验采购价","rent":"用户提供：4柜×4500元/月已含电费；最新口径为固定5G机房带宽合计5000元/月，替换此前带宽参数","missing":"用户确认应用服务器、存储机头数量或采购总额暂无，列为待补","budget":"用户转述2027预算，未读取附件独立核对；预算不替代历史实际费用","depreciation":"用户确认采用：使用3年、期末残值50%；作为管理损耗测算假设，不代表已核实二手估价。服务器购入成本扣除期末残值后按36个月计算损耗","waste":"用户补充：约20%的生成视频成果无法使用；现有费用已包含相关废片消耗，废片率主要影响每条可用视频的生产成本；默认458674条为含废片的生成总量","scope":"用户确认：云固定费用（不含DataWorks）、DataWorks及其他云按量费用不属于AI视频生产成本，移出模型；AI Token与机房固定5G带宽继续按现有口径计入"},"assumptions":["废片率默认20%，可调整且须小于100%；458674条暂按含废片的生成总量，可用量=生成量×(1−废片率)。月度总费用已含废片消耗，不重复追加20%；费用全部由可用视频承担。按条数比例估算废片分摊，未取得逐条实际耗用明细","生产成本不归集云固定费用、DataWorks及其他云按量费用；待补项仅保留应用服务器与存储机头采购额","本次模型不计OSS费用；带宽统一按5G、5000元/月，归固定月费","所有列示资源暂100%归集视频生产，尚无业务分配比例","2PB指原始硬盘容量，1PB=1000TB，不含机头、冗余备盘及副本放大","生产服务器按用户确认的36个月测算期、期末残值50%核算；残值为管理测算假设，未经二手估价核实；仅分摊扣除残值后的价值损耗","硬盘独立按60个月、期末残值0%暂估；不沿用生产服务器残值假设，可单独调整；应用服务器与机头残值暂按0%","使用估计原值与完整寿命重建管理成本，不代表实际账面剩余折旧","年化按月均费用乘12；不是2027完整付款预算","未计入人工、维修及未列服务；平均归集成本不等于新增视频的边际成本","当前模式历史0.25元假设与本期成本数据未对齐，不自动替换或叠加"],"cloudResources":[{"category":"按量费用","account":"星迹","resource":"百炼 / AI Token","detail":"最近一个月Token支出77846元，已包含废片调用；按可用视频量分摊。"},{"category":"固定月费","account":"视频生产","resource":"4个机柜及电费","detail":"4柜×4500元/月，合计18000元/月，已含电费。"},{"category":"固定月费","account":"视频生产","resource":"固定5G机房带宽","detail":"全部带宽合计5000元/月；费用已包含废片相关资源消耗。"},{"category":"折旧损耗","account":"视频生产","resource":"90台生产服务器","detail":"采购估值135万元，按36个月、期末残值50%测算价值损耗。"},{"category":"折旧损耗","account":"视频生产","resource":"2PB本地硬盘","detail":"SSD占20%、机械盘占80%；估值100万元，独立按60个月、期末残值0%暂估。"},{"category":"待补设备","account":"视频生产","resource":"应用服务器、存储机头","detail":"仅补充视频生产归属的采购额；不重复包括90台生产服务器及2PB硬盘。"}]},"scale":{"asOf":"2026-11-19","tiers":[1000,5000,10000,15000,20000,50000,100000,200000,500000,1000000],"defaults":{"period":"day","basis":"generated","days":30,"efficiencyPct":100,"reservePct":0,"rackMode":"proportional","retainFleet":0,"storageMode":"fixed","bandwidthMode":"fixed","interestPct":5,"capitalPct":100,"prepayMonths":1,"extraFixed":null,"extraUnit":null,"marginPct":30},"reference":{"file":"AI视频生产_八档全维度成本报表_含资金利息.xlsx","role":"借鉴分档结构及资金成本假设；当前生产数据来自成本测算输入.json","dailyTiers":"分档完整成本表!B6:I6","days":"参数与口径!B2 = 30","interest":"参数与口径!B25 = 5%（假设，非实际贷款报价）","prepay":"参数与口径!B26 = 1个月","capital":"参数与口径!B27 = 100%","notAdopted":"旧32台、14000条/天、40%损耗、998元/天、旧采购价、提纯费用、数据库/ECS与直播存储配置均不迁入当前基准"}},"originals":{"规模成本说明.md":"# AI视频生产规模成本\n\n更新：2026-11-19。按用户确认，以每天生成总量列示1000、5000、10000、15000、20000、50000、100000、200000、500000、1000000十档。另可切换月度及可用量口径。\n\n## 数据选择\n\n当前生产数据来自同目录成本测算输入.json：最近一个月458674条生成量、77846元Token、90台服务器、20%废片率。90台是样本的实际配置，不是固定保有下限，也不是已验证满载产能。样本起止日期未知，规划月假设30天。\n\n附件《AI视频生产_八档全维度成本报表_含资金利息.xlsx》仅用于结构和资金假设参考。分档完整成本表B6:I6是日产量；参数与口径B2为30天、B25为5%年化、B26为1个月运营垫付、B27为100%设备本金。旧32台、14000条/天、40%损耗、998元/天、提纯、数据库/ECS、直播录像保留规则不迁入本基准。当前云固定费、DataWorks、其他云按量费和OSS继续排除。\n\n## 公式及成本性态\n\n- 月生成量 = 日生成量 × 每月生产天数；以可用量输入时先除以可用率。\n- 月可用量 = 月生成量 × (1−废片率)。成本本已含废片，不再追加废片费用。\n- 单台样本月效率 = 458674 ÷ 90 = 5096.3778条。规划单台效率 = 样本效率 × 相对效率系数。\n- 需求台数 = 向上取整(月生成量 ÷ 规划单台效率 × (1+预留余量))。默认允许低于90台；保留现有设备时取需求与90台的较大值。\n- Token = 77846 ÷ 458674 × 月生成量。假定单位调用策略和优惠不变。\n- 机柜当量 = 服务器台数 × 4 ÷ 90。默认机柜电费 = 当量 × 4500，相当于200元/台月；整柜方案先将当量向上取整再收费。22.5台/柜只是统计比例，不代表实际U位或功率上限。\n- 服务器采购 = 台数 × 15000；月损耗 = 采购 × (1−50%) ÷ 36。\n- 默认保留固定5G、5000元/月及2PB原始硬盘。硬盘SSD400TB×1500元、HDD1600TB×250元，合计100万元，月损耗 = 100万元 ÷ 60。硬盘残值独立按0%。\n- 扩容默认只调整生产服务器和对应机柜。另行情景可按月生成量相对样本同比调整存储和带宽，仅为估算，不是报价或容量验证。应用服务器和存储机头保持固定配置。\n- 其他生产月费和其他每条生成费用为空代表未知，填0代表已确认无该项。仅填入未被现有项目覆盖的费用。\n- 月现金运营 = Token + 机柜电费 + 带宽 + 已填其他生产月费及按量费用。\n- 不含资金成本的已知成本 = 月现金运营 + 已知设备月损耗。\n- 设备资金成本 = 所列设备采购估值 × 计息本金比例 × 年率 ÷ 12。\n- Token垫付本金 = 月Token × 垫付月数；预付资金成本 = 该本金 × 年率 ÷ 12。未自动为其他费用或回款账期计息。\n- 含资金成本的已知成本 = 月现金运营 + 折旧损耗 + 设备资金成本 + Token垫付资金成本。\n- 元/生成视频 = 月已知成本 ÷ 月生成量；元/可用视频 = 月已知成本 ÷ 月可用量。\n- 新增采购只计算超出现有90台和原始硬盘容量的增量，不产生负采购额或自动处置回款。全部设备投入是配置估值，不能理解为当前都需要重新付款。\n- 资金需求（从零配置）= 已知设备投入 + Token垫付本金，不含押金、安装、客户回款账期及其他预付。本金不再加入月成本，避免与折旧重复。\n- 成本覆盖价 = 含资金成本的单条可用成本 ÷ (1−目标成本利润率)。默认30%是试算假设，不含待补、税费、销售渠道、业务分成，不是最终销售报价或完整企业毛利。\n\n## 决策边界\n\n固定的带宽、硬盘损耗和相应资金成本在小档位摊薄较慢。Token与生产服务器/机柜随规模变化，因此大规模单价会趋稳而非降到零。\n\n100%相对效率代表延续样本生产条件，不代表硬件满载；需核实视频规格、模型调用、工作时长、失败重试、并发与单机性能。规划负载 = 实际目标月生成量 ÷ 所配台数的样本换算效率，不能视作GPU实测利用率。\n\n保留2PB/5G时，大档位结果以它们仍可承载为条件。目前缺单片大小、留存期、吞吐、网络峰值、GPU配置，不能给出实际工程上限。人工、维修等并不保证在大规模保持不变，应按方案补入费用。\n\n缩容假定多余设备可以转用或退出本业务成本归集、托管合同可调整。现有设备闲置不会自动消除折旧，整柜合同也不会必然同比退款。可切换保留90台、整柜计费评估差异。\n\n资金成本5%沿用附件假设，既可代表借款成本，也可用于自有资金机会成本；后者不是现金支出。按满额采购估值计息，不采用账面净值或实际摊还计划。未验证会计账面值、采购报价或融资合同。\n\n## 文件及验证\n\n网页为独立“规模成本”板块，使用现有成本输入并单独保存规模假设，不改写历史业务成本口径。CSV与JSON导出当前页面参数；Excel为默认基准的独立公式模型，网页输入不会更新下载文件。Excel允许直接编辑参数，十档重算。\n\n所有结果标为已知项目小计。应用服务器、存储机头、人工维修等月费、其他按量生产费空白时均保留待补。缩容、整机整柜边界、效率、预留余量、废片、利率与期别切换进行计算校验。Excel在生成引擎中重算与核验，不声称已在原生Excel中验证。\n"}}</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('report-data').textContent);
+// Chart and interface colors share the offline report's theme tokens.
+const theme = getComputedStyle(document.body);
+const token = name => theme.getPropertyValue('--'+name).trim();
+const C = {teal:token('teal'),navy:token('navy'),sage:token('sage'),amber:token('amber'),red:token('red'),ink:token('ink'),muted:token('muted'),line:token('line'),pale:token('teal-light'),mint:token('chart-mint'),blue:token('chart-blue'),lavender:token('chart-lavender'),gold:token('chart-amber'),coral:token('chart-coral'),track:token('chart-track')};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v,d=2) => Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = (v,d=2) => fmt(v*100,d)+'%';
+const compact = v => Math.abs(v)>=10000 ? fmt(v/10000,Math.abs(v)>=100000?0:1)+'万' : fmt(v,0);
+const money = (v,d=2) => fmt(v/10000,d)+'<small>万元</small>';
+const colors = [C.blue,C.lavender,C.mint,C.gold,C.coral];
+const width = id => Math.max(280,Math.round($(id).getBoundingClientRect().width));
+const txt = (x,y,t,size=11,fill=C.muted,anchor='start',weight=400) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${esc(t)}</text>`;
+const line = (x1,y1,x2,y2,color=C.line,dash='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const rect = (x,y,w,h,color,tip='',rx=5) => `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="${rx}" fill="${color}" ${tip?`data-tip="${esc(tip)}"`:''}/>`;
+function svg(id,h,content,title,w=width(id)){
+  $(id).innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-title"><title id="${id}-title">${esc(title)}</title>${content}</svg>`;
+}
+function legend(target,items){
+  const el=typeof target==='string'?$(target):target;
+  el.innerHTML=items.map(s=>`<span><i class="swatch" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('');
+}
+function nice(v){if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;}
+function hbars(id,items,{max=null,valueFmt=v=>fmt(v,0),ticks=4,reference=null,title='横向数量比较',left=94,right=105,height=null}={}){
+  const w=width(id),h=height||Math.max(210,items.length*48+46),L=left,R=right,T=14,B=32;
+  const M=max||nice(Math.max(...items.map(s=>s.value))*1.03),pw=Math.max(40,w-L-R),row=(h-T-B)/items.length;
+  let s='';
+  for(let i=0;i<=ticks;i++){const x=L+pw*i/ticks;s+=line(x,T,x,h-B);s+=txt(x,h-11,M<2?fmt(M*i/ticks,2):M<20?fmt(M*i/ticks,1):compact(M*i/ticks),9,C.muted,'middle');}
+  if(reference!==null){const x=L+reference/M*pw;s+=line(x,T,x,h-B,C.amber,'4 3');}
+  items.forEach((r,i)=>{const y=T+row*(i+.5),tip=r.tip||`${r.name}：${valueFmt(r.value)}`;s+=txt(L-12,y+4,r.name,11,C.ink,'end');s+=rect(L,y-10,pw*r.value/M,20,r.color||C.teal,tip);s+=txt(L+pw+10,y+4,valueFmt(r.value),11,C.ink);if(r.detail)s+=txt(L+pw+10,y+18,r.detail,9,C.muted);});
+  svg(id,h,s,title);
+}
+function donut(id,items,center,unit,title){
+  const w=width(id),mobile=w<440,h=mobile?330:250,cx=mobile?w/2:w*.29,cy=mobile?105:120,r=72,sw=26,total=items.reduce((s,x)=>s+x.value,0),circ=2*Math.PI*r;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.track}" stroke-width="${sw}"/>`,offset=0;
+  items.forEach(x=>{const len=x.value/total*circ;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${x.color}" stroke-width="${sw}" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" data-tip="${esc(x.name+'：'+fmt(x.value,4)+'；占比 '+pct(x.value/total,1))}"/>`;offset+=len;});
+  s+=txt(cx,cy-3,center,25,C.ink,'middle',580)+txt(cx,cy+20,unit,10,C.muted,'middle');
+  items.forEach((x,i)=>{const x0=mobile?24:w*.56,y=mobile?218+i*35:70+i*60;s+=rect(x0,y-9,9,9,x.color);s+=txt(x0+18,y,x.name,11,C.ink);s+=txt(mobile?w-24:w-8,y,pct(x.value/total,1),14,x.color,'end',580);s+=txt(x0+18,y+17,x.label||fmt(x.value,2),10,C.muted);});
+  svg(id,h,s,title);
+}
+function grouped(id,categories,series,{unit='',formatter=null,title='多组柱形比较',height=260}={}){
+  const w=width(id),h=height,L=47,R=10,T=20,B=42,pw=w-L-R,ph=h-T-B;
+  const vals=series.flatMap(s=>s.values),low=Math.min(0,...vals),high=Math.max(0,...vals),step=nice((high-low)/4),ymin=Math.floor(low/step)*step,ymax=Math.ceil(high/step)*step||1,range=ymax-ymin;
+  const y=v=>T+(ymax-v)/range*ph;let out='';
+  for(let v=ymin;v<=ymax+step*.1;v+=step){const yy=y(v);out+=line(L,yy,w-R,yy,Math.abs(v)<1e-8?C.sage:C.line);out+=txt(L-8,yy+3,formatter?formatter(v):fmt(v,Math.abs(step)<1?2:0),9,C.muted,'end');}
+  const group=pw/categories.length,bw=Math.min(28,group*.74/series.length);
+  categories.forEach((c,i)=>{const center=L+group*(i+.5);out+=txt(center,h-17,c,10,C.muted,'middle');series.forEach((s,j)=>{const v=s.values[i],x=center+(j-(series.length-1)/2)*bw-bw*.43,yy=Math.min(y(v),y(0));out+=rect(x,yy,bw*.86,Math.max(.7,Math.abs(y(v)-y(0))),s.color,`${c} · ${s.name}\n${fmt(v,3)} ${unit}`);});});
+  svg(id,h,out,title);
+}
+function lines(id,series,{xmin=null,xmax=null,marker=null,xFormat=x=>fmt(x,2),yFormat=y=>fmt(y,2),height=260,title='曲线比较'}={}){
+  const w=width(id),h=height,L=48,R=17,T=24,B=42,pw=w-L-R,ph=h-T-B,xs=series.flatMap(s=>s.values.map(v=>v.x)),ys=series.flatMap(s=>s.values.map(v=>v.y));
+  const lo=xmin??Math.min(...xs),hi=xmax??Math.max(...xs),ylo=Math.min(0,...ys),yhi=Math.max(0,...ys),step=nice((yhi-ylo)/4),min=Math.floor(ylo/step)*step,max=Math.ceil(yhi/step)*step||1;
+  const x=v=>L+(v-lo)/(hi-lo)*pw,y=v=>T+(max-v)/(max-min)*ph;let out='';
+  for(let v=min;v<=max+step*.1;v+=step){out+=line(L,y(v),w-R,y(v),Math.abs(v)<1e-8?C.sage:C.line);out+=txt(L-8,y(v)+3,yFormat(v),9,C.muted,'end');}
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;out+=txt(x(v),h-17,xFormat(v),10,C.muted,'middle');}
+  if(marker!==null&&marker>=lo&&marker<=hi){out+=line(x(marker),T,x(marker),h-B,C.amber,'4 3');out+=txt(Math.max(L+35,Math.min(w-R-35,x(marker))),13,'当前 '+xFormat(marker),9,C.amber,'middle');}
+  series.forEach(s=>{out+=`<path d="${s.values.map((v,i)=>`${i?'L':'M'}${x(v.x)},${y(v.y)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.3" ${s.dash?'stroke-dasharray="5 4"':''}/>`;s.values.forEach(v=>out+=`<circle cx="${x(v.x)}" cy="${y(v.y)}" r="${s.values.length>25?2:3}" fill="${s.color}" data-tip="${esc(s.name+'\n横轴 '+xFormat(v.x)+'；纵轴 '+yFormat(v.y))}"/>`);});
+  svg(id,h,out,title);
+}
+function waterfall(id,items,title){
+  const w=width(id),h=260,L=48,R=12,T=30,B=46,pw=w-L-R,ph=h-T-B;
+  let running=0;const bars=items.map(x=>{const start=x.total?0:running,end=x.total?x.value:running+x.value;if(!x.total)running=end;return {...x,start,end};});
+  const low=Math.min(0,...bars.flatMap(x=>[x.start,x.end])),high=Math.max(0,...bars.flatMap(x=>[x.start,x.end])),step=nice((high-low)/4),min=Math.floor(low/step)*step,max=Math.ceil(high/step)*step||1,y=v=>T+(max-v)/(max-min)*ph;
+  let out='';for(let v=min;v<=max+step*.1;v+=step){out+=line(L,y(v),w-R,y(v),Math.abs(v)<1e-8?C.sage:C.line)+txt(L-8,y(v)+4,fmt(v,Math.abs(step)<1?1:0),9,C.muted,'end');}
+  const group=pw/bars.length,bw=group*.5;
+  bars.forEach((b,i)=>{const center=L+group*(i+.5),color=b.color||(b.total?(b.value>=0?C.navy:C.red):b.value>=0?C.teal:C.sage);out+=rect(center-bw/2,Math.min(y(b.start),y(b.end)),bw,Math.max(.8,Math.abs(y(b.start)-y(b.end))),color,`${b.name}：${fmt(b.value,3)} 万元`);out+=txt(center,Math.min(y(b.start),y(b.end))-8,(b.value>0&&!b.total?'+':'')+fmt(b.value,2),11,color,'middle',550)+txt(center,h-18,b.name,10,C.muted,'middle');if(i<bars.length-1)out+=line(center+bw/2,y(b.end),center+group-bw/2,y(b.end),C.sage,'3 3');});
+  svg(id,h,out,title);
+}
+function heatmap(id,rows,cols,cell,{rowLabel,colLabel,format=v=>fmt(v,3),feasible=null,tipUnit=''}={}){
+  const all=rows.flatMap(r=>cols.map(c=>cell(r,c))),M=Math.max(.0001,...all.map(Math.abs));let out=`<div class="heat-axis"><span>行：${esc(rowLabel)}</span><span>列：${esc(colLabel)}</span></div><div class="heatmap" role="table" aria-label="${esc(rowLabel+' × '+colLabel)}" style="grid-template-columns:64px repeat(${cols.length},minmax(40px,1fr))"><div class="heat-label"></div>`;
+  cols.forEach(c=>out+=`<div class="heat-label" role="columnheader">${esc(c.label)}</div>`);
+  rows.forEach(r=>{out+=`<div class="heat-label" role="rowheader">${esc(r.label)}</div>`;cols.forEach(c=>{const v=cell(r,c),rgb=v>=0?'36,133,115':'191,94,113',alpha=.06+Math.abs(v)/M*.18,good=feasible&&feasible(r,c);out+=`<div role="cell" class="heat-cell${good?' feasible':''}" style="background:rgba(${rgb},${alpha});color:${v>=0?C.teal:C.red}" data-tip="${esc(rowLabel+' '+r.label+' / '+colLabel+' '+c.label+'\n'+format(v)+' '+tipUnit+(good?'；双方均为正贡献':''))}">${format(v)}</div>`;});});
+  out+='</div>';if(feasible)out+='<div class="heat-key"><i></i> 双方均为正贡献 <span style="margin-left:auto">红：负值 · 绿：正值</span></div>';$(id).innerHTML=out;
+}
+function number(id,fallback=0){const el=$(id),n=el.valueAsNumber;return Number.isFinite(n)?Math.min(Number(el.max)||Infinity,Math.max(Number(el.min)||0,n)):fallback;}
+function colorStat(id,v,html){$(id).innerHTML=html;$(id).classList.toggle('negative',v<0);$(id).classList.toggle('positive',v>=0);}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+
+function restoreDraft(ids,state={}){
+  try {
+    const draft=JSON.parse(sessionStorage.getItem('ai-commerce:'+DATA.mode+':v1'));
+    if(!draft)return;
+    for(const id of ids){const el=$(id),value=draft.inputs?.[id];if(value===undefined)continue;const before=el.value;el.value=value;if(el.value===''||!el.validity.valid)el.value=before;}
+  } catch {/* Storage may be unavailable when opened directly as a local file. */}
+}
+function initReport({renderAll,snapshot,ids,state={},api,persistDraft=true}){
+  const save=()=>{try{sessionStorage.setItem('ai-commerce:'+DATA.mode+':v1',JSON.stringify({inputs:Object.fromEntries(ids.map(id=>[id,$(id).value])),state}));}catch{}};
+  if(persistDraft){document.addEventListener('input',save);document.addEventListener('change',save);document.addEventListener('click',e=>{if(e.target.closest('[data-scenario],[data-period],#resetFinance,#resetAds'))save();});window.addEventListener('pagehide',save);}
+  $('downloadSnapshot')?.addEventListener('click',()=>download(DATA.name+'_当前模型.json',JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8'));
+  $('printBtn').addEventListener('click',()=>window.print());$('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+  const tooltip=$('tooltip');document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el){tooltip.textContent=el.dataset.tip;tooltip.style.display='block';}});document.addEventListener('pointermove',e=>{if(tooltip.style.display==='block'){const box=tooltip.getBoundingClientRect();tooltip.style.left=Math.max(8,Math.min(window.innerWidth-box.width-12,e.clientX+14))+'px';tooltip.style.top=Math.max(8,Math.min(window.innerHeight-box.height-12,e.clientY+14))+'px';}});document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))tooltip.style.display='none';});document.addEventListener('scroll',()=>{tooltip.style.display='none';const max=document.documentElement.scrollHeight-window.innerHeight;$('readProgress').style.width=(max?window.scrollY/max*100:0)+'%';},{passive:true});
+  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav a').forEach(a=>{const active=a.hash==='#'+e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-10% 0px -65% 0px',threshold:0});document.querySelectorAll('main>section[id]').forEach(s=>observer.observe(s));
+  let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(renderAll,150);});window.addEventListener('beforeprint',renderAll);window.addEventListener('afterprint',renderAll);
+  renderAll();window.report={...api,snapshot,renderAll,source:DATA};document.documentElement.dataset.reportReady='true';
+}
+
+// The same pure model is used by the page, downloadable snapshots and verification.
+function scaleCostModel(base, config, volume) {
+  const b={...base},s={...config},errors=[];
+  const required={months:1,videos:1,token:0,aiCount:1,aiPrice:0,aiMonths:1,storagePB:0,TBPerPB:1,rawFactor:1,ssdShare:0,ssdPrice:0,hddPrice:0,diskMonths:1,rackCount:0,rackMonthlyPrice:0,bandwidthG:0,bandwidthMonthly:0,applicationMonths:1,storageHeadMonths:1,aiResidualPct:0,diskResidualPct:0,wastePct:0};
+  const check=(obj,key,min,max=Infinity,optional=false)=>{
+    const v=obj[key];
+    if(v===null||v===undefined||String(v).trim()===''){if(optional){obj[key]=null;return;}errors.push(key);return;}
+    const n=Number(v);if(!Number.isFinite(n)||n<min||n>max)errors.push(key);else obj[key]=n;
+  };
+  for(const [k,min] of Object.entries(required))check(b,k,min,['aiResidualPct','diskResidualPct'].includes(k)?100:k==='ssdShare'?1:k==='wastePct'?99.999999:Infinity);
+  for(const k of ['applicationCapex','storageHeadCapex'])check(b,k,0,Infinity,true);
+  for(const [k,min,max] of [['days',1,366],['efficiencyPct',0.01,1000],['reservePct',0,1000],['interestPct',0,100],['capitalPct',0,100],['prepayMonths',0,120],['marginPct',0,99.99]])check(s,k,min,max);
+  for(const k of ['extraFixed','extraUnit'])check(s,k,0,Infinity,true);
+  for(const [k,options] of Object.entries({period:['day','month'],basis:['generated','usable'],rackMode:['proportional','whole'],storageMode:['fixed','proportional'],bandwidthMode:['fixed','proportional']}))if(!options.includes(s[k]))errors.push(k);
+  if(![0,1].includes(Number(s.retainFleet)))errors.push('retainFleet');
+  if(!Number.isFinite(Number(volume))||Number(volume)<=0)errors.push('volume');
+  if(!Number.isInteger(b.aiCount))errors.push('aiCount');
+  if(errors.length)return {valid:false,errors:[...new Set(errors)]};
+  const ceil=n=>Math.ceil(n-1e-10);
+  const usableRate=1-b.wastePct/100,monthlyTarget=Number(volume)*(s.period==='day'?s.days:1);
+  const generated=monthlyTarget/(s.basis==='usable'?usableRate:1),usable=generated*usableRate;
+  const baselineGenerated=b.videos/b.months,baselineToken=b.token/b.months,tokenUnit=b.token/b.videos;
+  const scale=generated/baselineGenerated,capacityPerServer=baselineGenerated/b.aiCount*s.efficiencyPct/100;
+  const theoretical=generated/capacityPerServer*(1+s.reservePct/100);
+  const requiredServers=ceil(theoretical),servers=Math.max(requiredServers,Number(s.retainFleet)?b.aiCount:0);
+  const rackEquivalent=servers*b.rackCount/b.aiCount,racks=ceil(rackEquivalent);
+  const rackCost=(s.rackMode==='whole'?racks:rackEquivalent)*b.rackMonthlyPrice;
+  const diskFactor=s.storageMode==='proportional'?scale:1,bandFactor=s.bandwidthMode==='proportional'?scale:1;
+  const baseDiskTB=b.storagePB*b.TBPerPB*b.rawFactor,diskTB=baseDiskTB*diskFactor;
+  const ssdCapex=diskTB*b.ssdShare*b.ssdPrice,hddCapex=diskTB*(1-b.ssdShare)*b.hddPrice,diskCapex=ssdCapex+hddCapex;
+  const serverCapex=servers*b.aiPrice,serverDep=serverCapex*(1-b.aiResidualPct/100)/b.aiMonths;
+  const ssdDep=ssdCapex*(1-b.diskResidualPct/100)/b.diskMonths,hddDep=hddCapex*(1-b.diskResidualPct/100)/b.diskMonths;
+  const applicationDep=b.applicationCapex===null?null:b.applicationCapex/b.applicationMonths;
+  const storageHeadDep=b.storageHeadCapex===null?null:b.storageHeadCapex/b.storageHeadMonths;
+  const tokenCost=generated*tokenUnit,bandwidthCost=b.bandwidthMonthly*bandFactor;
+  const extraVariable=s.extraUnit===null?null:generated*s.extraUnit;
+  const monthlyCash=tokenCost+rackCost+bandwidthCost+(s.extraFixed??0)+(extraVariable??0);
+  const depreciation=serverDep+ssdDep+hddDep+(applicationDep??0)+(storageHeadDep??0);
+  const equipment=serverCapex+diskCapex+(b.applicationCapex??0)+(b.storageHeadCapex??0);
+  const capitalPrincipal=equipment*s.capitalPct/100,prepayPrincipal=tokenCost*s.prepayMonths;
+  const equipmentInterest=capitalPrincipal*s.interestPct/100/12,workingInterest=prepayPrincipal*s.interestPct/100/12;
+  const interest=equipmentInterest+workingInterest,totalExInterest=monthlyCash+depreciation,total=totalExInterest+interest;
+  const addedServers=Math.max(servers-b.aiCount,0),removedServers=Math.max(b.aiCount-servers,0);
+  const originalDisk=baseDiskTB*(b.ssdShare*b.ssdPrice+(1-b.ssdShare)*b.hddPrice);
+  const incrementalCapex=addedServers*b.aiPrice+Math.max(diskCapex-originalDisk,0);
+  const details=[
+    {key:'tokenCost',label:'AI Token',kind:'随生成量变化',value:tokenCost},
+    {key:'rackCost',label:'机柜及电费',kind:s.rackMode==='whole'?'按整柜阶梯变化':'随服务器同比',value:rackCost},
+    {key:'bandwidthCost',label:'机房带宽',kind:s.bandwidthMode==='fixed'?'固定月费':'随生成量同比',value:bandwidthCost},
+    {key:'extraFixed',label:'其他生产月费（人工、维修等）',kind:'固定月费／待补',value:s.extraFixed},
+    {key:'extraVariable',label:'其他按量生产费用',kind:'按生成量／待补',value:extraVariable},
+    {key:'serverDep',label:'生产服务器折旧损耗',kind:'随整台服务器变化',value:serverDep},
+    {key:'ssdDep',label:'SSD硬盘折旧损耗',kind:s.storageMode==='fixed'?'保留现有容量':'容量同比估算',value:ssdDep},
+    {key:'hddDep',label:'机械硬盘折旧损耗',kind:s.storageMode==='fixed'?'保留现有容量':'容量同比估算',value:hddDep},
+    {key:'applicationDep',label:'应用服务器折旧损耗',kind:'固定配置／待补',value:applicationDep},
+    {key:'storageHeadDep',label:'存储机头折旧损耗',kind:'固定配置／待补',value:storageHeadDep},
+    {key:'equipmentInterest',label:'设备资金成本',kind:'假设资金占用',value:equipmentInterest},
+    {key:'workingInterest',label:'Token预付资金成本',kind:'假设垫付期',value:workingInterest}
+  ];
+  const fixedCost=(s.storageMode==='fixed'?(ssdDep+hddDep):0)+(s.bandwidthMode==='fixed'?bandwidthCost:0)+(applicationDep??0)+(storageHeadDep??0)+(s.extraFixed??0);
+  return {valid:true,volume:Number(volume),settings:s,inputs:b,baselineGenerated,baselineToken,tokenUnit,scale,generated,usable,generatedDaily:generated/s.days,usableDaily:usable/s.days,waste:generated-usable,theoretical,requiredServers,servers,addedServers,removedServers,capacityPerServer,plannedLoad:generated/(servers*capacityPerServer),rackEquivalent,racks,diskTB,bandwidthG:b.bandwidthG*bandFactor,serverCapex,diskCapex,ssdCapex,hddCapex,equipment,incrementalCapex,capitalPrincipal,prepayPrincipal,startupFunding:equipment+prepayPrincipal,tokenCost,rackCost,bandwidthCost,extraVariable,serverDep,ssdDep,hddDep,applicationDep,storageHeadDep,monthlyCash,depreciation,equipmentInterest,workingInterest,interest,totalExInterest,total,fixedCost,unitGenerated:total/generated,unitUsable:total/usable,unitExInterest:totalExInterest/usable,unitCash:monthlyCash/usable,priceAtMargin:total/usable/(1-s.marginPct/100),annualTotal:total*12,details,missing:details.filter(d=>d.value===null).map(d=>d.label)};
+}
+
+// Browser UI. A separate calculator keeps the original historical cost page intact.
+if(typeof document!=='undefined'&&document.getElementById('scaleResults')){
+  const originalBase=DATA.costs.inputs,originalSettings=DATA.scale.defaults;
+  const settingsFields=Array.from(document.querySelectorAll('[data-scale-key]'));
+  const baseFields=Array.from(document.querySelectorAll('[data-base-key]'));
+  let activeRows=[],activeSelected=null;
+  const display=(v,d=2)=>v===null?'待补':fmt(v,d);
+  const seed=()=>{
+    settingsFields.forEach(e=>e.value=originalSettings[e.dataset.scaleKey]??'');
+    baseFields.forEach(e=>e.value=originalBase[e.dataset.baseKey]??'');
+    $('scaleSelected').value='15000';
+  };
+  const read=()=>({base:{...originalBase,...Object.fromEntries(baseFields.map(e=>[e.dataset.baseKey,e.value===''?null:Number(e.value)]))},settings:{...originalSettings,...Object.fromEntries(settingsFields.map(e=>[e.dataset.scaleKey,e.value===''?null:e.value]))}});
+  const conditions=s=>`${s.period==='day'?'每日':'每月'}${s.basis==='generated'?'生成总量':'可用量'} · 每月${s.days}天 · 效率${s.efficiencyPct}% · 余量${s.reservePct}%`;
+  function drawCost(rows){
+    const series=[{name:'含资金成本 / 可用视频',color:C.teal,values:rows.map(r=>({x:Math.log10(r.volume),y:r.unitUsable}))},{name:'不含资金成本 / 可用视频',color:C.navy,values:rows.map(r=>({x:Math.log10(r.volume),y:r.unitExInterest}))}];
+    lines('scaleChart',series,{xmin:3,xmax:6,xFormat:x=>compact(10**x),yFormat:y=>fmt(y,2),height:290,title:'十档产量的已知单条成本；横轴产量使用对数刻度，纵轴元每条可用视频'});
+    legend('scaleLegend',series);
+  }
+  function render(){
+    const {base,settings}=read();
+    const rows=DATA.scale.tiers.map(q=>scaleCostModel(base,settings,q)),selected=scaleCostModel(base,settings,Number($('scaleSelected').value));
+    const bad=rows.find(r=>!r.valid)||(!selected.valid?selected:null);
+    $('scaleError').hidden=!bad;
+    if(bad){$('scaleError').textContent='参数无效，请检查标红的字段。产量、使用期和效率须大于0，废片率与目标利润率须小于100%。';activeRows=[];activeSelected=null;$('scaleResults').hidden=true;$('scaleCsv').disabled=true;$('scaleJson').disabled=true;[...settingsFields,...baseFields,$('scaleSelected')].forEach(e=>e.setAttribute('aria-invalid',String(bad.errors.includes(e.dataset.scaleKey||e.dataset.baseKey||(e.id==='scaleSelected'?'volume':'')))));return;}
+    [...settingsFields,...baseFields,$('scaleSelected')].forEach(e=>e.removeAttribute('aria-invalid'));
+    $('scaleResults').hidden=false;$('scaleCsv').disabled=false;$('scaleJson').disabled=false;activeRows=rows;activeSelected=selected;
+    const r=selected;
+    $('scaleBasis').textContent=conditions(settings);
+    $('scaleSummary').textContent=`${compact(r.volume)}条${settings.period==='day'?'/天':'/月'}${settings.basis==='generated'?'生成量':'可用量'}：规划${fmt(r.servers,0)}台生产服务器，预计每月可用${fmt(r.usable,0)}条。`;
+    $('scaleUnit').innerHTML=fmt(r.unitUsable,4)+' <small>元 / 可用视频</small>';
+    $('scaleTotal').innerHTML=money(r.total);
+    $('scaleCash').innerHTML=money(r.monthlyCash);
+    $('scaleCapital').innerHTML=money(r.equipment);
+    $('scaleIncrement').innerHTML=money(r.incrementalCapex);
+    $('scaleStatus').textContent=`已知项目小计；${r.missing.length?`待补${r.missing.length}项：${r.missing.join('、')}。`:'所列输入已补齐，仍需核对费用完整性。'}资金年率${fmt(Number(settings.interestPct),1)}%是测算假设。`;
+    $('scaleCapacity').textContent=`90台对应每月${fmt(originalBase.videos/originalBase.months,0)}条生成量。当前输入推算单台每月${fmt(r.capacityPerServer,1)}条，规划负载${pct(r.plannedLoad,1)}；这是相对样本效率的排产比例，未经压测。`;
+    $('scaleInfrastructure').textContent=`生产服务器${fmt(r.servers,0)}台（较当前新增${fmt(r.addedServers,0)}台，缩减${fmt(r.removedServers,0)}台）；机柜当量${fmt(r.rackEquivalent,2)}柜、整柜需求${fmt(r.racks,0)}柜；原始硬盘${fmt(r.diskTB,1)}TB、带宽${fmt(r.bandwidthG,2)}G。存储与带宽的承载上限未验证。`;
+    $('scaleTierBody').innerHTML=rows.map(x=>`<tr${x.volume===r.volume?' class="scale-active"':''}><th scope="row"><button class="scale-row" data-tier="${x.volume}" aria-label="查看${x.volume}档明细">${fmt(x.volume,0)}</button></th><td>${fmt(x.servers,0)}</td><td>${fmt(x.rackEquivalent,2)} / ${fmt(x.racks,0)}</td><td>${fmt(x.monthlyCash/10000,2)}</td><td>${fmt(x.depreciation/10000,2)}</td><td>${fmt(x.interest/10000,2)}</td><td>${fmt(x.total/10000,2)}</td><td>${fmt(x.unitGenerated,4)}</td><td><b>${fmt(x.unitUsable,4)}</b></td><td>${fmt(x.equipment/10000,2)}</td><td>${fmt(x.incrementalCapex/10000,2)}</td></tr>`).join('');
+    $('scaleTierHeading').textContent=`产量档位（条/${settings.period==='day'?'天':'月'}，${settings.basis==='generated'?'含废片生成量':'可用量'}）`;
+    $('scaleDetails').innerHTML=r.details.map(d=>`<tr><th scope="row">${esc(d.label)}</th><td>${esc(d.kind)}</td><td>${display(d.value)}</td><td>${display(d.value===null?null:d.value*12)}</td><td>${display(d.value===null?null:d.value/r.usable,4)}</td></tr>`).join('')+`<tr class="total"><th scope="row">已知成本合计（含资金成本）</th><td>未填项不计入小计</td><td>${fmt(r.total)}</td><td>${fmt(r.annualTotal)}</td><td>${fmt(r.unitUsable,4)}</td></tr>`;
+    $('scaleFunding').innerHTML=[['生产服务器采购估值',r.serverCapex],['硬盘采购估值',r.diskCapex],['应用服务器采购额',base.applicationCapex],['存储机头采购额',base.storageHeadCapex],['已知设备总投入',r.equipment],['相对当前设备新增采购',r.incrementalCapex],['设备计息本金',r.capitalPrincipal],['Token预付本金',r.prepayPrincipal],['从零配置资金需求（设备＋Token垫付）',r.startupFunding]].map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${display(v)}</td></tr>`).join('');
+    $('scaleDecision').textContent=`每月现金运营小计${fmt(r.monthlyCash)}元；含折旧、不含资金成本${fmt(r.totalExInterest)}元。按${fmt(Number(settings.marginPct),0)}%的目标成本利润率，已知成本覆盖价为${fmt(r.priceAtMargin,4)}元/可用视频（成本÷(1−利润率)）。未含待补费用、税费、销售渠道费用与利润分成，不等于最终报价。`;
+    $('scalePlateau').textContent=`在本次条件下，从最低档到最高档，含资金成本的单条可用视频成本由${fmt(rows[0].unitUsable,4)}元降至${fmt(rows.at(-1).unitUsable,4)}元。Token的单位费用为${fmt(r.tokenUnit,4)}元/生成视频；新增服务器仍带来采购、折旧与机柜电费，规模扩大后单价不会趋近于零。`;
+    $('scaleChartBasis').textContent=`横轴：${settings.period==='day'?'日产':'月产'}${settings.basis==='generated'?'生成':'可用'}视频 / 条（对数刻度）。纵轴：元 / 可用视频。来源：当前项目最近一个月样本及本页假设；不是历史价格走势。`;
+    drawCost(rows);
+  }
+  function download(kind){
+    if(!activeRows.length)return;
+    const snapshot={asOf:DATA.scale.asOf,scope:'已知成本估算，含假设资金成本；未知项目未计入。静态Excel仅反映初始基准，当前调整请使用本导出。',conditions:conditions(activeSelected.settings),base:activeSelected.inputs,settings:activeSelected.settings,selected:activeSelected,tiers:activeRows};
+    let content;
+    if(kind==='json')content=JSON.stringify(snapshot,null,2);
+    else{
+      const fields=[['档位','volume'],['月生成量','generated'],['月可用量','usable'],['生产服务器台数','servers'],['较当前增购台数','addedServers'],['缩减台数','removedServers'],['机柜当量','rackEquivalent'],['整柜需求','racks'],['存储TB','diskTB'],['带宽G','bandwidthG'],['设备总投入元','equipment'],['新增采购元','incrementalCapex'],['月现金运营元','monthlyCash'],['月折旧元','depreciation'],['月资金成本元','interest'],['月已知成本元','total'],['元每生成视频','unitGenerated'],['元每可用视频','unitUsable'],...activeRows[0].details.map(d=>[d.label+'元每月',d.key])];
+      const csv=v=>'"'+String(v??'待补').replaceAll('"','""')+'"';
+      content='\ufeff'+[['口径',snapshot.conditions],['假设',`废片率${snapshot.base.wastePct}%；资金年率${snapshot.settings.interestPct}%；存储${snapshot.settings.storageMode}；带宽${snapshot.settings.bandwidthMode}；机柜${snapshot.settings.rackMode}`],['未计入项目',activeSelected.missing.join('、')],['所有输入与完整过程','请同时导出试算JSON'],fields.map(f=>f[0]),...activeRows.map(x=>fields.map(([,key])=>Object.hasOwn(x,key)?x[key]:x.details.find(d=>d.key===key)?.value))].map(row=>row.map(csv).join(',')).join('\r\n');
+    }
+    const url=URL.createObjectURL(new Blob([content],{type:kind==='json'?'application/json':'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`视频规模成本_${DATA.scale.asOf}.${kind}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  seed();
+  [...settingsFields,...baseFields,$('scaleSelected')].forEach(e=>e.addEventListener('input',render));
+  $('scaleReset').addEventListener('click',()=>{seed();render();});
+  $('scaleTierBody').addEventListener('click',e=>{const button=e.target.closest('[data-tier]');if(button){$('scaleSelected').value=button.dataset.tier;render();}});
+  $('scaleCsv').addEventListener('click',()=>download('csv'));$('scaleJson').addEventListener('click',()=>download('json'));
+  initReport({renderAll:render,snapshot:()=>({asOf:DATA.scale.asOf,...read(),selected:activeSelected,tiers:activeRows}),ids:[],persistDraft:false,api:{scaleCostModel}});
+}
+
+</script>
+</body>
+</html>

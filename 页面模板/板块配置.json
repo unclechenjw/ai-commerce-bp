@@ -1,0 +1,135 @@
+{
+  "finance": {
+    "name": "当前模式",
+    "nav_label": "星迹模式",
+    "number": "第一板块",
+    "folder": "当前模式",
+    "status": "现有业务",
+    "description": "沿用现有 AI 电商视频售卖业务，查看独立财务数据、三方收益与定价模型。",
+    "nav": [
+      [
+        "overview",
+        "业务模式"
+      ],
+      [
+        "finance",
+        "财务模型"
+      ],
+      [
+        "pricing",
+        "定价边界"
+      ],
+      [
+        "actions",
+        "验证计划"
+      ],
+      [
+        "sources",
+        "口径与资料"
+      ]
+    ]
+  },
+  "accessible": {
+    "name": "无障碍模式",
+    "nav_label": "万域 AI 电商模式",
+    "number": "第二板块",
+    "folder": "无障碍模式",
+    "status": "广告营收与去广告会员",
+    "display_name": "万域 AI 电商",
+    "description": "万域 AI 电商视频剪辑 APP：广告入口、三档营收模型、DAU预测、去广告会员与商业模式优化。",
+    "nav": [
+      [
+        "overview",
+        "广告入口"
+      ],
+      [
+        "model",
+        "单用户价值"
+      ],
+      [
+        "forecast",
+        "DAU预测"
+      ],
+      [
+        "membership",
+        "会员定价"
+      ],
+      [
+        "growth",
+        "商业优化"
+      ],
+      [
+        "simulator",
+        "收益分成"
+      ],
+      [
+        "sources",
+        "依据与口径"
+      ]
+    ]
+  },
+  "costs": {
+    "name": "成本模块",
+    "number": "第三板块",
+    "folder": "成本模块",
+    "status": "生产成本与设备分摊",
+    "description": "测算AI Token、固定月费与设备分摊，含默认20% AI废片消耗，按可用视频计算单条成本。",
+    "nav": [
+      [
+        "overview",
+        "成本拆分"
+      ],
+      [
+        "equipment",
+        "设备分摊"
+      ],
+      [
+        "simulator",
+        "参数测算"
+      ],
+      [
+        "cloud",
+        "成本范围"
+      ],
+      [
+        "sources",
+        "口径与资料"
+      ]
+    ],
+    "downloads": [
+      "outputs/ai_video_cost_20261118/AI视频生产成本测算.xlsx"
+    ]
+  },
+  "scale": {
+    "name": "规模成本",
+    "number": "第四板块",
+    "folder": "成本模块",
+    "status": "十档产量与产能规划",
+    "description": "按当前90台服务器样本测算十档日产量的设备规模、现金运营、折旧和资金成本。",
+    "nav": [
+      [
+        "conditions",
+        "生产条件"
+      ],
+      [
+        "overview",
+        "单位成本"
+      ],
+      [
+        "tiers",
+        "十档总表"
+      ],
+      [
+        "details",
+        "分项与资金"
+      ],
+      [
+        "sources",
+        "依据与边界"
+      ]
+    ],
+    "downloads": [
+      "outputs/01a1f46f-36e5-72a3-b23d-b05461ee27af/AI视频生产_十档规模成本测算.xlsx"
+    ]
+  }
+}

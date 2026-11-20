@@ -1,0 +1,466 @@
+{
+  "asOf": "2026-11-20",
+  "scope": "2026-11-19 current defaults, not live browser unsaved inputs",
+  "independent": {
+    "token": 77846,
+    "rack": 18000,
+    "bandwidth": 5000,
+    "server": 18750,
+    "ssd": 10000,
+    "hdd": 6666.666666666667
+  },
+  "baseline": {
+    "generated": 458674,
+    "usable": 366939.2,
+    "total": 136262.66666666666,
+    "cash": 100846,
+    "depreciation": 35416.666666666664,
+    "tokenUnit": 0.21214958772461487,
+    "fixedUnit": 0.15919985290932848,
+    "unit": 0.3713494406339433,
+    "generatedUnit": 0.2970795525071547,
+    "cashUnit": 0.2748302716090295,
+    "wasteMonthly": 27252.533333333333,
+    "equipment": 2350000
+  },
+  "sensitivity": [
+    {
+      "label": "当前已知项目",
+      "monthly": 136262.66666666666,
+      "unit": 0.3713494406339433,
+      "delta": 0
+    },
+    {
+      "label": "服务器残值30%",
+      "monthly": 143762.66666666666,
+      "unit": 0.3917887940745133,
+      "delta": 0.020439353440569963
+    },
+    {
+      "label": "服务器残值0%",
+      "monthly": 155012.66666666666,
+      "unit": 0.4224478242353683,
+      "delta": 0.05109838360142499
+    },
+    {
+      "label": "废片率30%",
+      "monthly": 136262.66666666666,
+      "unit": 0.4243993607245067,
+      "delta": 0.05304992009056336
+    },
+    {
+      "label": "废片率40%",
+      "monthly": 136262.66666666666,
+      "unit": 0.4951325875119245,
+      "delta": 0.1237831468779812
+    },
+    {
+      "label": "Token增加20%",
+      "monthly": 151831.86666666667,
+      "unit": 0.4137793581788663,
+      "delta": 0.04242991754492298
+    },
+    {
+      "label": "原始硬盘容量放大1.25倍",
+      "monthly": 140429.33333333334,
+      "unit": 0.3827046369898156,
+      "delta": 0.011355196355872288
+    },
+    {
+      "label": "每月补充3万元费用（示例）",
+      "monthly": 166262.66666666666,
+      "unit": 0.4531068543962233,
+      "delta": 0.08175741376227996
+    }
+  ],
+  "sales": [
+    {
+      "paidShareOfUsable": 1,
+      "costPerPaid": 0.3713494406339433,
+      "contributionAt047": 0.09865055936605666,
+      "priceAt30Margin": 0.5304992009056333
+    },
+    {
+      "paidShareOfUsable": 0.9,
+      "costPerPaid": 0.41261048959327035,
+      "contributionAt047": 0.05738951040672963,
+      "priceAt30Margin": 0.5894435565618148
+    },
+    {
+      "paidShareOfUsable": 0.8,
+      "costPerPaid": 0.46418680079242913,
+      "contributionAt047": 0.0058131992075708405,
+      "priceAt30Margin": 0.6631240011320416
+    },
+    {
+      "paidShareOfUsable": 0.7,
+      "costPerPaid": 0.5304992009056333,
+      "contributionAt047": -0.06049920090563332,
+      "priceAt30Margin": 0.7578560012937618
+    },
+    {
+      "paidShareOfUsable": 0.6,
+      "costPerPaid": 0.6189157343899055,
+      "contributionAt047": -0.14891573438990557,
+      "priceAt30Margin": 0.8841653348427223
+    }
+  ],
+  "breakEvenPaidShareAt047": 0.7901051928381773,
+  "currentWithFinance": {
+    "generated": 458674,
+    "usable": 366939.2,
+    "servers": 90,
+    "racks": 4,
+    "rackCost": 18000,
+    "monthlyCash": 100846,
+    "depreciation": 35416.666666666664,
+    "interest": 10116.025,
+    "total": 146378.69166666665,
+    "unitUsable": 0.3989181086857622,
+    "unitExInterest": 0.3713494406339433,
+    "equipment": 2350000,
+    "incrementalCapex": 0
+  },
+  "tiers": [
+    {
+      "daily": 1000,
+      "generated": 30000,
+      "usable": 24000,
+      "servers": 6,
+      "racks": 1,
+      "rackCost": 1200,
+      "monthlyCash": 11291.590105390756,
+      "depreciation": 17916.666666666668,
+      "interest": 4562.881625439129,
+      "total": 33771.13839749655,
+      "unitUsable": 1.4071307665623562,
+      "unitExInterest": 1.2170106988357259,
+      "equipment": 1090000,
+      "incrementalCapex": 0
+    },
+    {
+      "daily": 5000,
+      "generated": 150000,
+      "usable": 120000,
+      "servers": 30,
+      "racks": 2,
+      "rackCost": 6000,
+      "monthlyCash": 36457.950526953784,
+      "depreciation": 22916.666666666668,
+      "interest": 6147.741460528974,
+      "total": 65522.35865414942,
+      "unitUsable": 0.5460196554512452,
+      "unitExInterest": 0.4947884766135037,
+      "equipment": 1450000,
+      "incrementalCapex": 0
+    },
+    {
+      "daily": 10000,
+      "generated": 300000,
+      "usable": 240000,
+      "servers": 59,
+      "racks": 3,
+      "rackCost": 11800,
+      "monthlyCash": 67715.90105390757,
+      "depreciation": 28958.333333333332,
+      "interest": 8066.316254391282,
+      "total": 104740.55064163217,
+      "unitUsable": 0.4364189610068007,
+      "unitExInterest": 0.40280930994683706,
+      "equipment": 1885000,
+      "incrementalCapex": 0
+    },
+    {
+      "daily": 15000,
+      "generated": 450000,
+      "usable": 360000,
+      "servers": 89,
+      "racks": 4,
+      "rackCost": 17800,
+      "monthlyCash": 99173.85158086134,
+      "depreciation": 35208.333333333336,
+      "interest": 10047.391048253588,
+      "total": 144429.5759624483,
+      "unitUsable": 0.4011932665623564,
+      "unitExInterest": 0.3732838469838741,
+      "equipment": 2335000,
+      "incrementalCapex": 0
+    },
+    {
+      "daily": 20000,
+      "generated": 600000,
+      "usable": 480000,
+      "servers": 118,
+      "racks": 6,
+      "rackCost": 23600,
+      "monthlyCash": 130431.80210781514,
+      "depreciation": 41249.99999999999,
+      "interest": 11965.965842115897,
+      "total": 183647.76794993103,
+      "unitUsable": 0.3825995165623563,
+      "unitExInterest": 0.3576704210579482,
+      "equipment": 2770000,
+      "incrementalCapex": 420000
+    },
+    {
+      "daily": 50000,
+      "generated": 1500000,
+      "usable": 1200000,
+      "servers": 295,
+      "racks": 14,
+      "rackCost": 59000,
+      "monthlyCash": 318579.5052695378,
+      "depreciation": 78125.00000000001,
+      "interest": 23664.91460528974,
+      "total": 420369.41987482755,
+      "unitUsable": 0.35030784989568964,
+      "unitExInterest": 0.3305870877246148,
+      "equipment": 5425000,
+      "incrementalCapex": 3075000
+    },
+    {
+      "daily": 100000,
+      "generated": 3000000,
+      "usable": 2400000,
+      "servers": 589,
+      "racks": 27,
+      "rackCost": 117800,
+      "monthlyCash": 631959.0105390756,
+      "depreciation": 139374.99999999997,
+      "interest": 43100.66254391281,
+      "total": 814434.6730829884,
+      "unitUsable": 0.33934778045124514,
+      "unitExInterest": 0.3213891710579482,
+      "equipment": 9835000,
+      "incrementalCapex": 7485000
+    },
+    {
+      "daily": 200000,
+      "generated": 6000000,
+      "usable": 4800000,
+      "servers": 1178,
+      "racks": 53,
+      "rackCost": 235600,
+      "monthlyCash": 1258918.0210781512,
+      "depreciation": 262083.3333333333,
+      "interest": 82034.65842115897,
+      "total": 1603036.0128326435,
+      "unitUsable": 0.33396583600680074,
+      "unitExInterest": 0.31687528216905925,
+      "equipment": 18670000,
+      "incrementalCapex": 16320000
+    },
+    {
+      "daily": 500000,
+      "generated": 15000000,
+      "usable": 12000000,
+      "servers": 2944,
+      "racks": 131,
+      "rackCost": 588800,
+      "monthlyCash": 3139595.052695378,
+      "depreciation": 630000,
+      "interest": 198774.1460528974,
+      "total": 3968369.1987482756,
+      "unitUsable": 0.33069743322902295,
+      "unitExInterest": 0.31413292105794816,
+      "equipment": 45160000,
+      "incrementalCapex": 42810000
+    },
+    {
+      "daily": 1000000,
+      "generated": 30000000,
+      "usable": 24000000,
+      "servers": 5887,
+      "racks": 262,
+      "rackCost": 1177400,
+      "monthlyCash": 6273990.105390756,
+      "depreciation": 1243125,
+      "interest": 393319.1254391282,
+      "total": 7910434.230829884,
+      "unitUsable": 0.3296014262845785,
+      "unitExInterest": 0.31321312939128154,
+      "equipment": 89305000,
+      "incrementalCapex": 86955000
+    }
+  ],
+  "lowVolume": {
+    "default": {
+      "generated": 30000,
+      "usable": 24000,
+      "servers": 6,
+      "racks": 1,
+      "rackCost": 1200,
+      "monthlyCash": 11291.590105390756,
+      "depreciation": 17916.666666666668,
+      "interest": 4562.881625439129,
+      "total": 33771.13839749655,
+      "unitUsable": 1.4071307665623562,
+      "unitExInterest": 1.2170106988357259,
+      "equipment": 1090000,
+      "incrementalCapex": 0
+    },
+    "wholeRacks": {
+      "generated": 30000,
+      "usable": 24000,
+      "servers": 6,
+      "racks": 1,
+      "rackCost": 4500,
+      "monthlyCash": 14591.590105390756,
+      "depreciation": 17916.666666666668,
+      "interest": 4562.881625439129,
+      "total": 37071.13839749655,
+      "unitUsable": 1.5446307665623562,
+      "unitExInterest": 1.3545106988357258,
+      "equipment": 1090000,
+      "incrementalCapex": 0
+    },
+    "retainFleet": {
+      "generated": 30000,
+      "usable": 24000,
+      "servers": 90,
+      "racks": 4,
+      "rackCost": 18000,
+      "monthlyCash": 28091.59010539076,
+      "depreciation": 35416.666666666664,
+      "interest": 9812.881625439128,
+      "total": 73321.13839749654,
+      "unitUsable": 3.0550474332290225,
+      "unitExInterest": 2.6461773655023926,
+      "equipment": 2350000,
+      "incrementalCapex": 0
+    }
+  },
+  "stressCapacity": {
+    "networkTheoreticalMBPerGeneratedAtMillion": 54,
+    "diskMBPerGenerated30DaysAtMillion": 66.66666666666666,
+    "networkGBitAt10MBPerVideo": 0.9259259259259259,
+    "networkGBitAt100MBPerVideo": 9.25925925925926
+  },
+  "counterexamples": [
+    {
+      "label": "分摊期为0",
+      "valid": true,
+      "total": "Infinity",
+      "unit": "Infinity",
+      "details": [
+        {
+          "name": "AI Token",
+          "monthly": "77846"
+        },
+        {
+          "name": "机柜及电费",
+          "monthly": "18000"
+        },
+        {
+          "name": "5G机房网络带宽",
+          "monthly": "5000"
+        },
+        {
+          "name": "90台生产服务器",
+          "monthly": "18750"
+        },
+        {
+          "name": "SSD硬盘",
+          "monthly": "10000"
+        },
+        {
+          "name": "机械硬盘",
+          "monthly": "6666.666666666667"
+        },
+        {
+          "name": "应用服务器",
+          "monthly": "Infinity"
+        },
+        {
+          "name": "存储机头（不含硬盘）",
+          "monthly": "null"
+        }
+      ]
+    },
+    {
+      "label": "SSD占比120%",
+      "valid": true,
+      "total": "177929.3333333333",
+      "unit": "0.4849014041926655",
+      "details": [
+        {
+          "name": "AI Token",
+          "monthly": "77846"
+        },
+        {
+          "name": "机柜及电费",
+          "monthly": "18000"
+        },
+        {
+          "name": "5G机房网络带宽",
+          "monthly": "5000"
+        },
+        {
+          "name": "90台生产服务器",
+          "monthly": "18750"
+        },
+        {
+          "name": "SSD硬盘",
+          "monthly": "60000"
+        },
+        {
+          "name": "机械硬盘",
+          "monthly": "-1666.6666666666663"
+        },
+        {
+          "name": "应用服务器",
+          "monthly": "null"
+        },
+        {
+          "name": "存储机头（不含硬盘）",
+          "monthly": "null"
+        }
+      ]
+    },
+    {
+      "label": "统计月数0",
+      "valid": true,
+      "total": "Infinity",
+      "unit": "NaN",
+      "details": [
+        {
+          "name": "AI Token",
+          "monthly": "Infinity"
+        },
+        {
+          "name": "机柜及电费",
+          "monthly": "18000"
+        },
+        {
+          "name": "5G机房网络带宽",
+          "monthly": "5000"
+        },
+        {
+          "name": "90台生产服务器",
+          "monthly": "18750"
+        },
+        {
+          "name": "SSD硬盘",
+          "monthly": "10000"
+        },
+        {
+          "name": "机械硬盘",
+          "monthly": "6666.666666666667"
+        },
+        {
+          "name": "应用服务器",
+          "monthly": "null"
+        },
+        {
+          "name": "存储机头（不含硬盘）",
+          "monthly": "null"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "baselineIndependent": true,
+    "allTenTiersIndependent": true,
+    "existingTargetedTests": "10/10 passed"
+  }
+}

@@ -258,11 +258,44 @@ html{scroll-padding-top:154px}.modebar{border-top:1px solid var(--line)}.mode-in
   .cost-entrance { break-inside:avoid; }
   [data-mode="costs"] .cost-controls { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Wanyu revenue research: scoped additions. */
+body[data-mode="accessible"] .wanyu-row{margin-top:24px}
+body[data-mode="accessible"] .model-input{width:86px;min-height:38px;padding:7px 8px;text-align:right;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper);font:inherit}
+body[data-mode="accessible"] .wanyu-wrap{min-width:850px;white-space:normal}
+body[data-mode="accessible"] .wanyu-wrap td{white-space:normal;text-align:left;min-width:175px;vertical-align:top;line-height:1.8}
+body[data-mode="accessible"] .wanyu-wrap th{text-align:left}
+body[data-mode="accessible"] .formula p,body[data-mode="accessible"] .panel>p{font-size:12px;line-height:1.9;color:var(--muted)}
+body[data-mode="accessible"] .formula code{font-family:inherit}
+body[data-mode="accessible"] .source-item{border-bottom:1px solid var(--line);padding-bottom:12px}
+body[data-mode="accessible"] .source-item a{color:var(--teal);font-weight:550}
+body[data-mode="accessible"] .source-item small{display:block;margin-top:5px}
+body[data-mode="accessible"] .nav{gap:18px}
+body[data-mode="accessible"] .mode-label{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){body[data-mode="accessible"] .lab-top{grid-template-columns:1fr}body[data-mode="accessible"] .mode-inner .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}body[data-mode="accessible"] .mode-inner .nav a{flex-shrink:0}body[data-mode="accessible"] .scenario-cards{grid-template-columns:1fr}body[data-mode="accessible"] .scenario-card+.scenario-card{border-left:0;border-top:1px solid var(--line)}}
+@media print{body[data-mode="accessible"] .model-input{border:0;width:70px;padding:0}body[data-mode="accessible"] .scenario-cards{display:block}body[data-mode="accessible"] .scenario-card{display:inline-block;width:32%;vertical-align:top}body[data-mode="accessible"] .table-scroll{overflow:visible}body[data-mode="accessible"] .wanyu-wrap{min-width:0}body[data-mode="accessible"] .wanyu-wrap td{min-width:0}body[data-mode="accessible"] .panel:has(table){break-inside:auto}body[data-mode="accessible"] thead{display:table-header-group}body[data-mode="accessible"] tr{break-inside:avoid}body[data-mode="accessible"] .lab-top,body[data-mode="accessible"] .controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{
+ body[data-mode="accessible"] .section{padding-top:24px}
+ body[data-mode="accessible"] #forecast{break-before:page}
+ body[data-mode="accessible"] #forecast .panel,body[data-mode="accessible"] #membership .panel{break-inside:avoid}
+ body[data-mode="accessible"] #sources{break-before:auto}
+ body[data-mode="accessible"] #sourceList{break-inside:auto}
+ body[data-mode="accessible"] .source-item{break-inside:avoid}
+ body[data-mode="accessible"] #sourceList h3{break-after:avoid}
+ body[data-mode="accessible"] .footer{display:none}
+ body[data-mode="accessible"] .panel{padding:14px}
+ body[data-mode="accessible"] .data-table td,body[data-mode="accessible"] .data-table th{padding:8px 10px}
+ body[data-mode="accessible"] .source-item{font-size:10px;padding-bottom:8px;margin:8px 0}
+}
+@media print{body[data-mode="accessible"] #forecast{break-before:auto}body[data-mode="accessible"] .formula-grid{break-inside:avoid}}
+@media print{body[data-mode="accessible"] .model-input{min-height:0;height:18px;font-size:10px;line-height:1.2}body[data-mode="accessible"] .scenario-card{padding:12px}body[data-mode="accessible"] .formula{padding:12px}}
+@media print{body[data-mode="accessible"] #model>.formula-grid{display:none}}
 </style>
 </head>
 <body data-mode="finance">
 <noscript><div class="noscript">请启用 JavaScript 查看图表与交互测算。资料可直接阅读，本报告无需联网。</div></noscript>
-<header class="topbar"><div class="topinner"><a class="brand" href="AI电商商业报告.html" aria-label="返回项目入口"><span class="brand-mark">AI</span> 电商商业研究</a><nav class="mode-switch" aria-label="切换研究板块"><a href="当前模式.html" aria-current="page">星迹模式</a><a href="无障碍模式.html">万域 AI 电商模式</a><a href="成本模块.html">成本模块</a></nav><button class="btn" id="printBtn" aria-label="打印 / 保存 PDF" title="打印 / 保存 PDF">打印 / 保存 PDF ↗</button></div><div class="modebar"><div class="mode-inner"><a class="mode-page-link" href="AI电商商业报告.html">← 项目入口</a><div class="mode-label">正在查看<b>第一板块 / 现有业务</b></div><nav class="nav" aria-label="本板块章节"><a href="#overview">业务模式</a><a href="#finance">财务模型</a><a href="#pricing">定价边界</a><a href="#actions">验证计划</a><a href="#sources">口径与资料</a></nav></div></div><div class="progress" id="readProgress"></div></header>
+<header class="topbar"><div class="topinner"><a class="brand" href="AI电商商业报告.html" aria-label="返回项目入口"><span class="brand-mark">AI</span> 电商商业研究</a><nav class="mode-switch" aria-label="切换研究板块"><a href="当前模式.html" aria-current="page">星迹模式</a><a href="无障碍模式.html">万域 AI 电商模式</a><a href="成本模块.html">成本模块</a><a href="规模成本.html">规模成本</a></nav><button class="btn" id="printBtn" aria-label="打印 / 保存 PDF" title="打印 / 保存 PDF">打印 / 保存 PDF ↗</button></div><div class="modebar"><div class="mode-inner"><a class="mode-page-link" href="AI电商商业报告.html">← 项目入口</a><div class="mode-label">正在查看<b>第一板块 / 现有业务</b></div><nav class="nav" aria-label="本板块章节"><a href="#overview">业务模式</a><a href="#finance">财务模型</a><a href="#pricing">定价边界</a><a href="#actions">验证计划</a><a href="#sources">口径与资料</a></nav></div></div><div class="progress" id="readProgress"></div></header>
 <main class="shell" id="top"><section class="hero">
 <div class="hero-grid"><div><div class="eyebrow">01 / CURRENT BUSINESS MODEL</div><h1>当前模式<br>视频售卖与<span>佣金模型</span></h1><p class="hero-copy">沿用现有业务：平台生成视频，剪辑手采购并发布，商品成交后按原比例分配佣金。聚焦现有数据、财务与定价。</p><div class="hero-tags"><span class="tag">2026 年 11 月 18 日</span><span class="tag">人民币 · CNY</span><span class="tag green">第一板块 · 现有业务</span></div></div><aside class="hero-aside"><div class="mini-label">视频售卖 / 双方均为正贡献的历史价格区间</div><div class="big">0.4310–0.5394 <small>元 / 条</small></div><p>严格位于区间内，且尚未覆盖其他经营费用。</p><div id="heroBand"></div><div class="hero-range"><div><span class="mini-label">候选试跑区间</span><strong>0.45–0.49 元</strong></div><div><span class="mini-label">平台 + 剪辑手合计缓冲</span><strong>0.1084 元 / 条</strong></div></div></aside></div>
 <div class="kpis"><div class="kpi"><div class="kpi-label"><i class="dot"></i> 历史支付 GMV · 90 天</div><strong>2,158.25<small>万元</small></strong><p>转述汇总数据，非后台账单核验</p></div><div class="kpi"><div class="kpi-label">成功生成 → 领取</div><strong>58.00<small>%</small></strong><p>81.13 万条成功生成 · 47.05 万条领取</p></div><div class="kpi"><div class="kpi-label">双方合计贡献 · 90 天</div><strong>5.10<small>万元</small></strong><p>剪辑佣金 − 全部成功生成成本</p></div><div class="kpi"><div class="kpi-label">剪辑手 / 渠道商佣金分成</div><strong>70<small>%</small> / 30<small>%</small></strong><p>平台按视频售卖收费，沿用原分配方式</p></div></div>
@@ -382,7 +415,7 @@ function restoreDraft(ids,state={}){
 function initReport({renderAll,snapshot,ids,state={},api,persistDraft=true}){
   const save=()=>{try{sessionStorage.setItem('ai-commerce:'+DATA.mode+':v1',JSON.stringify({inputs:Object.fromEntries(ids.map(id=>[id,$(id).value])),state}));}catch{}};
   if(persistDraft){document.addEventListener('input',save);document.addEventListener('change',save);document.addEventListener('click',e=>{if(e.target.closest('[data-scenario],[data-period],#resetFinance,#resetAds'))save();});window.addEventListener('pagehide',save);}
-  $('downloadSnapshot').addEventListener('click',()=>download(DATA.name+'_当前模型.json',JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8'));
+  $('downloadSnapshot')?.addEventListener('click',()=>download(DATA.name+'_当前模型.json',JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8'));
   $('printBtn').addEventListener('click',()=>window.print());$('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
   const tooltip=$('tooltip');document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el){tooltip.textContent=el.dataset.tip;tooltip.style.display='block';}});document.addEventListener('pointermove',e=>{if(tooltip.style.display==='block'){const box=tooltip.getBoundingClientRect();tooltip.style.left=Math.max(8,Math.min(window.innerWidth-box.width-12,e.clientX+14))+'px';tooltip.style.top=Math.max(8,Math.min(window.innerHeight-box.height-12,e.clientY+14))+'px';}});document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))tooltip.style.display='none';});document.addEventListener('scroll',()=>{tooltip.style.display='none';const max=document.documentElement.scrollHeight-window.innerHeight;$('readProgress').style.width=(max?window.scrollY/max*100:0)+'%';},{passive:true});
   const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav a').forEach(a=>{const active=a.hash==='#'+e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-10% 0px -65% 0px',threshold:0});document.querySelectorAll('main>section[id]').forEach(s=>observer.observe(s));

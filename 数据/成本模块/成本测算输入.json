@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-18",
+  "reviewed_at": "2026-11-19",
   "period": "最近一个月，具体起止日期未提供",
   "currency": "CNY",
   "inputs": {
@@ -20,15 +20,13 @@
     "rackMonthlyPrice": 4500,
     "bandwidthG": 5,
     "bandwidthMonthly": 5000,
-    "cloudFixedAnnual": null,
-    "dataWorksAnnual": null,
-    "otherCloudMonthly": null,
     "applicationCapex": null,
     "storageHeadCapex": null,
     "applicationMonths": 36,
     "storageHeadMonths": 60,
     "aiResidualPct": 50,
-    "diskResidualPct": 0
+    "diskResidualPct": 0,
+    "wastePct": 20
   },
   "budget2027": {
     "bailian": 916600
@@ -40,9 +38,13 @@
     "rent": "用户提供：4柜×4500元/月已含电费；最新口径为固定5G机房带宽合计5000元/月，替换此前带宽参数",
     "missing": "用户确认应用服务器、存储机头数量或采购总额暂无，列为待补",
     "budget": "用户转述2027预算，未读取附件独立核对；预算不替代历史实际费用",
-    "depreciation": "用户确认采用：使用3年、期末残值50%；作为管理损耗测算假设，不代表已核实二手估价。服务器购入成本扣除期末残值后按36个月计算损耗"
+    "depreciation": "用户确认采用：使用3年、期末残值50%；作为管理损耗测算假设，不代表已核实二手估价。服务器购入成本扣除期末残值后按36个月计算损耗",
+    "waste": "用户补充：约20%的生成视频成果无法使用；现有费用已包含相关废片消耗，废片率主要影响每条可用视频的生产成本；默认458674条为含废片的生成总量",
+    "scope": "用户确认：云固定费用（不含DataWorks）、DataWorks及其他云按量费用不属于AI视频生产成本，移出模型；AI Token与机房固定5G带宽继续按现有口径计入"
   },
   "assumptions": [
+    "废片率默认20%，可调整且须小于100%；458674条暂按含废片的生成总量，可用量=生成量×(1−废片率)。月度总费用已含废片消耗，不重复追加20%；费用全部由可用视频承担。按条数比例估算废片分摊，未取得逐条实际耗用明细",
+    "生产成本不归集云固定费用、DataWorks及其他云按量费用；待补项仅保留应用服务器与存储机头采购额",
     "本次模型不计OSS费用；带宽统一按5G、5000元/月，归固定月费",
     "所有列示资源暂100%归集视频生产，尚无业务分配比例",
     "2PB指原始硬盘容量，1PB=1000TB，不含机头、冗余备盘及副本放大",
@@ -55,46 +57,40 @@
   ],
   "cloudResources": [
     {
-      "category": "相对固定",
-      "account": "星迹",
-      "resource": "9台ECS、14块云盘",
-      "detail": "50核/172GiB；云盘1230GiB。保持配置与容量时按固定费用摊月。"
-    },
-    {
-      "category": "相对固定",
-      "account": "星迹",
-      "resource": "RDS、Redis、Elasticsearch、MSE各1套",
-      "detail": "基础实例、订阅或包年费用固定，额外IO及弹性容量单列。"
-    },
-    {
-      "category": "相对固定",
-      "account": "万域",
-      "resource": "2台ECS、2块云盘、PolarDB-X 1套",
-      "detail": "ECS共6核/20GiB；云盘180GiB；PolarDB-X为4核8GiB、300GB。"
-    },
-    {
-      "category": "按量",
+      "category": "按量费用",
       "account": "星迹",
       "resource": "百炼 / AI Token",
-      "detail": "最近一个月Token支出77846元，按同期458674条视频计算单条成本。"
+      "detail": "最近一个月Token支出77846元，已包含废片调用；按可用视频量分摊。"
     },
     {
-      "category": "拆分固定与用量",
-      "account": "双账号",
-      "resource": "ACK/ACS、负载均衡、EIP、NAT、日志",
-      "detail": "基础实例、固定带宽归固定；弹性计算、LCU及流量归按量。ACK底层ECS避免重复计费。"
+      "category": "固定月费",
+      "account": "视频生产",
+      "resource": "4个机柜及电费",
+      "detail": "4柜×4500元/月，合计18000元/月，已含电费。"
     },
     {
-      "category": "待补及拆分",
-      "account": "未注明",
-      "resource": "DataWorks、其他中间件及第三方服务",
-      "detail": "DataWorks有一项续费缺价。订阅归固定，调用及任务用量归按量。"
+      "category": "固定月费",
+      "account": "视频生产",
+      "resource": "固定5G机房带宽",
+      "detail": "全部带宽合计5000元/月；费用已包含废片相关资源消耗。"
     },
     {
-      "category": "本次不计入",
-      "account": "星迹",
-      "resource": "4个OSS桶",
-      "detail": "原资源清单约92.04TiB，依用户最新要求移除OSS费用，不计入本模块小计。"
+      "category": "折旧损耗",
+      "account": "视频生产",
+      "resource": "90台生产服务器",
+      "detail": "采购估值135万元，按36个月、期末残值50%测算价值损耗。"
+    },
+    {
+      "category": "折旧损耗",
+      "account": "视频生产",
+      "resource": "2PB本地硬盘",
+      "detail": "SSD占20%、机械盘占80%；估值100万元，独立按60个月、期末残值0%暂估。"
+    },
+    {
+      "category": "待补设备",
+      "account": "视频生产",
+      "resource": "应用服务器、存储机头",
+      "detail": "仅补充视频生产归属的采购额；不重复包括90台生产服务器及2PB硬盘。"
     }
   ]
 }

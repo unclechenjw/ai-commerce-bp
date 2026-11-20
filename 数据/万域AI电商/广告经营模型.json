@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-19",
+  "currency": "CNY",
+  "region": "中国大陆流量的规划情景，未获联盟报价",
+  "month_days": 30,
+  "year_days": 365,
+  "dau_levels": [
+    1000,
+    5000,
+    10000,
+    50000,
+    100000,
+    200000,
+    500000,
+    1000000
+  ],
+  "scenarios": [
+    {
+      "key": "low",
+      "name": "保守",
+      "videos": 2,
+      "ads_per_video": 2,
+      "ecpm": 10,
+      "fill": 0.7,
+      "show": 0.8
+    },
+    {
+      "key": "base",
+      "name": "中性",
+      "videos": 5,
+      "ads_per_video": 2.5,
+      "ecpm": 25,
+      "fill": 0.85,
+      "show": 0.9
+    },
+    {
+      "key": "high",
+      "name": "乐观",
+      "videos": 10,
+      "ads_per_video": 3,
+      "ecpm": 50,
+      "fill": 0.95,
+      "show": 0.95
+    }
+  ],
+  "defaults": {
+    "basis": "observed",
+    "eligible": 100,
+    "paid": 0,
+    "cap": 30,
+    "memberDays": 26,
+    "memberIntensity": 1.5,
+    "fee": 5,
+    "incremental": 3,
+    "price": 19.9
+  },
+  "assumptions": "eCPM 10/25/50元、填充率、展示成功率、参与率、频控和会员参数均为规划假设，非行业统一标准或万域实测。eCPM为开发者端每千次有效展示的收入，联盟已扣部分不重复扣除；税费及运营成本另计。",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Google AdMob：eCPM 定义",
+      "url": "https://support.google.com/admob/table/16327896?hl=en",
+      "supports": "eCPM＝收入÷展示量×1,000；本文采用相同计量公式，不将海外报价当作国内单价。"
+    },
+    {
+      "id": "S2",
+      "title": "穿山甲：代码位、广告位及激励视频创建",
+      "url": "https://www.csjplatform.com/supportcenter/5355",
+      "supports": "激励视频广告形态与接入；展示、视频播放、奖励验证须分开记录。"
+    },
+    {
+      "id": "S3",
+      "title": "穿山甲：Android 激励视频回调说明",
+      "url": "https://www.csjplatform.com/en/supportcenter/5399",
+      "supports": "奖励验证回调不代表是否计费等广告业务指标；展示、播放、奖励和结算分开记录。"
+    },
+    {
+      "id": "S4",
+      "title": "Google：提供奖励的广告单元政策",
+      "url": "https://support.google.com/admob/answer/7313578?hl=en",
+      "supports": "使用其广告服务时需明确告知奖励、自愿选择，拒绝不得影响正常使用；其他联盟按其协议实施。"
+    },
+    {
+      "id": "S5",
+      "title": "Google AdMob：激励插页广告说明",
+      "url": "https://support.google.com/admob/answer/9884467?hl=en",
+      "supports": "自然过渡点的广告形式及展示前告知与跳过选项；本文据此区分插页与激励场景。"
+    },
+    {
+      "id": "S6",
+      "title": "剪映：创作工具官网",
+      "url": "https://www.jianying.com/",
+      "supports": "素材、模板、AI创作工具等产品能力参考；本文新增广告位及套餐均为万域设计建议，非剪映在售价格或实际广告策略。"
+    }
+  ]
+}

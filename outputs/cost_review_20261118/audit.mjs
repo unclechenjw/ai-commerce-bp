@@ -47,6 +47,6 @@ p.getRange('B31').values=[[360000]];p.getRange('B33').values=[[0]];book.recalcul
 const invalidMonths=capture();
 const paidSensitivity=[1,.8,.58,.5].map(rate=>({assumedPaidShare:rate,knownCostPerPaid:base.unit/rate,tokenPerPaid:base.views.token.unit/rate}));
 const sensitivity={per10000Monthly:10000/base.monthlyVideos,per100000Annual:100000/12/base.monthlyVideos,serverResidualZero:model({aiResidualPct:0}).unit,capacity125:model({rawFactor:1.25}).unit,paidSensitivity,budgetShortfall:n.token/n.months*12-source.budget2027.bailian};
-const result={reviewDate:'2026-11-18',independent,webBaseline:base,sourceAndHtmlAligned:true,metricsAligned:true,xlsx:{baseline,supplemented,otherCloud,completeZero,invalidMonths,formulaErrors:errors.ndjson},webCases,sensitivity};
+const result={reviewDate:'2026-11-19',sourceVersionDate:source.reviewed_at,independent,webBaseline:base,sourceAndHtmlAligned:true,metricsAligned:true,xlsx:{baseline,supplemented,otherCloud,completeZero,invalidMonths,formulaErrors:errors.ndjson},webCases,sensitivity};
 await fs.writeFile(new URL('audit-results.json',import.meta.url),JSON.stringify(result,null,2));
 console.log(JSON.stringify({baseline:{monthly:base.total,unit:base.unit,cash:base.cash,annual:base.annual},supplemented:{web:model({cloudFixedAnnual:120000,applicationCapex:360000}).combined,excelB22:supplemented.B22,excelB26:supplemented.B26,excelB30:supplemented.B30},invalidHiddenMonths:webCases.invalidHiddenMonths,invalidHiddenShare:webCases.invalidHiddenShare,sensitivity},null,2));

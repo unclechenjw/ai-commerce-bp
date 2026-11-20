@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-11-19",
+  "tiers": [1000,5000,10000,15000,20000,50000,100000,200000,500000,1000000],
+  "defaults": {
+    "period": "day", "basis": "generated", "days": 30,
+    "efficiencyPct": 100, "reservePct": 0,
+    "rackMode": "proportional", "retainFleet": 0,
+    "storageMode": "fixed", "bandwidthMode": "fixed",
+    "interestPct": 5, "capitalPct": 100, "prepayMonths": 1,
+    "extraFixed": null, "extraUnit": null, "marginPct": 30
+  },
+  "reference": {
+    "file": "AI视频生产_八档全维度成本报表_含资金利息.xlsx",
+    "role": "借鉴分档结构及资金成本假设；当前生产数据来自成本测算输入.json",
+    "dailyTiers": "分档完整成本表!B6:I6",
+    "days": "参数与口径!B2 = 30",
+    "interest": "参数与口径!B25 = 5%（假设，非实际贷款报价）",
+    "prepay": "参数与口径!B26 = 1个月",
+    "capital": "参数与口径!B27 = 100%",
+    "notAdopted": "旧32台、14000条/天、40%损耗、998元/天、旧采购价、提纯费用、数据库/ECS与直播存储配置均不迁入当前基准"
+  }
+}

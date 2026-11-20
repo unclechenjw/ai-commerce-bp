@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="AI 电商商业研究：当前模式、无障碍模式与独立成本模块。">
+<meta name="description" content="AI 电商商业研究：星迹模式、万域 AI 电商与独立成本模块。">
 <title>项目入口 · AI 电商商业研究</title>
 <style>
 :root{--bg:#f7fafb;--paper:#fff;--ink:#293849;--muted:#71808e;--line:#e7edf1;--teal:#248573;--teal-light:#eaf7f2;--navy:#4d79c7;--sage:#bac8d2;--amber:#ad7628;--red:#bf5e71;--red-light:#fceff2;--chart-mint:#40aa94;--chart-blue:#608ed8;--chart-lavender:#9780cf;--chart-amber:#e1b364;--chart-coral:#dc8b9b;--chart-track:#f0f4f7;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -258,10 +258,43 @@ html{scroll-padding-top:154px}.modebar{border-top:1px solid var(--line)}.mode-in
   .cost-entrance { break-inside:avoid; }
   [data-mode="costs"] .cost-controls { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Wanyu revenue research: scoped additions. */
+body[data-mode="accessible"] .wanyu-row{margin-top:24px}
+body[data-mode="accessible"] .model-input{width:86px;min-height:38px;padding:7px 8px;text-align:right;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper);font:inherit}
+body[data-mode="accessible"] .wanyu-wrap{min-width:850px;white-space:normal}
+body[data-mode="accessible"] .wanyu-wrap td{white-space:normal;text-align:left;min-width:175px;vertical-align:top;line-height:1.8}
+body[data-mode="accessible"] .wanyu-wrap th{text-align:left}
+body[data-mode="accessible"] .formula p,body[data-mode="accessible"] .panel>p{font-size:12px;line-height:1.9;color:var(--muted)}
+body[data-mode="accessible"] .formula code{font-family:inherit}
+body[data-mode="accessible"] .source-item{border-bottom:1px solid var(--line);padding-bottom:12px}
+body[data-mode="accessible"] .source-item a{color:var(--teal);font-weight:550}
+body[data-mode="accessible"] .source-item small{display:block;margin-top:5px}
+body[data-mode="accessible"] .nav{gap:18px}
+body[data-mode="accessible"] .mode-label{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){body[data-mode="accessible"] .lab-top{grid-template-columns:1fr}body[data-mode="accessible"] .mode-inner .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}body[data-mode="accessible"] .mode-inner .nav a{flex-shrink:0}body[data-mode="accessible"] .scenario-cards{grid-template-columns:1fr}body[data-mode="accessible"] .scenario-card+.scenario-card{border-left:0;border-top:1px solid var(--line)}}
+@media print{body[data-mode="accessible"] .model-input{border:0;width:70px;padding:0}body[data-mode="accessible"] .scenario-cards{display:block}body[data-mode="accessible"] .scenario-card{display:inline-block;width:32%;vertical-align:top}body[data-mode="accessible"] .table-scroll{overflow:visible}body[data-mode="accessible"] .wanyu-wrap{min-width:0}body[data-mode="accessible"] .wanyu-wrap td{min-width:0}body[data-mode="accessible"] .panel:has(table){break-inside:auto}body[data-mode="accessible"] thead{display:table-header-group}body[data-mode="accessible"] tr{break-inside:avoid}body[data-mode="accessible"] .lab-top,body[data-mode="accessible"] .controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{
+ body[data-mode="accessible"] .section{padding-top:24px}
+ body[data-mode="accessible"] #forecast{break-before:page}
+ body[data-mode="accessible"] #forecast .panel,body[data-mode="accessible"] #membership .panel{break-inside:avoid}
+ body[data-mode="accessible"] #sources{break-before:auto}
+ body[data-mode="accessible"] #sourceList{break-inside:auto}
+ body[data-mode="accessible"] .source-item{break-inside:avoid}
+ body[data-mode="accessible"] #sourceList h3{break-after:avoid}
+ body[data-mode="accessible"] .footer{display:none}
+ body[data-mode="accessible"] .panel{padding:14px}
+ body[data-mode="accessible"] .data-table td,body[data-mode="accessible"] .data-table th{padding:8px 10px}
+ body[data-mode="accessible"] .source-item{font-size:10px;padding-bottom:8px;margin:8px 0}
+}
+@media print{body[data-mode="accessible"] #forecast{break-before:auto}body[data-mode="accessible"] .formula-grid{break-inside:avoid}}
+@media print{body[data-mode="accessible"] .model-input{min-height:0;height:18px;font-size:10px;line-height:1.2}body[data-mode="accessible"] .scenario-card{padding:12px}body[data-mode="accessible"] .formula{padding:12px}}
+@media print{body[data-mode="accessible"] #model>.formula-grid{display:none}}
 </style>
 </head>
 <body>
-<div class="landing"><header class="landing-header"><div class="topinner"><a class="brand" href="AI电商商业报告.html"><span class="brand-mark">AI</span> 电商商业研究</a><nav class="mode-switch" aria-label="切换研究板块"><a href="当前模式.html">星迹模式</a><a href="无障碍模式.html">万域 AI 电商模式</a><a href="成本模块.html">成本模块</a></nav><span class="landing-meta">项目研究 / 2026.11.18</span></div></header><main class="landing-main"><div class="landing-hero"><div><div class="eyebrow">AI E-COMMERCE / RESEARCH PROJECT</div><h1>研究商业模式，<br>算清生产成本。</h1></div><p class="landing-intro">两套业务方案分别研究，生产成本单独核算。选择一个板块进入，查看业务关系、收益测算或成本明细。</p></div><div class="entrances"><article class="entrance"><div class="entrance-top"><span class="entrance-no">01 / CURRENT MODEL</span><span class="tag green">现有业务</span></div><h2>当前模式</h2><p class="entrance-description">保留现有视频售卖业务与三方收益关系，继续研究财务模型、定价边界与经营空间。</p><div class="entrance-points"><span class="entrance-point">视频售卖</span><span class="entrance-point">成交佣金</span><span class="entrance-point">财务与定价</span></div><div class="entrance-note">资料基础：现有财务底稿、历史 90 天汇总及原有业务假设。</div><a class="entrance-link" href="当前模式.html">进入第一板块 · 当前模式 <span aria-hidden="true">→</span></a></article><article class="entrance accessible"><div class="entrance-top"><span class="entrance-no">02 / ACCESSIBLE MODEL</span><span class="tag green">仅广告收益分成</span></div><h2>无障碍模式</h2><p class="entrance-description">仅按约定比例分取广告收益，围绕收入基数、分成比例与结算安排确认合作。</p><div class="entrance-points"><span class="entrance-point">广告收益</span><span class="entrance-point">约定比例</span><span class="entrance-point">按期结算</span></div><div class="entrance-note">按本次填写的广告收入与比例试算分成金额。</div><a class="entrance-link" href="无障碍模式.html">进入第二板块 · 无障碍模式 <span aria-hidden="true">→</span></a></article></div><article class="entrance cost-entrance"><div><div class="entrance-top"><span class="entrance-no">03 / PRODUCTION COST</span><span class="tag">含估算与待补项</span></div><h2>成本模块</h2><p class="entrance-description">分别核算仅AI Token的成片成本、固定月费及折旧损耗，再展示合并结果；机房带宽按固定5G、5,000元/月计入。</p><div class="entrance-points"><span class="entrance-point">固定 / 按量</span><span class="entrance-point">折旧损耗</span><span class="entrance-point">单条视频成本</span></div></div><div class="cost-entrance-aside"><span class="mini-label">Token + 固定成本 · 基准估算</span><strong>0.2971 <small>元 / 条</small></strong><p>最近一个月样本：约13.63万元/月；服务器按3年、期末残值50%测算；云费等待补。</p><a class="entrance-link" href="成本模块.html">进入第三板块 · 成本模块 <span aria-hidden="true">→</span></a></div></article><div class="landing-caption"><p>三个板块分别维护资料、参数和模型导出。</p><p>成本模块与历史业务模型的统计范围尚待对齐。</p></div></main><footer class="landing-footer">AI 电商商业研究 · 项目入口 · 两套业务方案与独立成本模块</footer></div>
+<div class="landing"><header class="landing-header"><div class="topinner"><a class="brand" href="AI电商商业报告.html"><span class="brand-mark">AI</span> 电商商业研究</a><nav class="mode-switch" aria-label="切换研究板块"><a href="当前模式.html">星迹模式</a><a href="无障碍模式.html">万域 AI 电商模式</a><a href="成本模块.html">成本模块</a><a href="规模成本.html">规模成本</a></nav><span class="landing-meta">项目研究 / 2026.11.19</span></div></header><main class="landing-main"><div class="landing-hero"><div><div class="eyebrow">AI E-COMMERCE / RESEARCH PROJECT</div><h1>研究商业模式，<br>算清生产成本。</h1></div><p class="landing-intro">两套业务方案分别研究，生产成本单独核算。选择一个板块进入，查看业务关系、收益测算或成本明细。</p></div><div class="entrances"><article class="entrance"><div class="entrance-top"><span class="entrance-no">01 / CURRENT MODEL</span><span class="tag green">现有业务</span></div><h2>当前模式</h2><p class="entrance-description">保留现有视频售卖业务与三方收益关系，继续研究财务模型、定价边界与经营空间。</p><div class="entrance-points"><span class="entrance-point">视频售卖</span><span class="entrance-point">成交佣金</span><span class="entrance-point">财务与定价</span></div><div class="entrance-note">资料基础：现有财务底稿、历史 90 天汇总及原有业务假设。</div><a class="entrance-link" href="当前模式.html">进入第一板块 · 当前模式 <span aria-hidden="true">→</span></a></article><article class="entrance accessible"><div class="entrance-top"><span class="entrance-no">02 / WANYU AI COMMERCE</span><span class="tag green">广告营收与去广告会员</span></div><h2>万域 AI 电商</h2><p class="entrance-description">研究视频剪辑 APP 的广告入口、单用户价值、八级日活营收，以及去广告会员定价与商业优化。</p><div class="entrance-points"><span class="entrance-point">广告收益</span><span class="entrance-point">DAU 预测</span><span class="entrance-point">会员定价</span></div><div class="entrance-note">三档情景测算，支持调整广告单价、频控与会员结构；保留合作分成试算。</div><a class="entrance-link" href="无障碍模式.html">进入第二板块 · 万域 AI 电商 <span aria-hidden="true">→</span></a></article></div><article class="entrance cost-entrance"><div><div class="entrance-top"><span class="entrance-no">03 / PRODUCTION COST</span><span class="tag">含估算与待补项</span></div><h2>成本模块</h2><p class="entrance-description">分别核算仅AI Token的成片成本、固定月费及折旧损耗，再展示合并结果；机房带宽按固定5G、5,000元/月计入。</p><div class="entrance-points"><span class="entrance-point">固定 / 按量</span><span class="entrance-point">折旧损耗</span><span class="entrance-point">单条视频成本</span></div></div><div class="cost-entrance-aside"><span class="mini-label">Token + 固定成本 · 基准估算</span><strong>0.2971 <small>元 / 条</small></strong><p>最近一个月样本：约13.63万元/月；服务器按3年、期末残值50%测算；云费等待补。</p><a class="entrance-link" href="成本模块.html">进入第三板块 · 成本模块 <span aria-hidden="true">→</span></a></div></article><article class="entrance cost-entrance"><div><div class="entrance-top"><span class="entrance-no">04 / CAPACITY & UNIT COST</span><span class="tag">按当前90台样本推算</span></div><h2>规模成本</h2><p class="entrance-description">从日产1,000条到100万条，比较服务器台数、机柜规模、设备投入、月度付款与单条成本。可调整效率、废片率、计费方式及资金成本。</p><div class="entrance-points"><span class="entrance-point">十档产量</span><span class="entrance-point">服务器同比增减</span><span class="entrance-point">资金与成本明细</span></div></div><div class="cost-entrance-aside"><span class="mini-label">日报、月报与可用量可切换</span><p>当前生产数据 + 附件结构。含可编辑公式Excel与当前试算导出。</p><a class="entrance-link" href="规模成本.html">进入第四板块 · 规模成本 <span aria-hidden="true">→</span></a></div></article><div class="landing-caption"><p>四个板块分别展示业务、当前成本与规模测算。</p><p>成本模块与历史业务模型的统计范围尚待对齐。</p></div></main><footer class="landing-footer">AI 电商商业研究 · 项目入口 · 两套业务方案与独立成本模块</footer></div>
 
 </body>
 </html>

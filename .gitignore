@@ -12,6 +12,7 @@ __pycache__/
 venv/
 .pytest_cache/
 .cache/
+/dist/
 
 # 本地配置和密钥
 .env

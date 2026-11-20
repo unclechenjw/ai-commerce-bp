@@ -1,0 +1,335 @@
+{
+  "name": "万域 AI 电商",
+  "reportDate": "2026-11-19",
+  "currency": "CNY",
+  "assumptions": "eCPM 10/25/50元、填充率、展示成功率、参与率、频控和会员参数均为规划假设，非行业统一标准或万域实测。eCPM为开发者端每千次有效展示的收入，联盟已扣部分不重复扣除；税费及运营成本另计。",
+  "inputs": {
+    "basis": "observed",
+    "eligiblePercent": 100,
+    "paidPercent": 0,
+    "adCap": 30,
+    "monthDays": 30,
+    "memberDays": 26,
+    "memberIntensity": 1.5,
+    "paymentFee": 5,
+    "incrementalCost": 3,
+    "memberPrice": 19.9,
+    "scenarios": [
+      {
+        "key": "low",
+        "name": "保守",
+        "videos": 2,
+        "ads_per_video": 2,
+        "ecpm": 10,
+        "fill": 0.7,
+        "show": 0.8
+      },
+      {
+        "key": "base",
+        "name": "中性",
+        "videos": 5,
+        "ads_per_video": 2.5,
+        "ecpm": 25,
+        "fill": 0.85,
+        "show": 0.9
+      },
+      {
+        "key": "high",
+        "name": "乐观",
+        "videos": 10,
+        "ads_per_video": 3,
+        "ecpm": 50,
+        "fill": 0.95,
+        "show": 0.95
+      }
+    ]
+  },
+  "results": [
+    {
+      "key": "low",
+      "name": "保守",
+      "videos": 2,
+      "ads_per_video": 2,
+      "ecpm": 10,
+      "fill": 0.7,
+      "show": 0.8,
+      "opportunities": 4,
+      "beforeCap": 4,
+      "impressions": 4,
+      "daily": 0.04,
+      "monthly": 1.2,
+      "annual": 14.6,
+      "arpdau": 0.04,
+      "candidateImpressions": 6,
+      "lostAds": 1.56,
+      "breakEven": 4.800000000000001,
+      "contribution": 14.344999999999999
+    },
+    {
+      "key": "base",
+      "name": "中性",
+      "videos": 5,
+      "ads_per_video": 2.5,
+      "ecpm": 25,
+      "fill": 0.85,
+      "show": 0.9,
+      "opportunities": 12.5,
+      "beforeCap": 12.5,
+      "impressions": 12.5,
+      "daily": 0.3125,
+      "monthly": 9.375,
+      "annual": 114.0625,
+      "arpdau": 0.3125,
+      "candidateImpressions": 18.75,
+      "lostAds": 12.1875,
+      "breakEven": 15.98684210526316,
+      "contribution": 3.7174999999999976
+    },
+    {
+      "key": "high",
+      "name": "乐观",
+      "videos": 10,
+      "ads_per_video": 3,
+      "ecpm": 50,
+      "fill": 0.95,
+      "show": 0.95,
+      "opportunities": 30,
+      "beforeCap": 30,
+      "impressions": 30,
+      "daily": 1.5,
+      "monthly": 45,
+      "annual": 547.5,
+      "arpdau": 1.5,
+      "candidateImpressions": 30,
+      "lostAds": 39,
+      "breakEven": 44.21052631578947,
+      "contribution": -23.095000000000002
+    }
+  ],
+  "forecast": [
+    {
+      "dau": 1000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 40,
+          "monthly": 1200,
+          "annual": 14600
+        },
+        {
+          "name": "中性",
+          "daily": 312.5,
+          "monthly": 9375,
+          "annual": 114062.5
+        },
+        {
+          "name": "乐观",
+          "daily": 1500,
+          "monthly": 45000,
+          "annual": 547500
+        }
+      ]
+    },
+    {
+      "dau": 5000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 200,
+          "monthly": 6000,
+          "annual": 73000
+        },
+        {
+          "name": "中性",
+          "daily": 1562.5,
+          "monthly": 46875,
+          "annual": 570312.5
+        },
+        {
+          "name": "乐观",
+          "daily": 7500,
+          "monthly": 225000,
+          "annual": 2737500
+        }
+      ]
+    },
+    {
+      "dau": 10000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 400,
+          "monthly": 12000,
+          "annual": 146000
+        },
+        {
+          "name": "中性",
+          "daily": 3125,
+          "monthly": 93750,
+          "annual": 1140625
+        },
+        {
+          "name": "乐观",
+          "daily": 15000,
+          "monthly": 450000,
+          "annual": 5475000
+        }
+      ]
+    },
+    {
+      "dau": 50000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 2000,
+          "monthly": 60000,
+          "annual": 730000
+        },
+        {
+          "name": "中性",
+          "daily": 15625,
+          "monthly": 468750,
+          "annual": 5703125
+        },
+        {
+          "name": "乐观",
+          "daily": 75000,
+          "monthly": 2250000,
+          "annual": 27375000
+        }
+      ]
+    },
+    {
+      "dau": 100000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 4000,
+          "monthly": 120000,
+          "annual": 1460000
+        },
+        {
+          "name": "中性",
+          "daily": 31250,
+          "monthly": 937500,
+          "annual": 11406250
+        },
+        {
+          "name": "乐观",
+          "daily": 150000,
+          "monthly": 4500000,
+          "annual": 54750000
+        }
+      ]
+    },
+    {
+      "dau": 200000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 8000,
+          "monthly": 240000,
+          "annual": 2920000
+        },
+        {
+          "name": "中性",
+          "daily": 62500,
+          "monthly": 1875000,
+          "annual": 22812500
+        },
+        {
+          "name": "乐观",
+          "daily": 300000,
+          "monthly": 9000000,
+          "annual": 109500000
+        }
+      ]
+    },
+    {
+      "dau": 500000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 20000,
+          "monthly": 600000,
+          "annual": 7300000
+        },
+        {
+          "name": "中性",
+          "daily": 156250,
+          "monthly": 4687500,
+          "annual": 57031250
+        },
+        {
+          "name": "乐观",
+          "daily": 750000,
+          "monthly": 22500000,
+          "annual": 273750000
+        }
+      ]
+    },
+    {
+      "dau": 1000000,
+      "scenarios": [
+        {
+          "name": "保守",
+          "daily": 40000,
+          "monthly": 1200000,
+          "annual": 14600000
+        },
+        {
+          "name": "中性",
+          "daily": 312500,
+          "monthly": 9375000,
+          "annual": 114062500
+        },
+        {
+          "name": "乐观",
+          "daily": 1500000,
+          "monthly": 45000000,
+          "annual": 547500000
+        }
+      ]
+    }
+  ],
+  "settlementPeriod": null,
+  "partnerShare": null,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Google AdMob：eCPM 定义",
+      "url": "https://support.google.com/admob/table/16327896?hl=en",
+      "supports": "eCPM＝收入÷展示量×1,000；本文采用相同计量公式，不将海外报价当作国内单价。"
+    },
+    {
+      "id": "S2",
+      "title": "穿山甲：代码位、广告位及激励视频创建",
+      "url": "https://www.csjplatform.com/supportcenter/5355",
+      "supports": "激励视频广告形态与接入；展示、视频播放、奖励验证须分开记录。"
+    },
+    {
+      "id": "S3",
+      "title": "穿山甲：Android 激励视频回调说明",
+      "url": "https://www.csjplatform.com/en/supportcenter/5399",
+      "supports": "奖励验证回调不代表是否计费等广告业务指标；展示、播放、奖励和结算分开记录。"
+    },
+    {
+      "id": "S4",
+      "title": "Google：提供奖励的广告单元政策",
+      "url": "https://support.google.com/admob/answer/7313578?hl=en",
+      "supports": "使用其广告服务时需明确告知奖励、自愿选择，拒绝不得影响正常使用；其他联盟按其协议实施。"
+    },
+    {
+      "id": "S5",
+      "title": "Google AdMob：激励插页广告说明",
+      "url": "https://support.google.com/admob/answer/9884467?hl=en",
+      "supports": "自然过渡点的广告形式及展示前告知与跳过选项；本文据此区分插页与激励场景。"
+    },
+    {
+      "id": "S6",
+      "title": "剪映：创作工具官网",
+      "url": "https://www.jianying.com/",
+      "supports": "素材、模板、AI创作工具等产品能力参考；本文新增广告位及套餐均为万域设计建议，非剪映在售价格或实际广告策略。"
+    }
+  ]
+}

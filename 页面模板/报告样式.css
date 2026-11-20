@@ -250,3 +250,36 @@ html{scroll-padding-top:154px}.modebar{border-top:1px solid var(--line)}.mode-in
   .cost-entrance { break-inside:avoid; }
   [data-mode="costs"] .cost-controls { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Wanyu revenue research: scoped additions. */
+body[data-mode="accessible"] .wanyu-row{margin-top:24px}
+body[data-mode="accessible"] .model-input{width:86px;min-height:38px;padding:7px 8px;text-align:right;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper);font:inherit}
+body[data-mode="accessible"] .wanyu-wrap{min-width:850px;white-space:normal}
+body[data-mode="accessible"] .wanyu-wrap td{white-space:normal;text-align:left;min-width:175px;vertical-align:top;line-height:1.8}
+body[data-mode="accessible"] .wanyu-wrap th{text-align:left}
+body[data-mode="accessible"] .formula p,body[data-mode="accessible"] .panel>p{font-size:12px;line-height:1.9;color:var(--muted)}
+body[data-mode="accessible"] .formula code{font-family:inherit}
+body[data-mode="accessible"] .source-item{border-bottom:1px solid var(--line);padding-bottom:12px}
+body[data-mode="accessible"] .source-item a{color:var(--teal);font-weight:550}
+body[data-mode="accessible"] .source-item small{display:block;margin-top:5px}
+body[data-mode="accessible"] .nav{gap:18px}
+body[data-mode="accessible"] .mode-label{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){body[data-mode="accessible"] .lab-top{grid-template-columns:1fr}body[data-mode="accessible"] .mode-inner .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}body[data-mode="accessible"] .mode-inner .nav a{flex-shrink:0}body[data-mode="accessible"] .scenario-cards{grid-template-columns:1fr}body[data-mode="accessible"] .scenario-card+.scenario-card{border-left:0;border-top:1px solid var(--line)}}
+@media print{body[data-mode="accessible"] .model-input{border:0;width:70px;padding:0}body[data-mode="accessible"] .scenario-cards{display:block}body[data-mode="accessible"] .scenario-card{display:inline-block;width:32%;vertical-align:top}body[data-mode="accessible"] .table-scroll{overflow:visible}body[data-mode="accessible"] .wanyu-wrap{min-width:0}body[data-mode="accessible"] .wanyu-wrap td{min-width:0}body[data-mode="accessible"] .panel:has(table){break-inside:auto}body[data-mode="accessible"] thead{display:table-header-group}body[data-mode="accessible"] tr{break-inside:avoid}body[data-mode="accessible"] .lab-top,body[data-mode="accessible"] .controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{
+ body[data-mode="accessible"] .section{padding-top:24px}
+ body[data-mode="accessible"] #forecast{break-before:page}
+ body[data-mode="accessible"] #forecast .panel,body[data-mode="accessible"] #membership .panel{break-inside:avoid}
+ body[data-mode="accessible"] #sources{break-before:auto}
+ body[data-mode="accessible"] #sourceList{break-inside:auto}
+ body[data-mode="accessible"] .source-item{break-inside:avoid}
+ body[data-mode="accessible"] #sourceList h3{break-after:avoid}
+ body[data-mode="accessible"] .footer{display:none}
+ body[data-mode="accessible"] .panel{padding:14px}
+ body[data-mode="accessible"] .data-table td,body[data-mode="accessible"] .data-table th{padding:8px 10px}
+ body[data-mode="accessible"] .source-item{font-size:10px;padding-bottom:8px;margin:8px 0}
+}
+@media print{body[data-mode="accessible"] #forecast{break-before:auto}body[data-mode="accessible"] .formula-grid{break-inside:avoid}}
+@media print{body[data-mode="accessible"] .model-input{min-height:0;height:18px;font-size:10px;line-height:1.2}body[data-mode="accessible"] .scenario-card{padding:12px}body[data-mode="accessible"] .formula{padding:12px}}
+@media print{body[data-mode="accessible"] #model>.formula-grid{display:none}}

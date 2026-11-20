@@ -1,0 +1,51 @@
+import {chromium} from '/Users/kevin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const root=process.cwd(),output=root+'/outputs/wanyu_20261119/';
+const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(pathToFileURL(root+'/无障碍模式.html').href);
+await page.waitForFunction(()=>document.documentElement.dataset.reportReady==='true');
+const baseline=await page.evaluate(()=>window.report.snapshot());
+const expected=[.04,.3125,1.5];
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+baseline.results.forEach((s,i)=>{close(s.daily,expected[i]);close(s.monthly,expected[i]*30);});
+assert.equal(baseline.forecast.length,8);
+baseline.forecast.forEach(r=>r.scenarios.forEach((s,i)=>{close(s.monthly,r.dau*expected[i]*30);close(s.annual,r.dau*expected[i]*365);}));
+close(baseline.results[1].lostAds,12.1875);close(baseline.results[2].lostAds,39);
+close(baseline.results[1].breakEven,15.1875/.95);
+const screenshots=[];
+async function capture(id,name){if(id)await page.locator(id).scrollIntoViewIfNeeded();else await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:output+name});screenshots.push(name);}
+await capture(null,'01-万域首屏.png');
+await capture('#forecast','02-DAU营收预测.png');
+await capture('#membershipTable','03-会员价值.png');
+await fs.writeFile(output+'基准模型.json',JSON.stringify(baseline,null,2));
+await fs.writeFile(output+'万域AI电商_基准营收预测.csv',await page.evaluate(()=>window.report.csvText()));
+const cases=[];
+await page.selectOption('#adBasis','opportunity');
+let current=await page.evaluate(()=>window.report.snapshot());
+current.results.forEach((s,i)=>close(s.daily,[.0224,.2390625,1.35375][i]));cases.push('机会口径折算正确，未重复乘完播率');
+await page.click('#resetAds');await page.fill('#eligiblePercent','80');await page.fill('#paidPercent','20');
+current=await page.evaluate(()=>window.report.snapshot());close(current.results[1].arpdau,.3125*.8*.8);close(current.results[1].lostAds,12.1875);cases.push('DAU参与率与会员占比仅作用于广告预测，不污染会员候选人反事实');
+await page.fill('#paidPercent','100');current=await page.evaluate(()=>window.report.snapshot());current.forecast.forEach(r=>r.scenarios.forEach(s=>close(s.monthly,0)));cases.push('100%活跃会员时广告收入归零');
+await page.click('#resetAds');await page.fill('#adCap','8');current=await page.evaluate(()=>window.report.snapshot());close(current.results[1].daily,.2);close(current.results[2].daily,.4);close(current.results[2].lostAds,10.4);cases.push('全局频控同时约束普通用户与付费候选人的广告反事实');
+await page.fill('#adCap','0');current=await page.evaluate(()=>window.report.snapshot());current.results.forEach(s=>close(s.daily,0));cases.push('日频控为零时收入归零');
+await page.click('#resetAds');await page.fill('#base_ecpm','40');current=await page.evaluate(()=>window.report.snapshot());close(current.results[1].daily,.5);cases.push('修改eCPM后所有预测同步');
+await page.fill('#base_ecpm','');assert.equal((await page.evaluate(()=>window.report.snapshot())).results,null);assert.ok(await page.locator('#downloadForecast').isDisabled());assert.equal(await page.locator('#forecastTable tbody tr').count(),0);cases.push('空值暂停预测并禁用导出，无误导旧值');
+await page.click('#resetAds');await page.fill('#monthDays','31');current=await page.evaluate(()=>window.report.snapshot());close(current.forecast[0].scenarios[1].monthly,9687.5);close(current.forecast[0].scenarios[1].annual,114062.5);cases.push('31天月不改变365天年额');
+await page.click('#resetAds');await page.fill('#adRevenue','100000');await page.fill('#sharePercent','20');assert.equal(await page.locator('#shareResult').innerText(),'20,000.00 元');cases.push('原合作分成逻辑保留');
+await page.fill('#sharePercent','101');assert.equal((await page.evaluate(()=>window.report.snapshot())).partnerShare,null);cases.push('非法分成比例不出结果');
+await page.click('#resetShare');await page.click('#resetAds');
+for(const [id,file] of [['#downloadForecast','交互导出.csv'],['#downloadSnapshot','交互导出.json']]){const promise=page.waitForEvent('download');await page.click(id);const download=await promise;await download.saveAs(output+file);assert.equal(await download.failure(),null);}
+assert.deepEqual(JSON.parse(await fs.readFile(output+'交互导出.json','utf8')).forecast,baseline.forecast);cases.push('CSV和JSON下载有效且结果与页面一致');
+const ids=await page.evaluate(()=>Array.from(document.querySelectorAll('[id]')).map(e=>e.id));assert.equal(new Set(ids).size,ids.length);
+const missingTargets=await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]')).filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));assert.deepEqual(missingTargets,[]);
+const layouts=[];
+for(const w of [1440,768,390]){await page.setViewportSize({width:w,height:950});await page.waitForTimeout(200);const size=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth}));assert.ok(size.width<=w+1,JSON.stringify(size));layouts.push(size);if(w===390){await capture(null,'04-手机首屏.png');await capture('#forecast','05-手机预测表.png');}}
+await page.setViewportSize({width:1440,height:1000});await page.emulateMedia({media:'print'});await page.pdf({path:output+'万域AI电商_广告与会员经营模型.pdf',format:'A4',landscape:true,printBackground:true,margin:{top:'12mm',bottom:'12mm',left:'12mm',right:'12mm'}});await page.emulateMedia({media:'screen'});
+for(const filename of ['index.html','当前模式.html','成本模块.html']){await page.goto(pathToFileURL(root+'/'+filename).href);if(filename!=='index.html')await page.waitForFunction(()=>document.documentElement.dataset.reportReady==='true');assert.equal(await page.locator('a[href="无障碍模式.html"]').count(),filename==='index.html'?2:1);}
+assert.deepEqual(errors,[]);
+await fs.writeFile(output+'验证结果.json',JSON.stringify({date:'2026-11-19',baseline:{daily:baseline.results.map(s=>s.daily),monthly:baseline.results.map(s=>s.monthly),membershipFloor:baseline.results.map(s=>s.breakEven)},forecastRows:baseline.forecast.length,financialChecks:cases,layouts,pageErrors:errors,screenshots},null,2));
+console.log(JSON.stringify({status:'PASS',cases,layouts,errors},null,2));await browser.close();

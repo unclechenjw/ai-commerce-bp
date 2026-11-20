@@ -1,0 +1,78 @@
+{
+  "/Users/kevin/Documents/ChatGPT/AI 电商商业/outputs/ai_video_cost_20261118/AI视频生产成本测算.xlsx": {
+    "sheets": [
+      "成本总览",
+      "参数与计算",
+      "云资源分类"
+    ],
+    "cachedErrors": [],
+    "sampleCells": {
+      "B20": {
+        "value": "100846",
+        "formula": "SUM(B9,B13)",
+        "type": "n"
+      },
+      "B22": {
+        "value": "136262.66666666666",
+        "formula": "SUM(B9,B21)",
+        "type": "n"
+      },
+      "E22": {
+        "value": "0.2970795525071547",
+        "formula": "C22/$C$5",
+        "type": "n"
+      },
+      "B26": {
+        "value": "136262.66666666666",
+        "formula": "SUM(B22,B24:B25)",
+        "type": "n"
+      },
+      "E26": {
+        "value": "0.2970795525071547",
+        "formula": "C26/$C$5",
+        "type": "n"
+      }
+    }
+  },
+  "/Users/kevin/Documents/ChatGPT/AI 电商商业/outputs/01a1f46f-36e5-72a3-b23d-b05461ee27af/AI视频生产_十档规模成本测算.xlsx": {
+    "sheets": [
+      "十档总览",
+      "分档成本明细",
+      "参数与来源"
+    ],
+    "cachedErrors": [],
+    "matchingOutputs": 90,
+    "sampleCells": {
+      "D14": {
+        "value": "6",
+        "formula": "IF('参数与来源'!$D$46=\"有效\",MAX(ROUNDUP(D13-0.0000000001,0),IF('参数与来源'!$D$17=1,'参数与来源'!$D$12,0)),\"参数无效\")",
+        "type": "n"
+      },
+      "D59": {
+        "value": "33771.13839749655",
+        "formula": "IF('参数与来源'!$D$46=\"有效\",SUM(D58,D54),\"参数无效\")",
+        "type": "n"
+      },
+      "D62": {
+        "value": "1.4071307665623562",
+        "formula": "IF('参数与来源'!$D$46=\"有效\",D59/D8,\"参数无效\")",
+        "type": "n"
+      },
+      "M14": {
+        "value": "5887",
+        "formula": "IF('参数与来源'!$D$46=\"有效\",MAX(ROUNDUP(M13-0.0000000001,0),IF('参数与来源'!$D$17=1,'参数与来源'!$D$12,0)),\"参数无效\")",
+        "type": "n"
+      },
+      "M59": {
+        "value": "7910434.230829884",
+        "formula": "IF('参数与来源'!$D$46=\"有效\",SUM(M58,M54),\"参数无效\")",
+        "type": "n"
+      },
+      "M62": {
+        "value": "0.3296014262845785",
+        "formula": "IF('参数与来源'!$D$46=\"有效\",M59/M8,\"参数无效\")",
+        "type": "n"
+      }
+    }
+  }
+}
