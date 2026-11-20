@@ -57,8 +57,20 @@
   </section>
 
   <section class="section" id="tiers">
-    <div class="section-head"><div><div class="section-index">03 / TEN PRODUCTION LEVELS</div><h2>十档规模成本总表</h2></div><p class="section-desc">点击档位查看逐项明细。金额按原始精度计算，表内万元展示。</p></div>
-    <div class="table-scroll scale-table-wrap"><table class="data-table scale-table"><thead><tr><th id="scaleTierHeading" scope="col">产量档位</th><th scope="col">服务器<br>台</th><th scope="col">机柜当量<br>/ 整柜</th><th scope="col">现金运营<br>万元/月</th><th scope="col">折旧损耗<br>万元/月</th><th scope="col">资金成本<br>万元/月</th><th scope="col">已知成本<br>万元/月</th><th scope="col">元/生成<br>含资金</th><th scope="col">元/可用<br>含资金</th><th scope="col">设备投入<br>万元</th><th scope="col">新增采购<br>万元</th></tr></thead><tbody id="scaleTierBody"></tbody></table></div>
+    <div class="section-head"><div><div class="section-index">03 / TEN PRODUCTION LEVELS</div><h2>十档规模成本总表</h2></div><p class="section-desc">悬停带虚线的表头查看口径，点击档位查看明细。金额按原始精度计算，表内万元展示。</p></div>
+    <div class="table-scroll scale-table-wrap"><table class="data-table scale-table"><thead><tr>
+      <th id="scaleTierHeading" scope="col">产量档位</th>
+      <th scope="col">服务器<br>台</th>
+      <th scope="col">机柜当量<br>/ 整柜</th>
+      <th scope="col" data-tip="每月支付的Token、机柜电费、带宽及已填其他生产费用；不含折旧和资金成本。"><span class="scale-heading-help">现金运营</span><br>万元/月</th>
+      <th scope="col" data-tip="设备采购额扣除预计残值后，按使用月数分摊的损耗；不是当月采购付款。"><span class="scale-heading-help">折旧损耗</span><br>万元/月</th>
+      <th scope="col" data-tip="设备占用资金和Token预付款，按设定年化成本率折算的月成本；可代表利息或自有资金机会成本。"><span class="scale-heading-help">资金成本</span><br>万元/月</th>
+      <th scope="col" data-tip="现金运营＋折旧损耗＋资金成本的月度合计；待补费用未计入。"><span class="scale-heading-help">已知成本</span><br>万元/月</th>
+      <th scope="col" data-tip="月度已知成本（含资金成本）÷月生成总量；生成量包含废片。"><span class="scale-heading-help">元/生成</span><br>含资金</th>
+      <th scope="col" data-tip="月度已知成本（含资金成本）÷剔除废片后的月可用量；废片消耗也由可用视频分摊。"><span class="scale-heading-help">元/可用</span><br>含资金</th>
+      <th scope="col" data-tip="该档位所需全部设备的采购估值，含服务器、硬盘及已填其他设备；不是本次新增付款或月费用。"><span class="scale-heading-help">设备投入</span><br>万元</th>
+      <th scope="col" data-tip="相对现有配置，需要增购的生产服务器和硬盘金额；缩容时不扣减，也不计设备出售回款。"><span class="scale-heading-help">新增采购</span><br>万元</th>
+    </tr></thead><tbody id="scaleTierBody"></tbody></table></div>
     <p class="caption">机柜当量按当前90台/4柜换算，相当于22.5台/柜，仅为费用分配比例。整柜数量不是经U位、功率、散热验算的部署方案。</p>
   </section>
 

@@ -10,6 +10,8 @@ body[data-mode="scale"] .scale-main-number {font-size:40px;font-weight:600;color
 body[data-mode="scale"] .scale-main-number small {font-size:14px;font-weight:400;color:var(--muted)}
 body[data-mode="scale"] .scale-table {min-width:1180px;width:100%}
 body[data-mode="scale"] .scale-table td {white-space:nowrap}
+body[data-mode="scale"] .scale-table thead th[data-tip] {cursor:help}
+body[data-mode="scale"] .scale-heading-help {text-decoration:underline dotted;text-underline-offset:4px}
 body[data-mode="scale"] .scale-table th:first-child {width:135px;min-width:135px;position:sticky;left:0;background:var(--paper);z-index:1}
 body[data-mode="scale"] .scale-table thead th:first-child {background:var(--teal-light)}
 body[data-mode="scale"] .scale-active td,body[data-mode="scale"] .scale-active th:first-child {background:var(--teal-light)}
