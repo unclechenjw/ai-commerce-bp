@@ -24,7 +24,7 @@ export function renderSite(root = ROOT) {
 <title>${escape(title)} · AI 电商商业研究</title>
 ${modes[mode]?.layout === 'deck'
     // 手绘汇报版使用独立样式与内嵌字体，不加载通用报告样式。
-    ? `<script>document.documentElement.classList.add('js')</script>\n<style>${read('页面模板', 'BP字体.css')}${read('页面模板', 'BP样式.css')}</style>`
+    ? `<script>document.documentElement.classList.add('js')</script>\n<style>${read('页面模板', 'BP字体.css')}${read('页面模板', 'BP样式.css')}${modes[mode].style ? read('页面模板', modes[mode].style) : ''}</style>`
     : `<style>${style}${mode === 'scale' ? read('页面模板', '规模成本样式.css') : ''}</style>`}
 </head>
 <body${mode ? ` data-mode="${mode}"` : ''}>
@@ -41,16 +41,24 @@ ${script}
     const folder = ['数据', config.folder];
     const data = { mode, name: config.display_name || config.name, status: config.status };
     if (config.layout === 'deck') {
-      // AI 电商 BP：用星迹财务输入与本板块假设计算三方收益，整页为手绘汇报版式。
-      data.finance = json('数据', '当前模式', '财务模型输入.json');
-      data.bp = json(...folder, 'BP测算假设.json');
-      const body = `<noscript><div class="noscript">请启用 JavaScript 查看规模表与收益试算；其余内容可直接阅读，本页无需联网。</div></noscript>
+      // 手绘汇报版式：各页自己的「…交互.js」后面接共用的翻页脚本「汇报版交互.js」。
+      if (mode === 'bp') {
+        // AI 电商 BP：用星迹财务输入与本板块假设计算三方收益。
+        data.finance = json('数据', '当前模式', '财务模型输入.json');
+        data.bp = json(...folder, 'BP测算假设.json');
+      } else if (mode === 'strategy') {
+        // 战略与文化：增长路径的人数目标与节点试算的示例假设。
+        data.growth = json(...folder, '增长路径.json');
+      } else {
+        throw new Error(`未知汇报页：${mode}`);
+      }
+      const body = `<noscript><div class="noscript">请启用 JavaScript 查看${config.noscript_hint || '规模表与收益试算'}；其余内容可直接阅读，本页无需联网。</div></noscript>
 <header class="topbar"><div class="topinner"><a class="brand" href="AI电商商业报告.html" aria-label="返回项目入口"><span class="brand-mark">AI</span> 电商商业研究</a>${switcher(mode)}<button class="btn" id="printBtn" type="button" title="打印 / 保存 PDF">打印 / 存 PDF</button></div></header>
 <main>${read('页面模板', config.name + '.html')}</main>
 <nav class="dots" id="dots" aria-label="页面导航"></nav>
 <div class="pager"><span id="pg"></span><small>← → 翻页 · R 重播</small></div>`;
       const payload = JSON.stringify(data).replaceAll('</', '<\\/');
-      const script = `<script id="report-data" type="application/json">${payload}</script>\n<script>\n'use strict';\n${read(config.name + '交互.js')}\n</script>`;
+      const script = `<script id="report-data" type="application/json">${payload}</script>\n<script>\n'use strict';\n${read(config.name + '交互.js')}\n${read('汇报版交互.js')}\n</script>`;
       files.set(config.name + '.html', Buffer.from(document(config.display_name || config.name, config.description, body, mode, script)));
       continue;
     }

@@ -146,5 +146,16 @@
     "layout": "deck",
     "description": "AI 电商商业计划汇报版：业务模式、现有数据，以及用户、渠道商公司的商品佣金和广告公司的佣金、服务费、广告收益。",
     "nav": []
+  },
+  "strategy": {
+    "name": "战略与文化",
+    "number": "战略规划",
+    "folder": "战略与文化",
+    "status": "背景、超级 App、四条战略与文化",
+    "layout": "deck",
+    "style": "战略与文化样式.css",
+    "noscript_hint": "示意图与节点试算",
+    "description": "战略与文化汇报版：现状背景、零门槛的超级 App、四条战略（打穿准入门槛、农村包围城市、团队 diffusion、生态）与文化五个词。",
+    "nav": []
   }
 }

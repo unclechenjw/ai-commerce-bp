@@ -9,7 +9,7 @@ import { startSiteServer } from '../server.mjs';
 
 test('Node website, file watching and browser refresh events', { timeout: 20000 }, async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'ai-commerce-web-'));
-  for (const name of ['页面模板', '数据', '报告交互.js', '当前模式交互.js', '无障碍模式交互.js', '成本模块交互.js', '规模成本交互.js', 'AI电商BP交互.js']) {
+  for (const name of ['页面模板', '数据', '报告交互.js', '当前模式交互.js', '无障碍模式交互.js', '成本模块交互.js', '规模成本交互.js', 'AI电商BP交互.js', '战略与文化交互.js', '汇报版交互.js']) {
     cpSync(join(ROOT, name), join(root, name), { recursive: true });
   }
   const download = 'outputs/ai_video_cost_20261118/AI视频生产成本测算.xlsx';
