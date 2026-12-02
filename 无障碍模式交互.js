@@ -32,6 +32,24 @@ function calculateAds(p){
  });
 }
 function forecastRows(results,p){return ADS.dau_levels.map(dau=>({dau,scenarios:results.map(s=>({name:s.name,daily:dau*s.arpdau,monthly:dau*s.arpdau*p.monthDays,annual:dau*s.arpdau*365}))}));}
+function renderReferenceValue(){
+ const refs=ADS.reference_estimates;if(!refs)return;
+ const creator=refs.creator_revenue,ad=refs.ad_revenue;
+ $('creatorPaymentGmv').textContent=fmt(creator.payment_gmv,2)+' 元';
+ $('creatorEditorCommission').textContent=fmt(creator.editor_commission,2)+' 元';
+ $('creatorChannelCommission').textContent=fmt(creator.channel_commission,2)+' 元';
+ $('creatorOrders').textContent=fmt(creator.paid_orders_per_day,3)+' / 天';
+ $('creatorCompanyRevenue').textContent=fmt(creator.company_video_revenue,2)+' 元';
+ $('creatorValueBasis').textContent=`${creator.videos_per_month} 条视频；${creator.basis}`;
+ $('creatorValueFormula').textContent=`支付 GMV ${fmt(creator.payment_gmv,2)} 元 × 确收率 ${fmt(creator.gmv_confirmation_rate*100,0)}% × 商品佣金率 ${fmt(creator.commission_rate*100,0)}% = 总佣金 ${fmt(creator.total_commission,2)} 元；剪辑手 ${fmt(creator.editor_share*100,0)}% = ${fmt(creator.editor_commission,2)} 元，渠道商 ${fmt(creator.channel_share*100,0)}% = ${fmt(creator.channel_commission,2)} 元。30 天约 ${fmt(creator.paid_orders_per_month,2)} 单。`;
+ $('adValueDailyImpressions').textContent=fmt(ad.effective_impressions_per_day,0)+' 次';
+ $('adValueMonthlyImpressions').textContent=fmt(ad.monthly_impressions,0)+' 次';
+ $('adValueEcpm').textContent=fmt(ad.ecpm,0)+' 元';
+ $('adValueMonthlyRevenue').textContent=fmt(ad.monthly_revenue,2)+' 元';
+ $('adValueRange').textContent=`${fmt(ad.monthly_revenue_low,0)}–${fmt(ad.monthly_revenue_high,0)} 元`;
+ $('adValueBasis').textContent=`${ad.basis} 月展示 ${fmt(ad.monthly_impressions,0)} 次`;
+ $('adValueFormula').textContent=`月收入 = ${fmt(ad.effective_impressions_per_day,0)} 次/天 × ${fmt(ad.active_days,0)} 天 × ${fmt(ad.ecpm,0)} 元 eCPM ÷ 1,000 = ${fmt(ad.monthly_revenue,2)} 元；首月计划 ${fmt(ad.first_month_impressions,0)} 次，约 ${fmt(ad.first_month_revenue,2)} 元。`;
+}
 function renderShare(){
  const result=shareState();
  $('shareResult').textContent=result?fmt(result.share,2)+' 元':'待填写';
@@ -41,7 +59,7 @@ function renderShare(){
  $('shareStatus').textContent=invalid?'广告收入须为非负金额，比例须为 0%–100%，最多两位小数。':result?'此处仅为合作分成，非 APP 的利润或会员收入。':'填写双方确认的同一结算周期广告收入与比例后计算。';
 }
 function renderAll(){
- renderShare();const p=readInputs();
+ renderReferenceValue();renderShare();const p=readInputs();
  $('adValidation').classList.toggle('bad',!p);
  $('adValidation').textContent=p?`${p.basis==='observed'?'有效展示口径：不重复扣填充或完播损失。':'潜在机会口径：按填充率 × 展示成功率折算。'} 所有单价与转化参数均可在下表修改。`:'参数有空值或超出范围，当前结果暂停显示；请修正后重算。';
  for(const id of ['adScenarios','forecastTable','membershipTable'])$(id).style.opacity=p?'1':'.3';
@@ -57,14 +75,14 @@ function renderAll(){
  $('membershipTable').querySelector('tbody').innerHTML=results.map(s=>`<tr><th scope="row">${s.name}</th><td>${fmt(s.monthly,3)}</td><td>${fmt(s.lostAds,3)}</td><td>${fmt(s.breakEven)}</td><td class="${s.contribution>=0?'positive':'negative'}">${fmt(s.contribution)}</td></tr>`).join('');
  $('pricingAdvice').textContent=`当前参数下，中性会员保本月价约 ${fmt(base.breakEven)} 元，拟定 ${fmt(p.memberPrice)} 元的贡献差额为 ${fmt(base.contribution)} 元；乐观保本月价约 ${fmt(results[2].breakEven)} 元。候选人每月 ${p.memberDays} 天、${p.memberIntensity} 倍使用强度，广告反事实仍受每日 ${p.adCap} 次上限约束。若差额为负，应提高价格、降低额外成本或重新验证参数。`;
 }
-function snapshot(){const p=readInputs(),results=p?calculateAds(p):null;return {name:'万域 AI 电商',reportDate:ADS.date,currency:'CNY',assumptions:ADS.assumptions,inputs:p,results,forecast:p?forecastRows(results,p):null,settlementPeriod:$('settlementPeriod').value.trim()||null,partnerShare:shareState(),sources:ADS.sources};}
+function snapshot(){const p=readInputs(),results=p?calculateAds(p):null;return {name:'万域 AI 电商',reportDate:ADS.date,currency:'CNY',assumptions:ADS.assumptions,referenceEstimates:ADS.reference_estimates,inputs:p,results,forecast:p?forecastRows(results,p):null,settlementPeriod:$('settlementPeriod').value.trim()||null,partnerShare:shareState(),sources:ADS.sources};}
 function csvText(){
  const snap=snapshot(),p=snap.inputs;if(!p)return '';
  const rows=[['万域 AI 电商 · 广告经营预测',ADS.date,'人民币CNY'],['口径',p.basis==='observed'?'已有效展示':'潜在机会折算'],['剪辑参与率(%)',p.eligiblePercent,'活跃会员占比(%)',p.paidPercent,'日上限(次)',p.adCap],['月天数',p.monthDays,'年天数',365],['假设说明',ADS.assumptions],[],['DAU','保守日收入(元)','保守月收入(元)','保守年收入(元)','中性日收入(元)','中性月收入(元)','中性年收入(元)','乐观日收入(元)','乐观月收入(元)','乐观年收入(元)']];
  snap.forecast.forEach(r=>rows.push([r.dau,...r.scenarios.flatMap(s=>[s.daily,s.monthly,s.annual].map(v=>v.toFixed(2)))]));
  rows.push([],['情景','视频/日','广告/视频','eCPM(元)','填充率','展示成功率','有效展示/日','单人日广告价值(元)','单人月广告价值(元)','候选人月广告机会成本(元)','会员保本月价(元)','拟定月价贡献差额(元)']);
  snap.results.forEach(s=>rows.push([s.name,s.videos,s.ads_per_video,s.ecpm,s.fill,s.show,s.impressions,s.daily,s.monthly,s.lostAds,s.breakEven,s.contribution]));
- rows.push([],['会员剪辑天数',p.memberDays,'候选人强度倍数',p.memberIntensity,'会员费率(%)',p.paymentFee,'新增成本(元)',p.incrementalCost,'月价(元)',p.memberPrice],[],['来源编号','标题','链接']);ADS.sources.forEach(s=>rows.push([s.id,s.title,s.url]));
+ rows.push([],['同步参考测算','AI视频切片带货剪辑手佣金/月',snap.referenceEstimates.creator_revenue.editor_commission,'渠道商佣金/月',snap.referenceEstimates.creator_revenue.channel_commission,'视频广告收入/月',snap.referenceEstimates.ad_revenue.monthly_revenue],[],['会员剪辑天数',p.memberDays,'候选人强度倍数',p.memberIntensity,'会员费率(%)',p.paymentFee,'新增成本(元)',p.incrementalCost,'月价(元)',p.memberPrice],[],['来源编号','标题','链接']);ADS.sources.forEach(s=>rows.push([s.id,s.title,s.url]));
  return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
 }
 function buildAssumptions(){
