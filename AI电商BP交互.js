@@ -1,46 +1,52 @@
 // AI 电商 BP：三方收益模型 + 手绘汇报版的翻页与试算交互。
 const SRC = typeof DATA !== 'undefined' ? DATA : JSON.parse(document.getElementById('report-data').textContent);
 
-// 每个活跃用户每月给三方带来的基本收益与广告收益；再按活跃用户数线性放大。
+// 每个活跃用户每月给三方带来的收入；再按活跃用户数线性放大。
+// 用户不买视频，只拿商品佣金；广告公司拿商品佣金、服务费和全部广告收益，并单独承担视频生成成本。
 function bpModel(overrides = {}) {
   const F = SRC.finance.inputs, B = SRC.bp.baseline;
   const p = {
-    users: B.active_users, videos: B.videos_per_user_month, price: B.video_price,
+    users: B.active_users, videos: B.videos_per_user_month,
+    shareUser: B.commission_share_user_pct, feePct: B.service_fee_pct,
     cost: F.production_cost_per_success_CNY, basis: B.cost_basis,
-    ads: B.ad_impressions_per_day, days: B.ad_active_days, ecpm: B.ecpm,
-    shareUser: B.ad_share_user_pct, shareChannel: B.ad_share_channel_pct, ...overrides,
+    ads: B.ad_impressions_per_day, days: B.ad_active_days, ecpm: B.ecpm, ...overrides,
   };
-  const commissionTotal = F.paid_GMV_CNY * F.GMV_confirmation_rate * F.commission_rate;
+  // 用户之外的商品佣金由渠道商公司与广告公司平分（基准 70% / 15% / 15%）。
+  const shareSide = (100 - p.shareUser) / 2;
+  const confirmedTotal = F.paid_GMV_CNY * F.GMV_confirmation_rate;
+  const commissionTotal = confirmedTotal * F.commission_rate;
+  const confirmedPerVideo = confirmedTotal / F.received_videos;
   const commissionPerVideo = commissionTotal / F.received_videos;
-  const editorPerVideo = commissionPerVideo * F.editor_commission_share;
-  const channelPerVideo = commissionPerVideo * F.channel_commission_share;
   const receiveRate = F.received_videos / F.generated_successfully;
-  // allocated：全部成功生成成本摊到被领取的视频；on_demand：只为卖出的视频付成本。
+  // allocated：全部成功生成成本摊到被领取的视频；on_demand：只为被领取的视频付成本。
   const costPerVideo = p.basis === 'on_demand' ? p.cost : p.cost / receiveRate;
-  const shareCompany = 100 - p.shareUser - p.shareChannel;
-  const adPerUser = p.ads * p.days * p.ecpm / 1000;
-  const party = (base, ad, extra = {}) => ({ ...extra, base, ad, total: base + ad });
+  const adUnit = p.ads * p.days / 1000;
+  const adPerUser = adUnit * p.ecpm;
+  const userCommission = commissionPerVideo * p.shareUser / 100 * p.videos;
+  const sideCommission = commissionPerVideo * shareSide / 100 * p.videos;
+  // 服务费按确收 GMV 计，另行收取，不从用户和渠道商公司的佣金里扣。
+  const fee = confirmedPerVideo * p.videos * p.feePct / 100;
+  const cost = costPerVideo * p.videos;
+  const income = sideCommission + fee + adPerUser;
   const perUser = {
-    user: party((editorPerVideo - p.price) * p.videos, adPerUser * p.shareUser / 100,
-      { commission: editorPerVideo * p.videos, purchase: p.price * p.videos }),
-    channel: party(channelPerVideo * p.videos, adPerUser * p.shareChannel / 100),
-    company: party((p.price - costPerVideo) * p.videos, adPerUser * shareCompany / 100,
-      { sales: p.price * p.videos, cost: costPerVideo * p.videos }),
+    user: { commission: userCommission, total: userCommission },
+    channel: { commission: sideCommission, total: sideCommission },
+    company: { commission: sideCommission, fee, ad: adPerUser, income, cost, net: income - cost },
   };
-  const monthly = Object.fromEntries(Object.entries(perUser).map(([key, v]) =>
-    [key, { base: v.base * p.users, ad: v.ad * p.users, total: v.total * p.users }]));
-  const baseSum = perUser.user.base + perUser.channel.base + perUser.company.base;
-  const sales90 = F.received_videos * p.price, cost90 = F.generated_successfully * p.cost;
+  const monthly = Object.fromEntries(Object.entries(perUser).map(([key, values]) =>
+    [key, Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value * p.users]))]));
+  const incomeSumPerUser = userCommission + sideCommission + income;
   return {
-    params: p, shareCompany, commissionPerVideo, editorPerVideo, channelPerVideo, receiveRate, costPerVideo,
-    priceLower: costPerVideo, priceUpper: editorPerVideo,
-    adPerUser, adPool: adPerUser * p.users, perUser, monthly,
-    baseSumPerUser: baseSum, baseSum: baseSum * p.users,
+    params: p, shareSide, confirmedPerVideo, commissionPerVideo, receiveRate, costPerVideo,
+    confirmedPerUser: confirmedPerVideo * p.videos, commissionPerUser: commissionPerVideo * p.videos,
+    adPerUser, perUser, monthly, incomeSumPerUser, incomeSum: incomeSumPerUser * p.users,
+    // 其他条件不变时，广告公司覆盖生成成本所需的 eCPM；小于等于 0 表示不靠广告也能覆盖。
+    breakevenEcpm: (cost - sideCommission - fee) / adUnit,
     history: {
       commission: commissionTotal,
-      user: commissionTotal * F.editor_commission_share - sales90,
-      channel: commissionTotal * F.channel_commission_share,
-      company: sales90 - cost90,
+      user: commissionTotal * p.shareUser / 100,
+      side: commissionTotal * shareSide / 100,
+      fee: confirmedTotal * p.feePct / 100,
       accounts: F.receiving_accounts,
       videosPerAccountMonth: F.received_videos / F.receiving_accounts / (F.period_days / 30),
     },
@@ -52,64 +58,55 @@ if (typeof document !== 'undefined' && document.querySelector('.scr')) {
   const $ = id => document.getElementById(id);
   const num = (v, d = 2) => (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
   const wan = v => num(v / 10000);
+  // 超过 1,000 万元时省略小数，避免卡片里几个数字挤在一起。
+  const card = v => Math.abs(v) >= 1e7 ? num(v / 10000, 0) : wan(v);
   const people = n => n >= 10000 ? (n / 10000).toLocaleString('zh-CN') + ' 万' : n.toLocaleString('zh-CN');
   const B = SRC.bp.baseline;
   const defaults = () => ({
-    users: B.active_users, videos: B.videos_per_user_month, price: B.video_price,
-    cost: SRC.finance.inputs.production_cost_per_success_CNY, basis: B.cost_basis,
-    ads: B.ad_impressions_per_day, ecpm: B.ecpm, shareUser: B.ad_share_user_pct, shareChannel: B.ad_share_channel_pct,
+    users: B.active_users, videos: B.videos_per_user_month, shareUser: B.commission_share_user_pct, feePct: B.service_fee_pct,
+    cost: SRC.finance.inputs.production_cost_per_success_CNY, basis: B.cost_basis, ads: B.ad_impressions_per_day, ecpm: B.ecpm,
   });
   let state = defaults();
 
   /* 规模表：始终按基准假设计算 */
   $('scaleTable').tBodies[0].innerHTML = SRC.bp.scale_levels.map(users => {
-    const m = bpModel({ users });
-    return `<tr${users === B.active_users ? ' class="cur"' : ''}><td>${people(users)}</td><td>${wan(m.monthly.user.total)}</td><td>${wan(m.monthly.channel.total)}</td><td>${wan(m.monthly.company.total)}</td><td class="ad">${wan(m.adPool)}</td></tr>`;
+    const m = bpModel({ users }).monthly;
+    return `<tr${users === B.active_users ? ' class="cur"' : ''}><td>${people(users)}</td><td>${wan(m.user.total)}</td><td>${wan(m.channel.total)}</td><td>${wan(m.company.income)}</td><td class="ad">${wan(m.company.ad)}</td><td class="net${m.company.net < 0 ? ' neg' : ''}">${wan(m.company.net)}</td></tr>`;
   }).join('');
 
   /* 收益试算 */
   $('cUsers').innerHTML = SRC.bp.scale_levels.map(n => `<button type="button" data-v="${n}">${people(n)}</button>`).join('');
-  const sliders = { iVideos: 'videos', iPrice: 'price', iCost: 'cost', iAds: 'ads', iEcpm: 'ecpm', iShareUser: 'shareUser', iShareChannel: 'shareChannel' };
+  const sliders = { iVideos: 'videos', iShareUser: 'shareUser', iFee: 'feePct', iAds: 'ads', iEcpm: 'ecpm', iCost: 'cost' };
   const out = (id, value, unit) => { $(id).innerHTML = `${value}<small>${unit}</small>`; };
+  const put = (id, value) => { const el = $(id); el.textContent = card(value); el.classList.toggle('neg', value < 0); };
   function render() {
-    const m = bpModel(state);
+    const m = bpModel(state), u = m.perUser, v = m.monthly;
     for (const [id, key] of Object.entries(sliders)) $(id).value = state[key];
     document.querySelectorAll('#cUsers button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === state.users)));
     document.querySelectorAll('#cBasis button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.basis)));
     $('oUsers').textContent = people(state.users);
-    out('oVideos', state.videos, '条'); out('oPrice', num(state.price), '元 / 条'); out('oCost', num(state.cost), '元 / 条');
-    out('oAds', state.ads, '次'); out('oEcpm', state.ecpm, '元'); out('oShareUser', state.shareUser, '%'); out('oShareChannel', state.shareChannel, '%');
-    $('oShareCompany').textContent = `广告公司自留 ${m.shareCompany}%（分成比例均为示例，未约定）`;
-    const max = Math.max(1e-9, ...Object.values(m.monthly).map(v => Math.max(0, v.base) + v.ad));
-    const rows = { User: ['user', '每人每月'], Channel: ['channel', '每个用户每月'], Company: ['company', '每个用户每月'] };
-    for (const [suffix, [key, label]] of Object.entries(rows)) {
-      const v = m.monthly[key];
-      $('u' + suffix).textContent = `${label} ${num(m.perUser[key].total)} 元`;
-      for (const [prefix, field] of [['b', 'base'], ['a', 'ad'], ['t', 'total']]) {
-        const el = $(prefix + suffix);
-        // 超过 1,000 万元时省略小数，避免卡片里三个数字挤在一起。
-        el.textContent = Math.abs(v[field]) >= 1e7 ? num(v[field] / 10000, 0) : wan(v[field]);
-        el.classList.toggle('neg', v[field] < 0);
-      }
-      const [b1, b2] = $('k' + suffix).children;
-      b1.style.width = Math.max(0, v.base) / max * 100 + '%';
-      b2.style.width = v.ad / max * 100 + '%';
-    }
-    const lo = m.priceLower, hi = m.priceUpper, price = state.price;
-    let range;
-    if (lo >= hi) range = `<span class="warn">这组成本下，不存在让用户和广告公司都不亏的售价：广告公司保本要 ${num(lo, 4)} 元 / 条，用户最多只能承受 ${num(hi, 4)} 元 / 条。</span>`;
-    else if (price < lo) range = `用户和广告公司都不亏的售价是 ${num(lo, 4)}–${num(hi, 4)} 元 / 条，<span class="warn">当前 ${num(price)} 元低于下限，广告公司卖视频每条亏 ${num(lo - price, 4)} 元。</span>`;
-    else if (price > hi) range = `用户和广告公司都不亏的售价是 ${num(lo, 4)}–${num(hi, 4)} 元 / 条，<span class="warn">当前 ${num(price)} 元高于上限，用户每条亏 ${num(price - hi, 4)} 元。</span>`;
-    else range = `用户和广告公司都不亏的售价是 ${num(lo, 4)}–${num(hi, 4)} 元 / 条，当前 ${num(price)} 元在区间内。`;
-    $('verdict').innerHTML = `<b>售价区间：</b>${range}<b>广告池：</b>${wan(m.adPool)} 万元 / 月；三方基本收益合计 ${wan(m.baseSum)} 万元 / 月。`;
+    out('oVideos', state.videos, '条'); out('oShareUser', state.shareUser, '%'); out('oFee', num(state.feePct, 1), '%');
+    out('oAds', state.ads, '次'); out('oEcpm', state.ecpm, '元'); out('oCost', num(state.cost), '元 / 条');
+    $('oShareSide').textContent = `渠道商公司、广告公司各拿 ${num(m.shareSide, 1).replace(/\.0$/, '')}%`;
+    $('uUser').textContent = `每人每月 ${num(u.user.total)} 元`;
+    $('uChannel').textContent = `每个用户每月 ${num(u.channel.total)} 元`;
+    $('uCompany').textContent = `每个用户每月收入 ${num(u.company.income)} 元`;
+    put('cUser', v.user.commission); put('tUser', v.user.total);
+    put('cChannel', v.channel.commission); put('tChannel', v.channel.total);
+    put('cCompany', v.company.commission); put('fCompany', v.company.fee); put('aCompany', v.company.ad); put('tCompany', v.company.income);
+    $('xCompany').textContent = card(-v.company.cost); put('nCompany', v.company.net);
+    const max = Math.max(1e-9, v.user.total, v.channel.total, v.company.income);
+    $('kUser').children[0].style.width = v.user.total / max * 100 + '%';
+    $('kChannel').children[0].style.width = v.channel.total / max * 100 + '%';
+    $('kCompany').children[0].style.width = (v.company.commission + v.company.fee) / max * 100 + '%';
+    $('kCompany').children[1].style.width = v.company.ad / max * 100 + '%';
+    const need = m.breakevenEcpm;
+    const line = u.company.net >= 0
+      ? (need > 0 ? `三项收入已能覆盖生成成本；其他条件不变，eCPM 不低于 ${num(need, 1)} 元即可。` : '不算广告，佣金和服务费也已覆盖生成成本。')
+      : `<span class="warn">每个用户每月还差 ${num(-u.company.net)} 元；其他条件不变，eCPM 要到 ${num(need, 1)} 元才能打平。</span>`;
+    $('verdict').innerHTML = `<b>公司的账：</b>三项收入 ${wan(v.company.income)} 万元 / 月，生成成本 ${wan(v.company.cost)} 万元 / 月，扣成本后 ${wan(v.company.net)} 万元 / 月。<b>打平条件：</b>${line}<b>三方收入合计：</b>${wan(m.incomeSum)} 万元 / 月。`;
   }
-  for (const [id, key] of Object.entries(sliders)) $(id).addEventListener('input', e => {
-    state[key] = e.target.valueAsNumber;
-    // 两方分成合计不超过 100%，其余归广告公司。
-    if (key === 'shareUser') state.shareChannel = Math.min(state.shareChannel, 100 - state.shareUser);
-    if (key === 'shareChannel') state.shareUser = Math.min(state.shareUser, 100 - state.shareChannel);
-    render();
-  });
+  for (const [id, key] of Object.entries(sliders)) $(id).addEventListener('input', e => { state[key] = e.target.valueAsNumber; render(); });
   $('cUsers').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.users = +b.dataset.v; render(); } });
   $('cBasis').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.basis = b.dataset.v; render(); } });
   $('resetBp').addEventListener('click', () => { state = defaults(); render(); });
