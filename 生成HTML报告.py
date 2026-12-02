@@ -44,9 +44,15 @@ def load_data(mode):
 
 
 def document(title, description, body, mode=None, script=''):
-    style = read(TEMPLATES / '报告样式.css')
-    if mode == 'scale':
-        style += read(TEMPLATES / '规模成本样式.css')
+    head = ''
+    if MODES.get(mode, {}).get('layout') == 'deck':
+        # 手绘汇报版使用独立样式与内嵌字体，不加载通用报告样式。
+        head = "<script>document.documentElement.classList.add('js')</script>\n"
+        style = read(TEMPLATES / 'BP字体.css') + read(TEMPLATES / 'BP样式.css')
+    else:
+        style = read(TEMPLATES / '报告样式.css')
+        if mode == 'scale':
+            style += read(TEMPLATES / '规模成本样式.css')
     mode_attr = f' data-mode="{mode}"' if mode else ''
     return f'''<!doctype html>
 <html lang="zh-CN">
@@ -56,7 +62,7 @@ def document(title, description, body, mode=None, script=''):
 <meta name="color-scheme" content="light">
 <meta name="description" content="{escape(description, quote=True)}">
 <title>{escape(title)} · AI 电商商业研究</title>
-<style>{style}</style>
+{head}<style>{style}</style>
 </head>
 <body{mode_attr}>
 {body}
@@ -76,8 +82,28 @@ def mode_switch(mode=None):
     return f'<nav class="mode-switch" aria-label="切换研究板块">{links}</nav>'
 
 
+def deck(mode):
+    """AI 电商 BP：用星迹财务输入与本板块假设计算三方收益，整页为手绘汇报版式。"""
+    config = MODES[mode]
+    name = config.get('display_name', config['name'])
+    data = {'mode': mode, 'name': name, 'status': config['status'],
+            'finance': json.loads(read(ROOT / '数据' / '当前模式' / '财务模型输入.json')),
+            'bp': json.loads(read(ROOT / '数据' / config['folder'] / 'BP测算假设.json'))}
+    body = f'''<noscript><div class="noscript">请启用 JavaScript 查看规模表与收益试算；其余内容可直接阅读，本页无需联网。</div></noscript>
+<header class="topbar"><div class="topinner"><a class="brand" href="AI电商商业报告.html" aria-label="返回项目入口"><span class="brand-mark">AI</span> 电商商业研究</a>{mode_switch(mode)}<button class="btn" id="printBtn" type="button" title="打印 / 保存 PDF">打印 / 存 PDF</button></div></header>
+<main>{read(TEMPLATES / (config['name'] + '.html'))}</main>
+<nav class="dots" id="dots" aria-label="页面导航"></nav>
+<div class="pager"><span id="pg"></span><small>← → 翻页 · R 重播</small></div>'''
+    payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    js = read(ROOT / (config['name'] + '交互.js'))
+    script = f'<script id="report-data" type="application/json">{payload}</script>\n<script>\n\'use strict\';\n{js}\n</script>'
+    return document(name, config['description'], body, mode=mode, script=script)
+
+
 def report(mode):
     config = MODES[mode]
+    if config.get('layout') == 'deck':
+        return deck(mode)
     nav = ''.join(f'<a href="#{target}">{name}</a>' for target, name in config['nav'])
     switch = mode_switch(mode)
     body = f'''<noscript><div class="noscript">请启用 JavaScript 查看图表与交互测算。资料可直接阅读，本报告无需联网。</div></noscript>

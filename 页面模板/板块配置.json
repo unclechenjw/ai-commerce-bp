@@ -47,6 +47,10 @@
         "单用户价值"
       ],
       [
+        "value",
+        "同步月价值"
+      ],
+      [
         "forecast",
         "DAU预测"
       ],
@@ -131,5 +135,16 @@
     "downloads": [
       "outputs/01a1f46f-36e5-72a3-b23d-b05461ee27af/AI视频生产_十档规模成本测算.xlsx"
     ]
+  },
+  "bp": {
+    "name": "AI电商BP",
+    "nav_label": "AI 电商 BP",
+    "number": "商业计划",
+    "folder": "AI电商BP",
+    "status": "三方基本收益与广告收益",
+    "display_name": "AI 电商 BP",
+    "layout": "deck",
+    "description": "AI 电商商业计划汇报版：业务模式、现有数据，以及用户、渠道商公司、广告公司三方的基本收益与广告收益。",
+    "nav": []
   }
 }
